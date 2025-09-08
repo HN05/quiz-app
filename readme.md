@@ -21,7 +21,6 @@ Quiz-App structure overview:
 │   │       │   ├── java  
 │   │       │   │   ├── core  
 │   │       │   │   │   ├── Question.java  
-│   │       │   │   │   ├── Answer.java  
 │   │       │   │   │   └── Quiz.java  
 │   │       │   │   └── module-info.java  
 │   │       │   └── resources  
