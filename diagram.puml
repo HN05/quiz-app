@@ -1,0 +1,38 @@
+@startuml
+interface Iterator{
+    +next():object
+    +hasNext():bool
+}
+class Quiz{
+    -Question[] questions
+    +next():Question
+    +hasNext():bool
+    
+}
+class Question{
+    -String question
+    -UUID correctOptionId
+    -Option[] options
+    + getCorrectOption():Option
+    + getOptions():options
+}
+class Option{
+    -String optionString
+    -UUID id
+    +getOptionString():optionString
+    +getId()
+}
+class AppState{
+    Quiz currentQuiz
+}
+class Context{
+    -Context()
+    +getInstance():Context
+    +getCurrentQuestion():Question
+}
+
+Quiz --> Question : 1..*
+Context --> Context : 0..1
+Iterator <-- Quiz : Implements
+Option <-- Question : 0..4
+
