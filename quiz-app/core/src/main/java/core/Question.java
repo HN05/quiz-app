@@ -1,5 +1,5 @@
 package core;
 
-public class Quiestion {
+public class Question {
   
 }
