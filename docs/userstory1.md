@@ -1,0 +1,1 @@
+Som en student på medisin, ønsker jeg å øve til anotomieksamen
