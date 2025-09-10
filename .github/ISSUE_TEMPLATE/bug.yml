@@ -1,6 +1,6 @@
 name: Bug Report
 labels: ["bug"]
-description: This is the bug template
+description: Template for bugs
 projects: ["IT1901-2025-groups/5"]
 body:
   - type: textarea
@@ -16,8 +16,6 @@ body:
     attributes:
       label: Expected behavior
       description: What should have happened?
-    validations:
-      required: true
   - type: textarea
     id: causes
     attributes:
