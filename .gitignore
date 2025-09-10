@@ -1,5 +1,7 @@
 # ignore maven build folder
 target/
+ui/target/
+core/target/
 
 # pom-derived eclipse jdt files
 .project
