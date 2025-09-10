@@ -5,7 +5,7 @@ interface Iterable<Question> {
 }
 class Quiz{
     -String name
-    -Question[] questions
+    -List<Question> questions
     +getName():String
 }
 class Question{

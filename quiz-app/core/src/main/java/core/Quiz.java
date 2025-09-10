@@ -1,18 +1,23 @@
 package core;
 
 import java.util.Iterator;
-import java.util.Arrays;
+import java.util.List;
 
 public class Quiz implements Iterable<Question> {
 	
-	private Question[] questions;
+	private List<Question> questions;
 	private String name;
+
+	public Quiz(List<Question> questions, String name) {
+		this.questions = List.copyOf(questions);
+		this.name = name;
+	}
 
     public String getName() {
 		return name;
 	}
 
 	public Iterator<Question> iterator() {
-		return Arrays.asList(questions).iterator();
+		return questions.iterator();
 	}
 }
