@@ -2,6 +2,7 @@ name: Feature Request
 description: Suggest a new feature or enhancement for the project
 title: "[Feature] "
 labels: ["enhancement"]
+projects: ["gr2503"]
 body:
   - type: textarea
     id: feature-description
