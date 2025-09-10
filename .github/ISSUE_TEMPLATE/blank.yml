@@ -1,5 +1,6 @@
 name: Default
 description: Default blank template
+projects: ["IT1901-2025-groups/gr2503"]
 body:
   - type: textarea
     id: description
