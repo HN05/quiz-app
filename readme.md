@@ -1,4 +1,4 @@
-ITP
+### ITP  
 
 [Open repository in Eclipse Che](https://che.stud.ntnu.no/#https://git.ntnu.no/IT1901-2025-groups/gr2503)
 
@@ -6,7 +6,12 @@ En README.md-fil (evt. en fil som README.md lenker til) inni kodingsprosjektet s
 Prosjektet skal være konfigurert for eclipse che og kan åpnes i  eclipse che med lenke i README.md-fila. 
 Readme.md filen må inneholde en seksjon der du nevner den nødvendige java-versjonen, maven-versjonen og andre avhengigheter.
 
-Quiz-App structure overview:  
+# How to run:  
+./quiz-app> mvn clean install  
+./quiz-app> cd ui  
+./quiz-app/ui> mvn javafx:run  
+
+# Quiz-App structure overview:  
 .
 ├── devfile.yaml  
 ├── docs  
@@ -40,6 +45,7 @@ Quiz-App structure overview:
 │           │   ├── java  
 │           │   │   ├── module-info.java  
 │           │   │   └── ui  
+│           │   │       ├── Main.java  
 │           │   │       └── QuizController.java  
 │           │   └── resources  
 │           │       └── ui  
