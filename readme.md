@@ -15,7 +15,10 @@ maven-surefire-plugin = 3.5.3
 maven-checkstyle-plugin = 3.6.0
 spotbugs-maven-plugin = 4.9.3.0
 
-### How to run:  
+### How to run:
+./> sdk env install
+./> sdk env
+./> cd quiz-app
 ./quiz-app> mvn clean install  
 ./quiz-app> cd ui  
 ./quiz-app/ui> mvn javafx:run  
