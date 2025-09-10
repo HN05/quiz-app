@@ -1,5 +1,6 @@
 name: Bug Report
 labels: ["bug"]
+description: This is the bug template
 body:
   - type: textarea
     id: actual
