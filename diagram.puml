@@ -1,13 +1,12 @@
 @startuml
-interface Iterable<Option> {
-    +next():Option
+interface Iterable<Question> {
+    +next():Question
     +hasNext():bool
 }
 class Quiz{
+    -String name
     -Question[] questions
-    +next():Question
-    +hasNext():bool
-    
+    +getName():String
 }
 class Question{
     -String question
@@ -34,6 +33,6 @@ class Context{
 
 Quiz --> Question : 1..*
 Context --> Context : 0..1
-Iterator<Option> <-- Quiz : Implements
+Iterator<Question> <-- Quiz : Implements
 Option <-- Question : 0..4
 

@@ -1,10 +1,8 @@
 package core;
 
-import java.util.Arrays;
-import java.util.Iterator;
 import java.util.UUID;
 
-public class Question implements Iterable<Option> {
+public class Question {
  	private String question;
 	private UUID correctOptionId;
 	private Option[] options;
@@ -24,9 +22,5 @@ public class Question implements Iterable<Option> {
 
 	public String getQuesition() {
 		return question;
-	}
-
-	public Iterator<Option> iterator() {
-		return Arrays.asList(options).iterator();
 	}
 }
