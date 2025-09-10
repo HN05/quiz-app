@@ -2,7 +2,6 @@ name: Documentation Issue
 description: Report problems with documentation or suggest improvements
 title: "[Docs] "
 labels: ["documentation"]
-projects: ["IT1901-2025-groups/gr2503"]
 body:
   - type: textarea
     id: docs-description
