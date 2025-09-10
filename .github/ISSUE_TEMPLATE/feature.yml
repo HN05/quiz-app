@@ -1,7 +1,6 @@
 name: Feature Request
-description: Suggest a new feature or enhancement for the project
-title: "[Feature] "
-labels: ["enhancement"]
+description: Template for feature
+labels: ["feature"]
 projects: ["IT1901-2025-groups/5"]
 body:
   - type: textarea
@@ -18,17 +17,9 @@ body:
       label: Use Case
       description: Explain why this feature would be useful (e.g., problem it solves, benefits).
       placeholder: How would this improve the project?
-    validations:
-      required: true
   - type: textarea
     id: alternatives
     attributes:
       label: Alternatives Considered
       description: Any workarounds or alternative solutions you've thought of?
       placeholder: Optional details on other approaches.
-  - type: textarea
-    id: additional-context
-    attributes:
-      label: Additional Context
-      description: Any other information, screenshots, or references?
-      placeholder: Add links or details here.
