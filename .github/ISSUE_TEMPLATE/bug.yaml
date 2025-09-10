@@ -1,7 +1,7 @@
 name: Bug template
 labels: ["bug"]
 projects: ["gr2503"]
-milestone: "release1"
+milestone: "release1" # need to update for each release
 body:
   - type: textarea
     id: actual

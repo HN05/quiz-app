@@ -1,0 +1,3 @@
+name: Default
+projects: ["gr2503"]
+milestone: "release1" # need to update for each release
