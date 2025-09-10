@@ -1,1 +1,0 @@
-Som en student på medisin, ønsker jeg en quiz for å øve til anotomieksamen

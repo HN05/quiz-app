@@ -1,1 +1,0 @@
-Som et bursdagsbarn ønsker jeg å lage en quiz om meg selv til familiebursdagen
