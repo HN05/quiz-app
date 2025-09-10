@@ -1,0 +1,26 @@
+name: Bug Report
+labels: ["bug"]
+projects: ["gr2503"]
+milestone: "release1" # need to update for each release
+body:
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: What actually happened?
+      placeholder: Describe the bug
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What should have happened?
+    validations:
+      required: true
+  - type: textarea
+    id: causes
+    attributes:
+      label: Potential causes
+      description: What do you think might be causing this issue?
+      placeholder: Optional guesses or context
