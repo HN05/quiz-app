@@ -7,6 +7,9 @@ Prosjektet skal være konfigurert for eclipse che og kan åpnes i  eclipse che m
 Readme.md filen må inneholde en seksjon der du nevner den nødvendige java-versjonen, maven-versjonen og andre avhengigheter.
 
 # How to run:  
+./> sdk env install
+./> sdk env
+./> cd quiz-app
 ./quiz-app> mvn clean install  
 ./quiz-app> cd ui  
 ./quiz-app/ui> mvn javafx:run  
