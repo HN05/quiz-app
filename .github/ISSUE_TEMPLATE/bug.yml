@@ -1,7 +1,7 @@
 name: Bug Report
 labels: ["bug"]
 description: This is the bug template
-projects: ["IT1901-2025-groups/gr2503"]
+projects: ["IT1901-2025-groups/5"]
 body:
   - type: textarea
     id: actual
