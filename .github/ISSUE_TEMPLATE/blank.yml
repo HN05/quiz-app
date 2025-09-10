@@ -1,14 +1,2 @@
 name: Default
-description: General issue or feedback (use this for anything not covered by other templates)
-title: "[General] "
 projects: ["gr2503"]
-milestone: "release1" # need to update for each release
-body:
-  - type: textarea
-    id: description
-    attributes:
-      label: Description
-      description: Provide details about the issue or feedback.
-      placeholder: Enter your feedback, question, or details here...
-    validations:
-      required: true
