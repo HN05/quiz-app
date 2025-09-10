@@ -2,7 +2,7 @@ name: Build and Test on self hosted runner
 
 on:
   pull_request:
-    branches: [ main, master ]
+    branches: [ main ]
 
 permissions:
   contents: write
