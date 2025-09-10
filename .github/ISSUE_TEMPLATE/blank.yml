@@ -1,4 +1,5 @@
 name: Default
+description: Default blank template
 body:
   - type: textarea
     id: description
@@ -8,10 +9,3 @@ body:
       placeholder: Provide details about the issue.
     validations:
       required: true
-  - type: textarea
-    id: additional
-    attributes:
-      label: Additional Details
-      description: Any context, steps to reproduce, or attachments?
-      placeholder: Optional extra info.
-# milestone: "release1"  # Uncomment and update if the milestone exists in the repo
