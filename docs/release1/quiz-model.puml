@@ -4,23 +4,23 @@ interface Iterator{
     +hasNext():bool
 }
 class Quiz{
-    -Question[] questions
-    +next():Question
-    +hasNext():bool
-    
+    -String name
+    -List<Question> questions
+    +getName():String
 }
 class Question{
     -String question
     -UUID correctOptionId
     -Option[] options
     + getCorrectOption():Option
-    + getOptions():options
+    + getOptions():Option[]
+    + getQuestion():String
 }
 class Option{
     -String optionString
     -UUID id
-    +getOptionString():optionString
-    +getId()
+    +getOptionString():String
+    +getId():UUID
 }
 class AppState{
     Quiz currentQuiz
@@ -33,6 +33,6 @@ class Context{
 
 Quiz --> Question : 1..*
 Context --> Context : 0..1
-Iterator <-- Quiz : Implements
+Iterator<Question> <-- Quiz : Implements
 Option <-- Question : 0..4
 @enduml
