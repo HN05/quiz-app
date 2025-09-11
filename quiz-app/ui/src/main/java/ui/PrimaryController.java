@@ -15,5 +15,18 @@ public class PrimaryController {
     @FXML private Button loadButton;
 
 
+    @FXML
+    public void chooseFiles() {}
+
+    @FXML
+    public void isCorrectAnswer() {}
+
+    @FXML
+    public void nextQuestion() {}
+
+
+
+
+
     
 }
