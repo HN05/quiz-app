@@ -12,7 +12,7 @@
     },
     {
       "type": "java",
-      "name": "Launch modules-template - multi-module, multi-package ",
+      "name": "Launch quiz-app",
       "request": "launch",
       "mainClass": "quiz.ui/ui.Main",
       "projectName": "quiz-ui",
