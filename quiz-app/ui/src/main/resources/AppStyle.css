@@ -2,5 +2,7 @@
     -fx-font-size: 40px;
     -fx-font-weight: bold;
     -fx-padding: px;
-    -fx-text-fill: red;
+    -fx-text-fill: black;
+    -fx-max-width: infinity;
+    -fx-alignment: center;
 }
