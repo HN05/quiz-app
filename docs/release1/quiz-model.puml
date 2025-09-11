@@ -1,6 +1,6 @@
 @startuml quiz-model
-interface Iterator{
-    +next():object
+interface Iterable {
+    +next():Object
     +hasNext():bool
 }
 class Quiz{
@@ -13,8 +13,8 @@ class Question{
     -UUID correctOptionId
     -Option[] options
     + getCorrectOption():Option
-    + getOptions():Option[]
-    + getQuestion():String
+        + getOptions():Option[]
+        + getQuestion():String
 }
 class Option{
     -String optionString
@@ -33,6 +33,6 @@ class Context{
 
 Quiz --> Question : 1..*
 Context --> Context : 0..1
-Iterator<Question> <-- Quiz : Implements
+Iterable <-- Quiz : Implements Iterable<Question>
 Option <-- Question : 0..4
 @enduml
