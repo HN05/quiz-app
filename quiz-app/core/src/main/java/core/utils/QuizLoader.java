@@ -19,7 +19,8 @@ public class QuizLoader {
     }
     public void Save(Quiz q){
         try{
-            objectMapper.writeValueAsString(new File(url.toURI()), q);
+            objectMapper.writeValueAsString(q);
+            
 
         }
         catch(Exception e){
