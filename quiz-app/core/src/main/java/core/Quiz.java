@@ -1,9 +1,23 @@
 package core;
 
-public class Quiz {
-    public Quiz() {}  // Default constructor
+import java.util.Iterator;
+import java.util.List;
+
+public class Quiz implements Iterable<Question> {
+	
+	private List<Question> questions;
+	private String name;
+
+	public Quiz(List<Question> questions, String name) {
+		this.questions = List.copyOf(questions);
+		this.name = name;
+	}
 
     public String getName() {
-        return "Sample Quiz";  // Or load from JSON minimally if desired
-    }
+		return name;
+	}
+
+	public Iterator<Question> iterator() {
+		return questions.iterator();
+	}
 }

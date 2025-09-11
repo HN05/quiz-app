@@ -14,8 +14,7 @@ public class Main extends Application {
     @Override
     public void start(Stage stage) {
         // Minimal integration with core: Create a Quiz and display something
-        Quiz quiz = new Quiz();  // Assuming Quiz has a default constructor; adjust if needed
-        String quizInfo = "Quiz Loaded: " + quiz.getName();  // Use a real method like getName() or toString()
+        String quizInfo = "Quiz";
 
         Label label = new Label(quizInfo);
         StackPane root = new StackPane(label);
