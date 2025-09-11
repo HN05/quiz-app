@@ -1,7 +1,6 @@
-.questionHeader {
-    -fx-font-size: 80px;
+#questionHeader {
+    -fx-font-size: 40px;
     -fx-font-weight: bold;
-    -fx-padding: 100px;
+    -fx-padding: px;
     -fx-text-fill: red;
-    -fx-background-color: red;
 }
