@@ -9,10 +9,10 @@
       "vmArgs": []
     },
     {
-      "name": "modules-template testing",
+      "name": "quiz-app testing",
       "vmArgs": [
         "--add-opens",
-        "calc.ui/ui=ALL-UNNAMED",
+        "quiz.ui/ui=ALL-UNNAMED",
         "--add-exports",
         "javafx.graphics/com.sun.javafx.application=ALL-UNNAMED",
         "--add-opens",
