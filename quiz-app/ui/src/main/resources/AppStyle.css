@@ -16,3 +16,20 @@
     -fx-background-radius: 6;
     -fx-padding: 8 12 8 12;
 }
+
+#feedback {
+    -fx-font-size: 60px;
+    -fx-padding: 6px 0 6px 0;
+    -fx-alignment: center;
+    -fx-text-fill: #333;
+}
+
+
+#feedback.correct {
+    -fx-text-fill: #1b5e20; 
+    -fx-font-weight: bold;
+}
+#feedback.incorrect {
+    -fx-text-fill: #b71c1c;
+    -fx-font-weight: bold;
+}

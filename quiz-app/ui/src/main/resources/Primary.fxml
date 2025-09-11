@@ -13,6 +13,9 @@
             fx:controller="ui.PrimaryController" stylesheets="@AppStyle.css"
             prefWidth="600" prefHeight="400">
     <children>
+         <Button fx:id="loadButton" text="Last quiz" onAction="#handleLoadQuiz"
+            AnchorPane.topAnchor="8" AnchorPane.rightAnchor="8" prefWidth="100" />
+
         <VBox AnchorPane.topAnchor="0" AnchorPane.bottomAnchor="0" AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0"
               spacing="20">
             <!-- padding som Insets -->
@@ -21,7 +24,9 @@
             </padding>
 
             <!-- Spørsmål -->
-            <Label fx:id="questionLabel" wrapText="true" id="questionHeader" VBox.vgrow="NEVER" text="spm1"/>
+            <Label fx:id="questionLabel" wrapText="true" id="questionHeader" VBox.vgrow="NEVER" text="Her kommer spørsmålene!"/>
+
+            <Label fx:id="feedbackLabel" id="feedback" wrapText="true" VBox.vgrow="NEVER" text="Riktig!" maxWidth="Infinity" alignment="CENTER" textAlignment="CENTER"/>
 
             <!-- Spacer -->
             <Region VBox.vgrow="ALWAYS"/>
