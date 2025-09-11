@@ -1,0 +1,12 @@
+name: Custom
+description: Template for custom blank issue
+projects: ["IT1901-2025-groups/5"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Issue Description
+      description: Describe your issue here.
+      placeholder: Provide details about the issue.
+    validations:
+      required: true

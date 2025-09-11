@@ -7,3 +7,6 @@ core/target/
 .project
 .classpath
 org.eclipse.*.prefs
+
+# for mac users
+.DS_Store

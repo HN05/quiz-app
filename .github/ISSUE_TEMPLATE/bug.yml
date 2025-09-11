@@ -1,7 +1,7 @@
-name: Bug template
+name: Bug Report
 labels: ["bug"]
-projects: ["gr2503"]
-milestone: "release1" # need to update for each release
+description: Template for bugs
+projects: ["IT1901-2025-groups/5"]
 body:
   - type: textarea
     id: actual
@@ -11,15 +11,11 @@ body:
       placeholder: Describe the bug
     validations:
       required: true
-
   - type: textarea
     id: expected
     attributes:
       label: Expected behavior
       description: What should have happened?
-    validations:
-      required: true
-
   - type: textarea
     id: causes
     attributes:
