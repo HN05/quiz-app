@@ -1,4 +1,4 @@
-@startuml
+@startuml quiz-model
 interface Iterator{
     +next():object
     +hasNext():bool
@@ -35,4 +35,4 @@ Quiz --> Question : 1..*
 Context --> Context : 0..1
 Iterator <-- Quiz : Implements
 Option <-- Question : 0..4
-
+@enduml
