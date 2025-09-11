@@ -1,8 +1,18 @@
 #questionHeader {
     -fx-font-size: 40px;
     -fx-font-weight: bold;
-    -fx-padding: px;
+    -fx-padding: 8px;
     -fx-text-fill: black;
     -fx-max-width: infinity;
     -fx-alignment: center;
+}
+
+.answer-button {
+    -fx-font-size: 16px;
+    -fx-background-color: linear-gradient(#f6f6f6, #eaeaea);
+    -fx-text-fill: #111;
+    -fx-border-color: #ccc;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 8 12 8 12;
 }
