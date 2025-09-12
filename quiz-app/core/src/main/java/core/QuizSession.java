@@ -1,9 +1,9 @@
-package core.utils;
+package core;
 
-import core.Quiz;
-import core.utils.QuizLoader;
-import core.Question;
 import java.io.IOException;
+
+import core.model.Question;
+import core.model.Quiz;
 
 public class QuizSession {
     private static final QuizSession instance = new QuizSession();

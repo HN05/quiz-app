@@ -1,10 +1,12 @@
-package core.utils;
+package core;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+
+import core.model.Quiz;
+
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
-import core.Quiz;
 
 /**
  * Handles loading and saving Quiz objects to/from JSON files.

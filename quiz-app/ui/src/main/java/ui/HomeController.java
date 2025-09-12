@@ -1,13 +1,13 @@
 package ui;
 
-import core.utils.QuizSession;
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.stage.FileChooser;
 
 import java.io.File;
 import java.io.IOException;
+
+import core.QuizSession;
 
 public class HomeController implements Controller {
     @FXML
@@ -34,6 +34,5 @@ public class HomeController implements Controller {
         } catch (IOException e) {
             e.printStackTrace();
         }
-        System.out.println("Quiz loaded: " + context.getTotalQuestions() + " questions");
     }
 }

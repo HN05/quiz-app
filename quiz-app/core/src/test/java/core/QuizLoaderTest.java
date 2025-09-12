@@ -1,13 +1,16 @@
-package core.utils;
+package core;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import core.Option;
-import core.Question;
-import core.Quiz;
+
+import core.QuizLoader;
+import core.model.Option;
+import core.model.Question;
+import core.model.Quiz;
+
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;

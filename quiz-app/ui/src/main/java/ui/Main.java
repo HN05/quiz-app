@@ -1,7 +1,5 @@
 package ui;
 
-import core.Quiz;
-import core.utils.QuizLoader;
 import java.io.IOException;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;

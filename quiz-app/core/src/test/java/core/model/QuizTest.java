@@ -1,4 +1,4 @@
-package core;
+package core.model;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -9,6 +9,10 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
+
+import core.model.Option;
+import core.model.Question;
+import core.model.Quiz;
 
 /**
  * Tests for the Quiz class.

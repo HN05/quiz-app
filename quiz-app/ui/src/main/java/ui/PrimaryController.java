@@ -1,8 +1,8 @@
 package ui;
 
-import core.utils.QuizSession;
-import core.Question;
-import core.Option;
+import core.QuizSession;
+import core.model.Option;
+import core.model.Question;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
