@@ -32,9 +32,10 @@ public class PrimaryController implements Controller, Initializable {
     private Button nextButton;
     private List<Button> answerButtons;
 
-    QuizSession session = QuizSession.getInstance();
+    private final QuizSession session = QuizSession.getInstance();
+
+    // answered should be refactored out to seperate view class
     private boolean answered = false;
-    private boolean isCorrect = false;
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
@@ -42,15 +43,58 @@ public class PrimaryController implements Controller, Initializable {
         render();
     }
 
-    private void renderFinished() {
-        int total = session.getTotalQuestions();
-        if (total > 0) {
-            int right = session.getScore();
-            int wrong = total - right;
-            questionLabel.setText("Quiz completed! You got " + right + " right and " + wrong + " wrong.");
-        } else {
-            questionLabel.setText("Load a quiz first!");
+    @FXML
+    public void handleAnswer(ActionEvent event) {
+        if (answered) return;
+        answered = true;
+
+        // Extract the id
+        Button selectedButton = (Button) event.getSource();
+        UUID selectedId = (UUID) selectedButton.getUserData();
+        if (selectedId == null) return;
+
+        session.sumbitAnswer(selectedId);
+
+        render();
+    }
+
+    @FXML
+    public void handleNext(ActionEvent event) {
+        if (session.isFinished()) {
+            try {
+                Main.setRoot("Home");
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+            return;
         }
+        session.nextQuestion();
+        answered = false;
+        render();
+    }
+
+    // everything below should be refactored out into seperate view class
+
+    private void render() {
+        Question currentQuestion = session.getCurrentQuestion();
+
+        if (session.isFinished()) {
+            renderFinished();
+            return;
+        }
+
+        Option[] options = currentQuestion.getOptions();
+        renderAnswerButtons(options);
+
+        renderFeedbackLabel();
+
+        questionLabel.setText(currentQuestion.getQuestion());
+        nextButton.setText("→");
+        nextButton.setVisible(answered);
+    }
+
+    private void renderFinished() {
+        questionLabel.setText("Quiz completed! You got " + session.getScore() + "/" + session.getTotalQuestions());
         for (var button : answerButtons) {
             button.setDisable(true);
         }
@@ -84,66 +128,12 @@ public class PrimaryController implements Controller, Initializable {
             feedbackLabel.setText("");
             return;
         }
-        if (isCorrect) {
+        if (session.isCorrect()) {
             feedbackLabel.setText("Riktig!");
             feedbackLabel.getStyleClass().add("correct");
         } else {
             feedbackLabel.setText("Feil!");
             feedbackLabel.getStyleClass().add("incorrect");
         }
-    }
-
-    private void render() {
-        Question currentQuestion = session.getCurrentQuestion();
-
-        if (session.isFinished()) {
-            renderFinished();
-            return;
-        }
-
-        Option[] options = currentQuestion.getOptions();
-        renderAnswerButtons(options);
-
-        renderFeedbackLabel();
-
-        questionLabel.setText(currentQuestion.getQuestion());
-        nextButton.setText("→");
-        nextButton.setVisible(answered);
-    }
-
-    @FXML
-    public void handleAnswer(ActionEvent event) {
-        if (answered)
-            return;
-        answered = true;
-
-        Button selectedButton = (Button) event.getSource();
-        UUID selectedId = (UUID) selectedButton.getUserData();
-        if (selectedId == null)
-            return;
-
-        Question currentQuestion = session.getCurrentQuestion();
-        UUID correctId = currentQuestion.getCorrectOptionId();
-        isCorrect = selectedId.equals(correctId);
-
-        if (isCorrect) {
-            session.incrementScore();
-        }
-        render();
-    }
-
-    @FXML
-    public void handleNext(ActionEvent event) {
-        if (session.isFinished()) {
-            try {
-                Main.setRoot("Home");
-            } catch (IOException e) {
-                e.printStackTrace();
-            }
-            return;
-        }
-        session.nextQuestion();
-        answered = false;
-        render();
     }
 }
