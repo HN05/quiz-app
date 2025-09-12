@@ -13,21 +13,26 @@ public class HomeController implements Controller {
     @FXML
     private Button loadButton;
 
-    @FXML
-    public void handleLoadQuiz() {
+    private final Context context = Context.getInstance();
+
+    private File getFile() {
         FileChooser chooser = new FileChooser();
         chooser.setTitle("Load Quiz");
         chooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("JSON Files", "*.json"));
-        File selectedFile = chooser.showOpenDialog(loadButton.getScene().getWindow());
-        if (selectedFile != null) {
-            Context context = Context.getInstance();
-            context.loadQuiz(selectedFile.getPath());
-            try {
-                Main.setRoot("Primary");
-            } catch (IOException e) {
-                e.printStackTrace();
-            }
-            System.out.println("Quiz loaded: " + context.getTotalQuestions() + " questions");
+        return chooser.showOpenDialog(loadButton.getScene().getWindow());
+    }
+
+    @FXML
+    public void handleLoadQuiz() {
+        File selectedFile = getFile();
+        if (selectedFile == null) return;
+        
+        context.loadQuiz(selectedFile.getPath());
+        try {
+            Main.setRoot("Primary");
+        } catch (IOException e) {
+            e.printStackTrace();
         }
+        System.out.println("Quiz loaded: " + context.getTotalQuestions() + " questions");
     }
 }

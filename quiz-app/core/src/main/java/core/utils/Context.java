@@ -11,6 +11,7 @@ public class Context {
     private int currentQuestionIndex = 0;
     private int score = 0;
     private int totalQuestions = 0;
+    private boolean isFinished = false;
 
     private Context() {}
 
@@ -21,6 +22,7 @@ public class Context {
     public void loadQuiz(String filename) {
         score = 0;
         currentQuestionIndex = 0;
+        isFinished = false;
         QuizLoader loader = new QuizLoader();
         try {
             currentQuiz = loader.load(filename);
@@ -33,17 +35,20 @@ public class Context {
     }
 
     public Question getCurrentQuestion() {
-        if (currentQuiz == null || currentQuestionIndex >= currentQuiz.getQuestions().size()) {
+        if (currentQuiz == null) {
             return null;
         }
+        // should never be out of bounds
         return currentQuiz.getQuestions().get(currentQuestionIndex);
     }
 
     public void nextQuestion() {
-        if (currentQuiz != null) {
-            currentQuestionIndex++;
-            // Clamp it so it does not exceed question length
-            currentQuestionIndex = Math.min(currentQuestionIndex, totalQuestions-1);
+        if (isFinished || currentQuiz == null) return;
+        currentQuestionIndex++;
+        if (currentQuestionIndex == totalQuestions) {
+            // Quiz finished
+            currentQuestionIndex--; // put back in bounds
+            isFinished = true;
         }
     }
 
@@ -53,6 +58,10 @@ public class Context {
 
     public int getScore() {
         return score;
+    }
+
+    public boolean isFinished() {
+        return isFinished;
     }
 
     public int getTotalQuestions() {

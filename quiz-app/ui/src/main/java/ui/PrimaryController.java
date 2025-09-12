@@ -89,7 +89,7 @@ public class PrimaryController implements Controller, Initializable {
     private void render() {
         Question currentQuestion = context.getCurrentQuestion();
 
-        if (currentQuestion == null) {
+        if (context.isFinished()) {
             renderFinished();
             return;
         }
@@ -125,7 +125,7 @@ public class PrimaryController implements Controller, Initializable {
 
     @FXML
     public void handleNext(ActionEvent event) {
-        if (context.getCurrentQuestion() == null) {
+        if (context.isFinished()) {
             try {
                 Main.setRoot("Home");
             } catch (IOException e) {
@@ -136,6 +136,5 @@ public class PrimaryController implements Controller, Initializable {
         context.nextQuestion();
         answered = false;
         render();
-        System.out.println("Advanced to next question. Current index: " + context.getCurrentQuestionIndex());
     }
 }
