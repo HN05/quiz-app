@@ -5,7 +5,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 
-public class PrimaryController {
+public class PrimaryController implements Controller{
     @FXML private Label questionLabel;
     @FXML private Label feedbackLabel;
     @FXML private Button answer1;
