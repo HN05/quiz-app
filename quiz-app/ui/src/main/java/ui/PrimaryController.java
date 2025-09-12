@@ -1,51 +1,119 @@
 package ui;
 
-
 import core.utils.Context;
+import core.Question;
+import core.Option;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import java.io.IOException;
+import java.net.URL;
+import java.util.Arrays;
+import java.util.List;
+import java.util.ResourceBundle;
+import java.util.UUID;
 
-public class PrimaryController implements Controller{
+public class PrimaryController implements Controller, Initializable {
     @FXML private Label questionLabel;
     @FXML private Label feedbackLabel;
     @FXML private Button answer1;
     @FXML private Button answer2;
     @FXML private Button answer3;
     @FXML private Button answer4;
-    @FXML private Button loadButton;
+    @FXML private Button nextButton;
 
     Context context = Context.getInstance();
+    private boolean answered = false;
 
-    @FXML
-    public void chooseFiles() {
-        System.out.println("chooseFiles");
+    @Override
+    public void initialize(URL location, ResourceBundle resources) {
+        updateUI();
+    }
+
+    private void updateUI() {
+        Question q = context.getCurrentQuestion();
+        if (q == null) {
+            int total = context.getTotalQuestions();
+            if (total > 0) {
+                int right = context.getScore();
+                int wrong = total - right;
+                questionLabel.setText("Quiz completed! You got " + right + " right and " + wrong + " wrong.");
+            } else {
+                questionLabel.setText("Load a quiz first!");
+            }
+            answer1.setDisable(true);
+            answer2.setDisable(true);
+            answer3.setDisable(true);
+            answer4.setDisable(true);
+            nextButton.setText("Back to Home");
+            nextButton.setVisible(true);
+            feedbackLabel.setText("");
+            feedbackLabel.getStyleClass().removeAll("correct", "incorrect");
+            return;
+        }
+        questionLabel.setText(q.getQuestion());
+        Option[] opts = q.getOptions();
+        List<Button> answerButtons = Arrays.asList(answer1, answer2, answer3, answer4);
+        for (int i = 0; i < 4; i++) {
+            if (i < opts.length) {
+                answerButtons.get(i).setText(opts[i].getOptionString());
+                answerButtons.get(i).setUserData(opts[i].getId());
+                answerButtons.get(i).setDisable(false);
+            } else {
+                answerButtons.get(i).setText("");
+                answerButtons.get(i).setUserData(null);
+                answerButtons.get(i).setDisable(true);
+            }
+        }
+        answered = false;
+        nextButton.setText("→");
+        nextButton.setVisible(false);
+        feedbackLabel.setText("");
+        feedbackLabel.getStyleClass().removeAll("correct", "incorrect");
+        System.out.println("Updated UI for question: " + q.getQuestion());
     }
 
     @FXML
-    public void isCorrectAnswer() {
-        System.out.println("isCorrectAnswer");
+    public void handleAnswer(ActionEvent event) {
+        if (answered) return;
+        Button selectedButton = (Button) event.getSource();
+        UUID selectedId = (UUID) selectedButton.getUserData();
+        if (selectedId == null) return;
+        Question q = context.getCurrentQuestion();
+        UUID correctId = q.getCorrectOptionId();
+        boolean isCorrect = selectedId.equals(correctId);
+        if (isCorrect) {
+            feedbackLabel.setText("Riktig!");
+            feedbackLabel.getStyleClass().add("correct");
+            context.incrementScore();
+            System.out.println("Correct answer selected. Score updated to: " + context.getScore());
+        } else {
+            feedbackLabel.setText("Feil!");
+            feedbackLabel.getStyleClass().add("incorrect");
+            System.out.println("Incorrect answer selected.");
+        }
+        answer1.setDisable(true);
+        answer2.setDisable(true);
+        answer3.setDisable(true);
+        answer4.setDisable(true);
+        nextButton.setVisible(true);
+        answered = true;
     }
 
     @FXML
-    public void nextQuestion() {
-        System.out.println("nextQuestion");
-    }
-
-    @FXML
-    public void handleLoadQuiz() {
-        System.out.println("handleLoadQuiz");
-        context.loadQuiz();
-        var a = 0;
-    }
-
-    @FXML
-    public void handleAnswer() {
-        System.out.println("handleAnswer");
-    }
-
-    @FXML
-    public void handleNext() {
-        System.out.println("handleNext");
+    public void handleNext(ActionEvent event) {
+        if (context.getCurrentQuestion() == null) {
+            try {
+                Main.setRoot("Home");
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+            return;
+        }
+        context.nextQuestion();
+        updateUI();
+        System.out.println("Advanced to next question. Current index: " + context.getCurrentQuestionIndex());
     }
 }

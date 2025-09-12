@@ -7,6 +7,14 @@
     -fx-alignment: center;
 }
 
+#title {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-padding: 8px;
+    -fx-text-fill: black;
+    -fx-alignment: center;
+}
+
 .answer-button {
     -fx-font-size: 16px;
     -fx-background-color: linear-gradient(#f6f6f6, #eaeaea);
@@ -33,11 +41,11 @@
     -fx-text-fill: #333;
 }
 
-
 #feedback.correct {
-    -fx-text-fill: #1b5e20; 
+    -fx-text-fill: #1b5e20;
     -fx-font-weight: bold;
 }
+
 #feedback.incorrect {
     -fx-text-fill: #b71c1c;
     -fx-font-weight: bold;

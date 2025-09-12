@@ -3,7 +3,6 @@ package ui;
 import core.Quiz;
 import core.utils.QuizLoader;
 import java.io.IOException;
-import java.io.InputStream;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -14,19 +13,9 @@ import javafx.stage.Stage;
  * JavaFX App.
  */
 public class Main extends Application {
-
   private static Scene scene = null;
   private static Controller controller = null;
-  
-  /**
-   * Current scene.
-   *
-   * @return currently loaded scene
-   */
-  /* public static Scene getScene() {
-    return scene;
-  }
- */
+
   /**
    * Current controller.
    *
@@ -38,14 +27,14 @@ public class Main extends Application {
 
   @Override
   public void start(Stage stage) throws IOException {
-    loadPrimary();
+    loadHome();
     stage.setScene(scene);
     stage.setTitle("quiz-app");
     stage.show();
   }
 
-  static void loadPrimary() throws IOException {
-    scene = new Scene(loadFxml("Primary"), 640, 480);
+  static void loadHome() throws IOException {
+    scene = new Scene(loadFxml("Home"), 640, 480);
   }
 
   static void setRoot(String fxml) throws IOException {

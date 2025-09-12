@@ -11,7 +11,6 @@ import java.util.UUID;
 public class Option implements Serializable {
   private final String optionString;
   private final UUID id;
-
   /**
    * Constructs an Option with the specified text and ID.
    *
@@ -23,7 +22,6 @@ public class Option implements Serializable {
     this.optionString = optionString;
     this.id = id;
   }
-
   /**
    * Constructs an Option with the specified text and a random UUID.
    *
@@ -32,7 +30,6 @@ public class Option implements Serializable {
   public Option(String optionString) {
     this(optionString, UUID.randomUUID());
   }
-
   /**
    * Gets the text of the option.
    *
@@ -41,7 +38,6 @@ public class Option implements Serializable {
   public String getOptionString() {
     return optionString;
   }
-
   /**
    * Gets the unique identifier of the option.
    *

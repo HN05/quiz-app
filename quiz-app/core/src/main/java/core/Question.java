@@ -14,7 +14,6 @@ public class Question implements Serializable {
   private final String question;
   private final UUID correctOptionId;
   private final Option[] options;
-
   /**
    * Constructs a Question with the specified text, correct option ID, and options.
    *
@@ -30,7 +29,6 @@ public class Question implements Serializable {
     this.correctOptionId = correctOptionId;
     this.options = Arrays.copyOf(options, options.length);
   }
-
   /**
    * Gets the correct option for this question.
    *
@@ -46,7 +44,6 @@ public class Question implements Serializable {
     }
     throw new IllegalStateException("No correct option in correct options");
   }
-
   /**
    * Gets the UUID of the correct option.
    *
@@ -55,7 +52,6 @@ public class Question implements Serializable {
   public UUID getCorrectOptionId() {
     return correctOptionId;
   }
-
   /**
    * Gets a copy of the options array.
    *
@@ -64,7 +60,6 @@ public class Question implements Serializable {
   public Option[] getOptions() {
     return Arrays.copyOf(options, options.length);
   }
-
   /**
    * Gets the question text.
    *

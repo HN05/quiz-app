@@ -12,7 +12,6 @@ import java.util.List;
 public class Quiz implements Iterable<Question>, Serializable {
   private final List<Question> questions;
   private final String name;
-
   /**
    * Constructs a Quiz with the specified questions and name.
    *
@@ -25,7 +24,6 @@ public class Quiz implements Iterable<Question>, Serializable {
     this.questions = List.copyOf(questions);
     this.name = name;
   }
-
   /**
    * Gets the name of the quiz.
    *
@@ -34,7 +32,6 @@ public class Quiz implements Iterable<Question>, Serializable {
   public String getName() {
     return name;
   }
-
   /**
    * Returns an iterator over the quiz's questions.
    *
@@ -44,7 +41,6 @@ public class Quiz implements Iterable<Question>, Serializable {
   public Iterator<Question> iterator() {
     return questions.iterator();
   }
-
   /**
    * Gets an immutable copy of the quiz's questions.
    *
