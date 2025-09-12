@@ -24,9 +24,12 @@ public class PrimaryController implements Controller{
     @FXML
     public void nextQuestion() {}
 
+    @FXML
+    public void handleLoadQuiz() {}
 
+    @FXML
+    public void handleAnswer() {}
 
-
-
-    
+    @FXML
+    public void handleNext() {}
 }
