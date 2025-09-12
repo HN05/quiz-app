@@ -6,7 +6,7 @@ import core.Quiz;
 
 public class Context {
     private static final Context instance = new Context();
-    private Quiz currentlyLoadedQuiz;
+    // private Quiz currentlyLoadedQuiz;
 
     private Context(){}
 
@@ -14,6 +14,7 @@ public class Context {
         return instance;
     }
     public void loadQuiz(){
+        /*
         QuizLoader quizLoader = new QuizLoader();
         try {
             currentlyLoadedQuiz = quizLoader.load("questions.json");
@@ -21,6 +22,7 @@ public class Context {
         catch(IOException e){
             e.printStackTrace();
         }
+        */
     }
 
 }
