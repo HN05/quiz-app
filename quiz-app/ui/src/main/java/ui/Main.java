@@ -1,31 +1,71 @@
-
-// [MADE BY GROK 4]
 package ui;
 
-import core.Quiz;  // Import from core module
+import java.io.IOException;
 import javafx.application.Application;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.Label;
-import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 
+/**
+ * JavaFX App.
+ */
 public class Main extends Application {
 
-    @Override
-    public void start(Stage stage) {
-        // Minimal integration with core: Create a Quiz and display something
-        String quizInfo = "Quiz";
+  private static Scene scene = null;
+  private static Controller controller = null;
+  
+  /**
+   * Current scene.
+   *
+   * @return currently loaded scene
+   */
+  public static Scene getScene() {
+    return scene;
+  }
 
-        Label label = new Label(quizInfo);
-        StackPane root = new StackPane(label);
-        Scene scene = new Scene(root, 300, 200);  // Small window
+  /**
+   * Current controller.
+   *
+   * @return currently loaded controller
+   */
+  public static Controller getController() {
+    return controller;
+  }
 
-        stage.setTitle("Bare-Bones Quiz App");
-        stage.setScene(scene);
-        stage.show();
+  @Override
+  public void start(Stage stage) throws IOException {
+    loadPrimary();
+    stage.setScene(scene);
+    stage.setTitle("quiz-app");
+    stage.show();
+  }
+
+  static void loadPrimary() throws IOException {
+    scene = new Scene(loadFxml("Primary"), 640, 480);
+  }
+
+  static void setRoot(String fxml) throws IOException {
+    scene.setRoot(loadFxml(fxml));
+  }
+
+  private static Parent loadFxml(String fxml) throws IOException {
+    String resource = "/" + fxml + ".fxml"; // load from classpath root
+    FXMLLoader fxmlLoader = new FXMLLoader(Main.class.getResource(resource));
+    if (fxmlLoader.getLocation() == null) {
+      throw new IOException("FXML resource not found on classpath: " + resource);
     }
+    final Parent root = fxmlLoader.load();
+    controller = fxmlLoader.getController();
+    return root;
+  }
 
-    public static void main(String[] args) {
-        launch();
-    }
+  /**
+   * Main method.
+   *
+   * @param args program arguments
+   */
+  public static void main(String[] args) {
+    launch(args);
+  }
 }
