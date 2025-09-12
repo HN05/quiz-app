@@ -21,7 +21,7 @@
             <padding>
                 <Insets top="20" right="20" bottom="20" left="20"/>
             </padding>
-            <!-- Spørsmål -->
+            <!-- Questions -->
             <Label fx:id="questionLabel" wrapText="true" id="questionHeader" VBox.vgrow="NEVER" text="Her kommer spørsmålene!"/>
             <HBox spacing="8" alignment="CENTER">
                 <Label fx:id="feedbackLabel" id="feedback" wrapText="true" VBox.vgrow="NEVER"
@@ -33,7 +33,7 @@
           
             <!-- Spacer -->
             <Region VBox.vgrow="ALWAYS"/>
-            <!-- Svarknapper (2x2) -->
+            <!-- Answer buttons (2x2) -->
             <GridPane hgap="12" vgap="12">
                 <columnConstraints>
                     <ColumnConstraints percentWidth="50"/>
