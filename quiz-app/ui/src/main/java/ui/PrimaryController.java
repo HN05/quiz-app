@@ -1,6 +1,7 @@
 package ui;
 
 
+import core.utils.Context;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -14,6 +15,7 @@ public class PrimaryController implements Controller{
     @FXML private Button answer4;
     @FXML private Button loadButton;
 
+    Context context = Context.getInstance();
 
     @FXML
     public void chooseFiles() {}
@@ -25,7 +27,10 @@ public class PrimaryController implements Controller{
     public void nextQuestion() {}
 
     @FXML
-    public void handleLoadQuiz() {}
+    public void handleLoadQuiz() {
+        context.loadQuiz();
+        var a = 0;
+    }
 
     @FXML
     public void handleAnswer() {}
