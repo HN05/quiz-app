@@ -1,30 +1,27 @@
 package core.utils;
 
+import java.io.File;
+import java.io.IOException;
+import java.io.InputStream;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import core.Quiz;
 
-import java.io.File;
-import java.io.Serializable;
-import java.net.URL;
-
 public class QuizLoader {
-    ObjectMapper objectMapper = new ObjectMapper();
-    URL url;
-    public QuizLoader(){
-        url = Quiz.class.getResource("questions.json");
+    private final ObjectMapper mapper = new ObjectMapper();
+
+    public void save(Quiz quiz, String filename) throws IOException {
+        mapper.writeValue(new File(filename), quiz);
     }
 
-    public Quiz Load(){
-        return null;
+    public void save(Quiz quiz) throws IOException {
+        save(quiz, "quiz.json");
     }
-    public void Save(Quiz q){
-        try{
-            objectMapper.writeValueAsString(q);
-            
 
-        }
-        catch(Exception e){
-            
-        }
+    public Quiz load(String filename) throws IOException {
+        return mapper.readValue(new File(filename), Quiz.class);
+    }
+
+    public Quiz load(InputStream inputStream) throws IOException {
+        return mapper.readValue(inputStream, Quiz.class);
     }
 }
