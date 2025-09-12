@@ -18,23 +18,34 @@ public class PrimaryController implements Controller{
     Context context = Context.getInstance();
 
     @FXML
-    public void chooseFiles() {}
+    public void chooseFiles() {
+        System.out.println("chooseFiles");
+    }
 
     @FXML
-    public void isCorrectAnswer() {}
+    public void isCorrectAnswer() {
+        System.out.println("isCorrectAnswer");
+    }
 
     @FXML
-    public void nextQuestion() {}
+    public void nextQuestion() {
+        System.out.println("nextQuestion");
+    }
 
     @FXML
     public void handleLoadQuiz() {
+        System.out.println("handleLoadQuiz");
         context.loadQuiz();
         var a = 0;
     }
 
     @FXML
-    public void handleAnswer() {}
+    public void handleAnswer() {
+        System.out.println("handleAnswer");
+    }
 
     @FXML
-    public void handleNext() {}
+    public void handleNext() {
+        System.out.println("handleNext");
+    }
 }
