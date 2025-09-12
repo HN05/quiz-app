@@ -12,13 +12,13 @@
     },
     {
       "type": "java",
-      "name": "Launch modules-template - multi-module, multi-package ",
+      "name": "Launch quiz-app",
       "request": "launch",
-      "mainClass": "calc.ui/ui.App",
-      "projectName": "modules-ui",
+      "mainClass": "quiz.ui/ui.Main",
+      "projectName": "quiz-ui",
       "vmArgs": [
         "--add-opens",
-        "calc.ui/ui=ALL-UNNAMED",
+        "quiz.ui/ui=ALL-UNNAMED",
         "--add-exports",
         "javafx.graphics/com.sun.javafx.application=ALL-UNNAMED",
         "--add-opens",
