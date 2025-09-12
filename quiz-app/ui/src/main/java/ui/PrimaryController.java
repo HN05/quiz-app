@@ -1,6 +1,6 @@
 package ui;
 
-import core.utils.Context;
+import core.utils.QuizSession;
 import core.Question;
 import core.Option;
 import javafx.event.ActionEvent;
@@ -16,16 +16,23 @@ import java.util.ResourceBundle;
 import java.util.UUID;
 
 public class PrimaryController implements Controller, Initializable {
-    @FXML private Label questionLabel;
-    @FXML private Label feedbackLabel;
-    @FXML private Button answer1;
-    @FXML private Button answer2;
-    @FXML private Button answer3;
-    @FXML private Button answer4;
-    @FXML private Button nextButton;
+    @FXML
+    private Label questionLabel;
+    @FXML
+    private Label feedbackLabel;
+    @FXML
+    private Button answer1;
+    @FXML
+    private Button answer2;
+    @FXML
+    private Button answer3;
+    @FXML
+    private Button answer4;
+    @FXML
+    private Button nextButton;
     private List<Button> answerButtons;
 
-    Context context = Context.getInstance();
+    QuizSession session = QuizSession.getInstance();
     private boolean answered = false;
     private boolean isCorrect = false;
 
@@ -36,9 +43,9 @@ public class PrimaryController implements Controller, Initializable {
     }
 
     private void renderFinished() {
-        int total = context.getTotalQuestions();
+        int total = session.getTotalQuestions();
         if (total > 0) {
-            int right = context.getScore();
+            int right = session.getScore();
             int wrong = total - right;
             questionLabel.setText("Quiz completed! You got " + right + " right and " + wrong + " wrong.");
         } else {
@@ -87,9 +94,9 @@ public class PrimaryController implements Controller, Initializable {
     }
 
     private void render() {
-        Question currentQuestion = context.getCurrentQuestion();
+        Question currentQuestion = session.getCurrentQuestion();
 
-        if (context.isFinished()) {
+        if (session.isFinished()) {
             renderFinished();
             return;
         }
@@ -106,26 +113,28 @@ public class PrimaryController implements Controller, Initializable {
 
     @FXML
     public void handleAnswer(ActionEvent event) {
-        if (answered) return;
+        if (answered)
+            return;
         answered = true;
 
         Button selectedButton = (Button) event.getSource();
         UUID selectedId = (UUID) selectedButton.getUserData();
-        if (selectedId == null) return;
+        if (selectedId == null)
+            return;
 
-        Question currentQuestion = context.getCurrentQuestion();
+        Question currentQuestion = session.getCurrentQuestion();
         UUID correctId = currentQuestion.getCorrectOptionId();
         isCorrect = selectedId.equals(correctId);
 
         if (isCorrect) {
-            context.incrementScore();
+            session.incrementScore();
         }
         render();
     }
 
     @FXML
     public void handleNext(ActionEvent event) {
-        if (context.isFinished()) {
+        if (session.isFinished()) {
             try {
                 Main.setRoot("Home");
             } catch (IOException e) {
@@ -133,7 +142,7 @@ public class PrimaryController implements Controller, Initializable {
             }
             return;
         }
-        context.nextQuestion();
+        session.nextQuestion();
         answered = false;
         render();
     }

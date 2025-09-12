@@ -5,17 +5,18 @@ import core.utils.QuizLoader;
 import core.Question;
 import java.io.IOException;
 
-public class Context {
-    private static final Context instance = new Context();
+public class QuizSession {
+    private static final QuizSession instance = new QuizSession();
     private Quiz currentQuiz;
     private int currentQuestionIndex = 0;
     private int score = 0;
     private int totalQuestions = 0;
     private boolean isFinished = false;
 
-    private Context() {}
+    private QuizSession() {
+    }
 
-    public static Context getInstance() {
+    public static QuizSession getInstance() {
         return instance;
     }
 
@@ -43,7 +44,8 @@ public class Context {
     }
 
     public void nextQuestion() {
-        if (isFinished || currentQuiz == null) return;
+        if (isFinished || currentQuiz == null)
+            return;
         currentQuestionIndex++;
         if (currentQuestionIndex == totalQuestions) {
             // Quiz finished

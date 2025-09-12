@@ -1,6 +1,6 @@
 package ui;
 
-import core.utils.Context;
+import core.utils.QuizSession;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -13,7 +13,7 @@ public class HomeController implements Controller {
     @FXML
     private Button loadButton;
 
-    private final Context context = Context.getInstance();
+    private final QuizSession context = QuizSession.getInstance();
 
     private File getFile() {
         FileChooser chooser = new FileChooser();
@@ -25,8 +25,9 @@ public class HomeController implements Controller {
     @FXML
     public void handleLoadQuiz() {
         File selectedFile = getFile();
-        if (selectedFile == null) return;
-        
+        if (selectedFile == null)
+            return;
+
         context.loadQuiz(selectedFile.getPath());
         try {
             Main.setRoot("Primary");
