@@ -19,17 +19,15 @@ public class Context {
     }
 
     public void loadQuiz(String filename) {
+        score = 0;
+        currentQuestionIndex = 0;
         QuizLoader loader = new QuizLoader();
         try {
             currentQuiz = loader.load(filename);
-            currentQuestionIndex = 0;
-            score = 0;
             totalQuestions = currentQuiz.getQuestions().size();
         } catch (IOException e) {
             e.printStackTrace();
             currentQuiz = null;
-            currentQuestionIndex = 0;
-            score = 0;
             totalQuestions = 0;
         }
     }
@@ -43,11 +41,9 @@ public class Context {
 
     public void nextQuestion() {
         if (currentQuiz != null) {
-            if (currentQuestionIndex < currentQuiz.getQuestions().size() - 1) {
-                currentQuestionIndex++;
-            } else {
-                currentQuestionIndex = currentQuiz.getQuestions().size();
-            }
+            currentQuestionIndex++;
+            // Clamp it so it does not exceed question length
+            currentQuestionIndex = Math.min(currentQuestionIndex, totalQuestions-1);
         }
     }
 
