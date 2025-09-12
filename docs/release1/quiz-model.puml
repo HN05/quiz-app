@@ -7,6 +7,8 @@ class Quiz{
     -String name
     -List<Question> questions
     +getName():String
+    +iterator():Iterator<Question>
+    +getQuestions():List<Question>
 }
 class Question{
     -String question
