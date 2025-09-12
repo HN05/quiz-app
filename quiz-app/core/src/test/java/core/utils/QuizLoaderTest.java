@@ -1,71 +1,79 @@
 package core.utils;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.UUID;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+import core.Option;
+import core.Question;
+import core.Quiz;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.UUID;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.Assertions;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import core.*;
 
+/**
+ * Tests for the QuizLoader class.
+ */
 public class QuizLoaderTest {
-    private final String TEST_FILE = "test_quiz.json";
-    private final String QUESTIONS_FILE = "questions.json";  // No leading / needed for getResourceAsStream
-    private final ObjectMapper mapper = new ObjectMapper();
+  private final String testFile = "test_quiz.json";
+  private final String questionsFile = "questions.json";
+  private final ObjectMapper mapper = new ObjectMapper();
 
-    @Test
-    void saveAndLoadTest() throws IOException {
-        // Create test data
-        Option[] options = new Option[2];
-        UUID correctId = new UUID(0, 0);
-        options[0] = new Option("Wrong", UUID.randomUUID());
-        options[1] = new Option("4", correctId);
-        Question q1 = new Question("2 + 2 = ?", correctId, options);
-        List<Question> questions = new ArrayList<>();
-        questions.add(q1);
-        Quiz originalQuiz = new Quiz(questions, "My Quiz");
+  @Test
+  void saveAndLoadTest() throws IOException {
+    // Create test data
+    Option[] options = new Option[2];
+    UUID correctId = new UUID(0, 0);
+    options[0] = new Option("Wrong", UUID.randomUUID());
+    options[1] = new Option("4", correctId);
+    Question q1 = new Question("2 + 2 = ?", correctId, options);
+    List<Question> questions = new ArrayList<>();
+    questions.add(q1);
+    Quiz originalQuiz = new Quiz(questions, "My Quiz");
 
-        // Save
-        QuizLoader loader = new QuizLoader();
-        loader.save(originalQuiz, TEST_FILE);
+    // Save
+    QuizLoader loader = new QuizLoader();
+    loader.save(originalQuiz, testFile);
 
-        // Load
-        Quiz loadedQuiz = loader.load(TEST_FILE);
+    // Load
+    Quiz loadedQuiz = loader.load(testFile);
 
-        // Assert equality
-        Assertions.assertEquals(originalQuiz.getName(), loadedQuiz.getName());
-        Assertions.assertEquals(1, loadedQuiz.getQuestions().size());
-        Question loadedQ = loadedQuiz.getQuestions().get(0);
-        Assertions.assertEquals("2 + 2 = ?", loadedQ.getQuestion());
-        Assertions.assertEquals("4", loadedQ.getCorrectOption().getOptionString());
+    // Assert equality
+    assertEquals(originalQuiz.getName(), loadedQuiz.getName());
+    assertEquals(1, loadedQuiz.getQuestions().size());
+    Question loadedQ = loadedQuiz.getQuestions().get(0);
+    assertEquals("2 + 2 = ?", loadedQ.getQuestion());
+    assertEquals("4", loadedQ.getCorrectOption().getOptionString());
 
-        // Cleanup
-        new File(TEST_FILE).delete();
-    }
+    // Cleanup
+    new File(testFile).delete();
+  }
 
-    @Test
-    void loadFromQuestionsFileTest() throws IOException {
-        // Load from classpath resource (works for both main and test resources)
-        InputStream is = QuizLoaderTest.class.getClassLoader().getResourceAsStream(QUESTIONS_FILE);
-        Assertions.assertNotNull(is, "questions.json must be in src/main/resources or src/test/resources");
+  @Test
+  void loadFromQuestionsFileTest() throws IOException {
+    // Load from classpath resource
+    InputStream is = QuizLoaderTest.class.getClassLoader().getResourceAsStream(questionsFile);
+    assertNotNull(is, "questions.json must be in src/main/resources or src/test/resources");
 
-        QuizLoader loader = new QuizLoader();
-        Quiz loadedQuiz = loader.load(is);
+    QuizLoader loader = new QuizLoader();
+    Quiz loadedQuiz = loader.load(is);
 
-        // Asserts based on questions.json structure
-        Assertions.assertEquals("Math Quiz", loadedQuiz.getName());
-        Assertions.assertEquals(1, loadedQuiz.getQuestions().size());
-        Question loadedQ = loadedQuiz.getQuestions().get(0);
-        Assertions.assertEquals("2 + 2 = ?", loadedQ.getQuestion());
-        Assertions.assertEquals("4", loadedQ.getCorrectOption().getOptionString());
-    }
+    // Asserts based on questions.json structure
+    assertEquals("Math Quiz", loadedQuiz.getName());
+    assertEquals(1, loadedQuiz.getQuestions().size());
+    Question loadedQ = loadedQuiz.getQuestions().get(0);
+    assertEquals("2 + 2 = ?", loadedQ.getQuestion());
+    assertEquals("4", loadedQ.getCorrectOption().getOptionString());
+  }
 
-    @Test
-    void loadNonExistentFileThrows() {
-        QuizLoader loader = new QuizLoader();
-        Assertions.assertThrows(IOException.class, () -> loader.load("nonexistent.json"));
-    }
+  @Test
+  void loadNonExistentFileThrows() {
+    QuizLoader loader = new QuizLoader();
+    assertThrows(IOException.class, () -> loader.load("nonexistent.json"));
+  }
 }
