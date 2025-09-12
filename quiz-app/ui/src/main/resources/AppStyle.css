@@ -17,6 +17,15 @@
     -fx-padding: 8 12 8 12;
 }
 
+.next-button {
+    -fx-font-size: 30px;
+    -fx-background-color: linear-gradient(#ffffff, #f0f0f0);
+    -fx-border-color: #999;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 6;
+}
+
 #feedback {
     -fx-font-size: 60px;
     -fx-padding: 6px 0 6px 0;

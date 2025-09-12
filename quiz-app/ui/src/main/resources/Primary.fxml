@@ -8,6 +8,8 @@
 <?import javafx.scene.layout.Priority?>
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+
 
 <AnchorPane xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="ui.PrimaryController" stylesheets="@AppStyle.css"
@@ -26,8 +28,14 @@
             <!-- Spørsmål -->
             <Label fx:id="questionLabel" wrapText="true" id="questionHeader" VBox.vgrow="NEVER" text="Her kommer spørsmålene!"/>
 
-            <Label fx:id="feedbackLabel" id="feedback" wrapText="true" VBox.vgrow="NEVER" text="Riktig!" maxWidth="Infinity" alignment="CENTER" textAlignment="CENTER"/>
-
+            <HBox spacing="8" alignment="CENTER" maxWidth="Infinity">
+                <Label fx:id="feedbackLabel" id="feedback" wrapText="true" VBox.vgrow="NEVER"
+                        text="Riktig!" maxWidth="Infinity" alignment="CENTER" textAlignment="CENTER"/>
+                <Button fx:id="nextButton" text="→" onAction="#handleNext"
+                        visible="True" prefWidth="50" prefHeight="50"
+                        styleClass="next-button"/>
+            </HBox>
+            
             <!-- Spacer -->
             <Region VBox.vgrow="ALWAYS"/>
 
