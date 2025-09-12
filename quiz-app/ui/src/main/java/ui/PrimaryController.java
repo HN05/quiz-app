@@ -27,6 +27,7 @@ public class PrimaryController implements Controller, Initializable {
 
     Context context = Context.getInstance();
     private boolean answered = false;
+    private boolean isCorrect = false;
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
@@ -60,7 +61,7 @@ public class PrimaryController implements Controller, Initializable {
                 Option option = options[i];
                 button.setText(option.getOptionString());
                 button.setUserData(option.getId());
-                button.setDisable(false);
+                button.setDisable(answered);
             } else {
                 // no option available for button
                 button.setText("");
@@ -70,47 +71,56 @@ public class PrimaryController implements Controller, Initializable {
         }
     }
 
+    private void renderFeedbackLabel() {
+        feedbackLabel.getStyleClass().removeAll("correct", "incorrect"); // clear the styles
+        if (!answered) {
+            feedbackLabel.setText("");
+            return;
+        }
+        if (isCorrect) {
+            feedbackLabel.setText("Riktig!");
+            feedbackLabel.getStyleClass().add("correct");
+        } else {
+            feedbackLabel.setText("Feil!");
+            feedbackLabel.getStyleClass().add("incorrect");
+        }
+    }
+
     private void render() {
         Question currentQuestion = context.getCurrentQuestion();
+
         if (currentQuestion == null) {
             renderFinished();
             return;
         }
+
+        Option[] options = currentQuestion.getOptions();
+        renderAnswerButtons(options);
+
+        renderFeedbackLabel();
+
         questionLabel.setText(currentQuestion.getQuestion());
-        renderAnswerButtons(currentQuestion.getOptions());
-        answered = false;
         nextButton.setText("→");
-        nextButton.setVisible(false);
-        feedbackLabel.setText("");
-        feedbackLabel.getStyleClass().removeAll("correct", "incorrect");
-        System.out.println("Rendered question: " + currentQuestion.getQuestion());
+        nextButton.setVisible(answered);
     }
 
     @FXML
     public void handleAnswer(ActionEvent event) {
         if (answered) return;
+        answered = true;
+
         Button selectedButton = (Button) event.getSource();
         UUID selectedId = (UUID) selectedButton.getUserData();
         if (selectedId == null) return;
+
         Question currentQuestion = context.getCurrentQuestion();
         UUID correctId = currentQuestion.getCorrectOptionId();
-        boolean isCorrect = selectedId.equals(correctId);
+        isCorrect = selectedId.equals(correctId);
+
         if (isCorrect) {
-            feedbackLabel.setText("Riktig!");
-            feedbackLabel.getStyleClass().add("correct");
             context.incrementScore();
-            System.out.println("Correct answer selected. Score updated to: " + context.getScore());
-        } else {
-            feedbackLabel.setText("Feil!");
-            feedbackLabel.getStyleClass().add("incorrect");
-            System.out.println("Incorrect answer selected.");
         }
-        answer1.setDisable(true);
-        answer2.setDisable(true);
-        answer3.setDisable(true);
-        answer4.setDisable(true);
-        nextButton.setVisible(true);
-        answered = true;
+        render();
     }
 
     @FXML
@@ -124,6 +134,7 @@ public class PrimaryController implements Controller, Initializable {
             return;
         }
         context.nextQuestion();
+        answered = false;
         render();
         System.out.println("Advanced to next question. Current index: " + context.getCurrentQuestionIndex());
     }
