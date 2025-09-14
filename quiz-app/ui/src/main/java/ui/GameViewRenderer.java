@@ -1,10 +1,9 @@
 package ui;
 
-import java.util.List;
-
 import core.model.Option;
 import core.model.Question;
 import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
+import java.util.List;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 
@@ -13,8 +12,11 @@ public class GameViewRenderer {
   private final Label questionLabel, feedbackLabel;
   private final Button nextButton;
 
-  @SuppressFBWarnings(value = "EI_EXPOSE_REP2", justification = "JavaFX controls are intentionally shared, renderer mutates them by design")
-  public GameViewRenderer(List<Button> answerButtons, Label questionLabel, Label feedbackLabel, Button nextButton) {
+  @SuppressFBWarnings(
+      value = "EI_EXPOSE_REP2",
+      justification = "JavaFX controls are intentionally shared, renderer mutates them by design")
+  public GameViewRenderer(
+      List<Button> answerButtons, Label questionLabel, Label feedbackLabel, Button nextButton) {
     this.answerButtons = answerButtons;
     this.questionLabel = questionLabel;
     this.feedbackLabel = feedbackLabel;

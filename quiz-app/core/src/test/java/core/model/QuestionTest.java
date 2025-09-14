@@ -8,21 +8,13 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
 
-import core.model.Option;
-import core.model.Question;
-
-/**
- * Tests for the Question class.
- */
+/** Tests for the Question class. */
 public class QuestionTest {
 
   @Test
   void testQuestionCreationAndGetters() {
     UUID correctId = UUID.randomUUID();
-    Option[] options = {
-        new Option("Wrong", UUID.randomUUID()),
-        new Option("Right", correctId)
-    };
+    Option[] options = {new Option("Wrong", UUID.randomUUID()), new Option("Right", correctId)};
     Question q = new Question("What is 2+2?", correctId, options);
     assertEquals("What is 2+2?", q.getQuestion());
     assertEquals(2, q.getOptions().length);
