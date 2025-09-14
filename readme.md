@@ -7,17 +7,17 @@ Prosjektet skal være konfigurert for eclipse che og kan åpnes i  eclipse che m
 Readme.md filen må inneholde en seksjon der du nevner den nødvendige java-versjonen, maven-versjonen og andre avhengigheter.
 
 ### Dependencies Versions  
-maven = 3.9.11
-java = 23.0.1-tem
-junit-jupiter = 5.13.4
-maven-compiler-plugin = 3.14.0
-maven-surefire-plugin = 3.5.3
-maven-checkstyle-plugin = 3.6.0
-spotbugs-maven-plugin = 4.9.3.0
-TestFX = 4.0.18
-Hamcrest = 3.0
-javafx-maven-plugin = 0.0.8
-Checkstyle tool = 11.0.1
+maven = 3.9.11  
+java = 23.0.1-tem  
+junit-jupiter = 5.13.4  
+maven-compiler-plugin = 3.14.0  
+maven-surefire-plugin = 3.5.3  
+maven-checkstyle-plugin = 3.6.0  
+spotbugs-maven-plugin = 4.9.3.0  
+TestFX = 4.0.18  
+Hamcrest = 3.0  
+javafx-maven-plugin = 0.0.8  
+Checkstyle tool = 11.0.1  
 
 ### How to run:
 ./> sdk env install
