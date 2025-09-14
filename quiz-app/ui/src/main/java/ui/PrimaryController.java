@@ -30,28 +30,31 @@ public class PrimaryController implements Controller, Initializable {
     private Button answer4;
     @FXML
     private Button nextButton;
-    private List<Button> answerButtons;
 
     private final QuizSession session = QuizSession.getInstance();
+    private GameViewRenderer viewRenderer = null;
 
-    // answered should be refactored out to seperate view class
+    // could make a view controller later if state becomes too much
     private boolean answered = false;
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
-        this.answerButtons = Arrays.asList(answer1, answer2, answer3, answer4);
+        List<Button> answerButtons = Arrays.asList(answer1, answer2, answer3, answer4);
+        this.viewRenderer = new GameViewRenderer(answerButtons, questionLabel, feedbackLabel, nextButton);
         render();
     }
 
     @FXML
     public void handleAnswer(ActionEvent event) {
-        if (answered) return;
+        if (answered)
+            return;
         answered = true;
 
         // Extract the id
         Button selectedButton = (Button) event.getSource();
         UUID selectedId = (UUID) selectedButton.getUserData();
-        if (selectedId == null) return;
+        if (selectedId == null)
+            return;
 
         session.sumbitAnswer(selectedId);
 
@@ -73,67 +76,20 @@ public class PrimaryController implements Controller, Initializable {
         render();
     }
 
-    // everything below should be refactored out into seperate view class
-
     private void render() {
         Question currentQuestion = session.getCurrentQuestion();
 
         if (session.isFinished()) {
-            renderFinished();
+            viewRenderer.renderFinished(session.getScore(), session.getTotalQuestions());
             return;
         }
 
         Option[] options = currentQuestion.getOptions();
-        renderAnswerButtons(options);
+        viewRenderer.renderAnswerButtons(options, answered);
 
-        renderFeedbackLabel();
+        viewRenderer.renderFeedbackLabel(answered, session.isCorrect());
 
-        questionLabel.setText(currentQuestion.getQuestion());
-        nextButton.setText("→");
-        nextButton.setVisible(answered);
-    }
-
-    private void renderFinished() {
-        questionLabel.setText("Quiz completed! You got " + session.getScore() + "/" + session.getTotalQuestions());
-        for (var button : answerButtons) {
-            button.setDisable(true);
-        }
-        nextButton.setText("Back to Home");
-        nextButton.setVisible(true);
-        feedbackLabel.setText("");
-        feedbackLabel.getStyleClass().removeAll("correct", "incorrect");
-    }
-
-    private void renderAnswerButtons(Option[] options) {
-        for (int i = 0; i < answerButtons.size(); i++) {
-            Button button = answerButtons.get(i);
-            if (i < options.length) {
-                // fill out option info
-                Option option = options[i];
-                button.setText(option.getOptionString());
-                button.setUserData(option.getId());
-                button.setDisable(answered);
-            } else {
-                // no option available for button
-                button.setText("");
-                button.setUserData(null);
-                button.setDisable(true);
-            }
-        }
-    }
-
-    private void renderFeedbackLabel() {
-        feedbackLabel.getStyleClass().removeAll("correct", "incorrect"); // clear the styles
-        if (!answered) {
-            feedbackLabel.setText("");
-            return;
-        }
-        if (session.isCorrect()) {
-            feedbackLabel.setText("Riktig!");
-            feedbackLabel.getStyleClass().add("correct");
-        } else {
-            feedbackLabel.setText("Feil!");
-            feedbackLabel.getStyleClass().add("incorrect");
-        }
+        viewRenderer.renderQuestionLabel(currentQuestion);
+        viewRenderer.renderNextButton(answered);
     }
 }
