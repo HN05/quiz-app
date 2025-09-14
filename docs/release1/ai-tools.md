@@ -1,3 +1,6 @@
+# Descripton of how we have used AI  
+We have used the models Grok 4, ChatGPT 5, ChatGPT (free) and Gemini 2.5 flash. We often use AI for writing simple code we easily could have written outselves but which would have taken much time to do. We also use AI when we need to learn about the code or get an overview of the code. If there is something in the code we don't understand or we don't understand Java, pom.xml files or .fxml files we often use Java. If Thobias wants to get things done fast Thobias likes to use Grok 4 because its the best coding model. 
+
 ## Thobias have used Grok 4 for these commits:  
 	1. dcd58ec51ccc5ef2ef9e461d55c3c109681cae18  
 	2. 116ca8ab769142be7c129e4330c291a299cf06bb
