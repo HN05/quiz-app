@@ -99,6 +99,7 @@ The project is structured into two main modules:
 └── readme.md
 ```
 
+
 ### Dependencies Versions  
 - maven = 3.9.11
 - java = 23.0.1-tem
