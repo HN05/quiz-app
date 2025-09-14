@@ -11,7 +11,6 @@ public class QuizSession {
     private static final QuizSession instance = new QuizSession();
     private Quiz currentQuiz;
     private Question currentQuestion;
-    private int currentQuestionIndex = 0;
     private int score = 0;
     private int totalQuestions = 0;
     private boolean isFinished = false;
