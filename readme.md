@@ -37,6 +37,71 @@ The project is structured into two main modules:
   - Controllers connecting the UI to the core logic.
   - FXML layouts for quiz screens.
 
+### Project Tree
+'''
+.
+├── devfile.yaml
+├── docs
+│   └── release1
+│       ├── quiz-model.png
+│       ├── quiz-model.puml
+│       └── userstories.md
+├── quiz-app
+│   ├── config
+│   │   ├── checkstyle
+│   │   │   └── eclipse-java-google-style.xml
+│   │   └── spotbugs
+│   │       └── exclude.xml
+│   ├── core
+│   │   ├── pom.xml
+│   │   └── src
+│   │       ├── main
+│   │       │   └── java
+│   │       │       ├── core
+│   │       │       │   ├── model
+│   │       │       │   │   ├── Option.java
+│   │       │       │   │   ├── Question.java
+│   │       │       │   │   └── Quiz.java
+│   │       │       │   ├── QuizLoader.java
+│   │       │       │   └── QuizSession.java
+│   │       │       └── module-info.java
+│   │       └── test
+│   │           ├── java
+│   │           │   └── core
+│   │           │       ├── model
+│   │           │       │   ├── QuestionTest.java
+│   │           │       │   └── QuizTest.java
+│   │           │       └── QuizLoaderTest.java
+│   │           └── resources
+│   │               └── questions.json
+│   ├── pom.xml
+│   ├── readme.md
+│   └── ui
+│       ├── pom.xml
+│       └── src
+│           ├── main
+│           │   ├── java
+│           │   │   ├── module-info.java
+│           │   │   └── ui
+│           │   │       ├── Controller.java
+│           │   │       ├── GameViewRenderer.java
+│           │   │       ├── HomeController.java
+│           │   │       ├── Main.java
+│           │   │       └── PrimaryController.java
+│           │   └── resources
+│           │       ├── AppStyle.css
+│           │       ├── Home.fxml
+│           │       └── Primary.fxml
+│           └── test
+│               └── java
+│                   └── ui
+│                       ├── QuizControllerTest.java
+│                       └── README.md
+├── quiz.json
+└── readme.md
+
+'''
+
 ### Links
 [Userstories](docs\userstories.md)
 [Quiz-app description](docs\quiz-app.md)
