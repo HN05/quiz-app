@@ -4,7 +4,38 @@ This document collects user stories intended to uncover requirements that the sy
 
 ---
 
-## Create Quiz (us-1)
+## Start Quiz (us-1)
+
+**As a quiz player I want to start a quiz from the main menu, so that I can begin answering questions.**
+
+### User needs
+- The user needs a way to begin playing a quiz.  
+
+### Important to be able to see
+- A list of available quizzes.  
+- The title of the selected quiz.  
+
+### Important to be able to do
+- Select and load a quiz from files.
+
+## Answer Question (us-2)
+
+**As a quiz player I want to select an answer option for each question.**
+
+### User needs
+- The user needs to interact with the question by choosing one of the given options.  
+- The system must register the chosen answer and give a response.  
+
+### Important to be able to see
+- The current question text.  
+- All available answer alternatives.  
+- If the answer was correct. 
+
+### Important to be able to do
+- Click/tap on an answer option.  
+- Proceed to the next question.  
+
+## Create Quiz (us-3)
 
 **As a quiz creator I want to be able to create a new quiz in the app, so that I can design my own quiz competitions.**
 
@@ -26,7 +57,7 @@ This document collects user stories intended to uncover requirements that the sy
 - Mark the correct answer.  
 - Edit or delete questions and answer alternatives.  
 
-## Time-based Scoring (us-2)
+## Time-based Scoring (us-4)
 
 **As a quiz player I want the score to depend on how fast I answer, so that I am rewarded for quick and correct responses.**
 
@@ -44,7 +75,7 @@ This document collects user stories intended to uncover requirements that the sy
 - Still receive fewer points if correct but slower.  
 - Get 0 points if the answer is incorrect, regardless of speed.  
 
-## Review Results (us-3)
+## Review Results (us-5)
 
 **As a quiz player I want to review my results after completing a quiz, so that I can see what I got right and wrong and learn from my mistakes.**
 
@@ -61,3 +92,4 @@ This document collects user stories intended to uncover requirements that the sy
 ### Important to be able to do
 - View a results page immediately after completing the quiz.  
 - Restart the quiz or return to the main menu. 
+
