@@ -19,43 +19,52 @@ public class QuizSession {
 
     private QuizSession() {
     }
+    
     public static QuizSession getInstance() {
         return instance;
     }
+    
     public int getScore() {
         return score;
     }
+    
     public int getTotalQuestions() {
         return totalQuestions;
     }
+    
     public boolean isFinished() {
         return isFinished;
     }
+    
     public boolean isCorrect() {
         return isCorrect;
     }
+    
     public Question getCurrentQuestion() {
         return currentQuestion;
     }
+    
     public Question nextQuestion() {
-        if(iterator.hasNext()){
+        if (iterator.hasNext()) {
             currentQuestion = iterator.next();
         }
-        else{
+        else {
             isFinished = true;
             return null;
         }
         return currentQuestion;
     }
+    
     public void sumbitAnswer(UUID optionId) {
-        if(optionId.equals(currentQuestion.getCorrectOptionId())){
+        if (optionId.equals(currentQuestion.getCorrectOptionId())) {
             score++;
             isCorrect = true;
         }
-        else{
+        else {
             isCorrect = false;
         }
     }
+    
     public void loadQuiz(String filename) {
         score = 0;
         QuizLoader loader = new QuizLoader();
@@ -69,6 +78,7 @@ public class QuizSession {
             e.printStackTrace();
             currentQuiz = null;
             totalQuestions = 0;
+            return;
         }
     }
 }
