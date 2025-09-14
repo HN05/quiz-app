@@ -1,6 +1,9 @@
 module quiz.ui {
     requires quiz.core;
     requires javafx.controls;
-    // [Grok 4] Remove: requires javafx.fxml;
-    opens ui to javafx.graphics;
+    requires javafx.fxml;
+    requires javafx.graphics;
+    exports ui;
+    //opens ui to javafx.graphics;
+    opens ui to javafx.fxml;
 }

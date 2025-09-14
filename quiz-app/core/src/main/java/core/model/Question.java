@@ -1,0 +1,72 @@
+package core.model;
+
+import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonProperty;
+
+import java.io.Serializable;
+import java.util.Arrays;
+import java.util.UUID;
+
+/**
+ * Represents a quiz question with a text, a correct option ID, and an array of options.
+ */
+public class Question implements Serializable {
+  private final String question;
+  private final UUID correctOptionId;
+  private final Option[] options;
+  /**
+   * Constructs a Question with the specified text, correct option ID, and options.
+   *
+   * @param question the question text
+   * @param correctOptionId the UUID of the correct option
+   * @param options the array of possible options
+   */
+  @JsonCreator
+  public Question(@JsonProperty("question") String question,
+                  @JsonProperty("correctOptionId") UUID correctOptionId,
+                  @JsonProperty("options") Option[] options) {
+    this.question = question;
+    this.correctOptionId = correctOptionId;
+    this.options = Arrays.copyOf(options, options.length);
+  }
+  /**
+   * Gets the correct option for this question.
+   *
+   * @return the correct Option
+   * @throws IllegalStateException if no option matches the correctOptionId
+   */
+  @JsonIgnore
+  public Option getCorrectOption() {
+    for (Option option : options) {
+      if (option.getId().equals(correctOptionId)) {
+        return option;
+      }
+    }
+    throw new IllegalStateException("No correct option in correct options");
+  }
+  /**
+   * Gets the UUID of the correct option.
+   *
+   * @return the correct option's UUID
+   */
+  public UUID getCorrectOptionId() {
+    return correctOptionId;
+  }
+  /**
+   * Gets a copy of the options array.
+   *
+   * @return an array of options
+   */
+  public Option[] getOptions() {
+    return Arrays.copyOf(options, options.length);
+  }
+  /**
+   * Gets the question text.
+   *
+   * @return the question text
+   */
+  public String getQuestion() {
+    return question;
+  }
+}
