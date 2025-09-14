@@ -3,14 +3,14 @@ package core.model;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import java.io.Serializable;
+import java.util.Objects;
 import java.util.UUID;
 
-/**
- * Represents an option for a quiz question, with a text string and a unique identifier.
- */
+/** Represents an option for a quiz question, with a text string and a unique identifier. */
 public class Option implements Serializable {
   private final String optionString;
   private final UUID id;
+
   /**
    * Constructs an Option with the specified text and ID.
    *
@@ -19,9 +19,12 @@ public class Option implements Serializable {
    */
   @JsonCreator
   public Option(@JsonProperty("optionString") String optionString, @JsonProperty("id") UUID id) {
+    Objects.requireNonNull(id);
+    Objects.requireNonNull(optionString);
     this.optionString = optionString;
     this.id = id;
   }
+
   /**
    * Constructs an Option with the specified text and a random UUID.
    *
@@ -30,6 +33,7 @@ public class Option implements Serializable {
   public Option(String optionString) {
     this(optionString, UUID.randomUUID());
   }
+
   /**
    * Gets the text of the option.
    *
@@ -38,6 +42,7 @@ public class Option implements Serializable {
   public String getOptionString() {
     return optionString;
   }
+
   /**
    * Gets the unique identifier of the option.
    *

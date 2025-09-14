@@ -1,12 +1,105 @@
-# ITP  
+# Quiz app 
 
 [Open repository in Eclipse Che](https://che.stud.ntnu.no/#https://git.ntnu.no/IT1901-2025-groups/gr2503)
 
-En README.md-fil (evt. en fil som README.md lenker til) inni kodingsprosjektet skal beskrive hva appen handler om og er ment å gjøre (når den er mer eller mindre ferdig). Ha med et illustrerende skjermbilde, så det er lettere å forstå. Det må også være minst to brukerhistorier for funksjonaliteten dere starter med.
-Prosjektet skal være konfigurert for eclipse che og kan åpnes i  eclipse che med lenke i README.md-fila. 
-Readme.md filen må inneholde en seksjon der du nevner den nødvendige java-versjonen, maven-versjonen og andre avhengigheter.
+### Links
+[Userstories](docs\userstories.md)
+[Quiz-app description](docs\quiz-app.md)
+[AI-tools documentation](docs/release1/ai-tools.md)
 
-### Dependencies Versions  
+### How to run
+#### Activate env with sdkman
+Run this to install dependencies: `sdk env install`
+Run this if already installed `sdk env`
+#### Run mvn clean install
+```sh
+./> cd quiz-app
+./quiz-app> mvn clean install  
+```
+#### Run the javafx
+```sh
+./quiz-app> cd ui  
+./quiz-app/ui> mvn javafx:run
+```
+
+### Repository Structure
+This repository contains the source code and documentation for the **Quiz App** project.  
+The main coding project is located inside the [`quiz-app`](quiz-app) folder.
+
+The project is structured into two main modules:
+- **core** – contains the domain logic of the application, including:
+  - Data models for quizzes, questions and options.
+  - Application model.
+  - Tests for core functionality.
+
+- **ui** – contains the user interface, including:
+  - Controllers connecting the UI to the core logic.
+  - FXML layouts for quiz screens.
+
+### Project Tree
+```
+├── devfile.yaml
+├── docs
+│   └── release1
+│       ├── quiz-model.png
+│       ├── quiz-model.puml
+│       └── userstories.md
+├── quiz-app
+│   ├── config
+│   │   ├── checkstyle
+│   │   │   └── eclipse-java-google-style.xml
+│   │   └── spotbugs
+│   │       └── exclude.xml
+│   ├── core
+│   │   ├── pom.xml
+│   │   └── src
+│   │       ├── main
+│   │       │   └── java
+│   │       │       ├── core
+│   │       │       │   ├── model
+│   │       │       │   │   ├── Option.java
+│   │       │       │   │   ├── Question.java
+│   │       │       │   │   └── Quiz.java
+│   │       │       │   ├── QuizLoader.java
+│   │       │       │   └── QuizSession.java
+│   │       │       └── module-info.java
+│   │       └── test
+│   │           ├── java
+│   │           │   └── core
+│   │           │       ├── model
+│   │           │       │   ├── QuestionTest.java
+│   │           │       │   └── QuizTest.java
+│   │           │       └── QuizLoaderTest.java
+│   │           └── resources
+│   │               └── questions.json
+│   ├── pom.xml
+│   ├── readme.md
+│   └── ui
+│       ├── pom.xml
+│       └── src
+│           ├── main
+│           │   ├── java
+│           │   │   ├── module-info.java
+│           │   │   └── ui
+│           │   │       ├── Controller.java
+│           │   │       ├── GameViewRenderer.java
+│           │   │       ├── HomeController.java
+│           │   │       ├── Main.java
+│           │   │       └── PrimaryController.java
+│           │   └── resources
+│           │       ├── AppStyle.css
+│           │       ├── Home.fxml
+│           │       └── Primary.fxml
+│           └── test
+│               └── java
+│                   └── ui
+│                       ├── QuizControllerTest.java
+│                       └── README.md
+├── quiz.json
+└── readme.md
+```
+
+### Dependencies Versions 
 maven = 3.9.11  
 java = 23.0.1-tem  
 junit-jupiter = 5.13.4  
@@ -18,56 +111,3 @@ TestFX = 4.0.18
 Hamcrest = 3.0  
 javafx-maven-plugin = 0.0.8  
 Checkstyle tool = 11.0.1  
-
-### How to run:
-./> sdk env install
-./> sdk env
-./> cd quiz-app
-./quiz-app> mvn clean install  
-./quiz-app> cd ui  
-./quiz-app/ui> mvn javafx:run  
-
-### Quiz-App structure overview:  
-.
-├── devfile.yaml  
-├── docs  
-├── quiz-app  
-│   ├── config  
-│   │   ├── checkstyle  
-│   │   │   └── eclipse-java-google-style.xml  
-│   │   └── spotbugs  
-│   │       └── exclude.xml  
-│   ├── core  
-│   │   ├── pom.xml  
-│   │   └── src  
-│   │       ├── main  
-│   │       │   ├── java  
-│   │       │   │   ├── core  
-│   │       │   │   │   ├── Question.java  
-│   │       │   │   │   └── Quiz.java  
-│   │       │   │   └── module-info.java  
-│   │       │   └── resources  
-│   │       │       └── questions.json  
-│   │       └── test  
-│   │           └── java  
-│   │               └── core  
-│   │                   ├── QuizTest.java  
-│   │                   └── QuestionTest.java  
-│   ├── pom.xml  
-│   └── ui  
-│       ├── pom.xml  
-│       └── src  
-│           ├── main  
-│           │   ├── java  
-│           │   │   ├── module-info.java  
-│           │   │   └── ui  
-│           │   │       ├── Main.java  
-│           │   │       └── QuizController.java  
-│           │   └── resources  
-│           │       └── ui  
-│           │           └── Quiz.fxml  
-│           └── test  
-│               └── java  
-│                   └── ui  
-│                       └── QuizControllerTest.java    
-└── readme.md  

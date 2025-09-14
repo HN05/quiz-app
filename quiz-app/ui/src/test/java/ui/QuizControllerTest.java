@@ -2,9 +2,7 @@ package ui;
 
 import org.junit.jupiter.api.Test;
 
-/**
- * Tests for the QuizController class.
- */
+/** Tests for the QuizController class. */
 public class QuizControllerTest {
 
   @Test

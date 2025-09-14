@@ -24,17 +24,60 @@ class Option{
     +getOptionString():String
     +getId():UUID
 }
-class AppState{
-    Quiz currentQuiz
-}
-class Context{
-    -Context()
-    +getInstance():Context
+class QuizSession{
+    -QuizSession()
+    +getInstance():QuizSession
     +getCurrentQuestion():Question
 }
+class QuizLoader{
+    + save(Quiz quiz, String filename)
+    + save(Quiz quiz)
+    + load() : Quiz 
+}
+interface Controller{}
+class HomeController{
+    -Button loadButton
+    -QuizSession context {readOnly}
+    -getFile():File
+    +handleLoadQuiz()
+    
+}
+class PrimaryController{
+    -Label questionLabel1
+    -Label feedBackLabel1
+    -Button answer1
+    -Button answer2
+    -Button answer3
+    -Button answer4
+    -Button nextButton
+    -QuizSession session : {readOnly}
+    -GameViewRenderer viewRenderer
+    -boolean answered
+    +initialize(URL location, ResourceBundle resources)
+    +handleAnswer(ActionEvent event)
+    +handleNext(ActionEvent event)
+    -render()
 
+}
+class GameViewRenderer{
+    -List<Button> answerButtons
+    -Label QuestionLabel
+    -Label feedBackLabel
+    -Button nextButton
+    +renderAnswerButtons(Option[] options, boolean answered)
+    +renderFinished(int score, int total)
+    +renderFeedbacklabel(boolean answered, boolean isCorrect)
+    +renderQuestionLabel(Question question)
+    +renderNextButton(boolean answered)
+}
+
+QuizSession --> QuizLoader
+Controller <-- HomeController : Implements
+Controller <-- PrimaryController : Implements
 Quiz --> Question : 1..*
-Context --> Context : 0..1
+PrimaryController --> QuizSession
+PrimaryController --> GameViewRenderer
 Iterable <-- Quiz : Implements Iterable<Question>
 Option <-- Question : 0..4
+QuizSession --> Quiz : 0..1
 @enduml

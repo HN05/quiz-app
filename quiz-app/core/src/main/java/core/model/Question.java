@@ -3,18 +3,17 @@ package core.model;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
-
 import java.io.Serializable;
 import java.util.Arrays;
+import java.util.Objects;
 import java.util.UUID;
 
-/**
- * Represents a quiz question with a text, a correct option ID, and an array of options.
- */
+/** Represents a quiz question with a text, a correct option ID, and an array of options. */
 public class Question implements Serializable {
   private final String question;
   private final UUID correctOptionId;
   private final Option[] options;
+
   /**
    * Constructs a Question with the specified text, correct option ID, and options.
    *
@@ -23,13 +22,24 @@ public class Question implements Serializable {
    * @param options the array of possible options
    */
   @JsonCreator
-  public Question(@JsonProperty("question") String question,
-                  @JsonProperty("correctOptionId") UUID correctOptionId,
-                  @JsonProperty("options") Option[] options) {
+  public Question(
+      @JsonProperty("question") String question,
+      @JsonProperty("correctOptionId") UUID correctOptionId,
+      @JsonProperty("options") Option[] options) {
+    Objects.requireNonNull(question);
+    Objects.requireNonNull(correctOptionId);
+    Objects.requireNonNull(options);
+    if (options.length > 4) {
+      throw new IllegalArgumentException("Length of options can't be greater than 4");
+    }
+    if (options.length == 0) {
+      throw new IllegalArgumentException("Options can't be empty");
+    }
     this.question = question;
     this.correctOptionId = correctOptionId;
     this.options = Arrays.copyOf(options, options.length);
   }
+
   /**
    * Gets the correct option for this question.
    *
@@ -45,6 +55,7 @@ public class Question implements Serializable {
     }
     throw new IllegalStateException("No correct option in correct options");
   }
+
   /**
    * Gets the UUID of the correct option.
    *
@@ -53,6 +64,7 @@ public class Question implements Serializable {
   public UUID getCorrectOptionId() {
     return correctOptionId;
   }
+
   /**
    * Gets a copy of the options array.
    *
@@ -61,6 +73,7 @@ public class Question implements Serializable {
   public Option[] getOptions() {
     return Arrays.copyOf(options, options.length);
   }
+
   /**
    * Gets the question text.
    *

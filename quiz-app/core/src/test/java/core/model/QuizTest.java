@@ -10,18 +10,12 @@ import java.util.List;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
 
-import core.model.Option;
-import core.model.Question;
-import core.model.Quiz;
-
-/**
- * Tests for the Quiz class.
- */
+/** Tests for the Quiz class. */
 public class QuizTest {
 
   @Test
   void testQuizCreationAndName() {
-    Question q1 = new Question("Q1?", UUID.randomUUID(), new Option[]{new Option("A")});
+    Question q1 = new Question("Q1?", UUID.randomUUID(), new Option[] {new Option("A")});
     List<Question> questions = List.of(q1);
     Quiz quiz = new Quiz(questions, "Math Quiz");
     assertEquals("Math Quiz", quiz.getName());
@@ -30,8 +24,8 @@ public class QuizTest {
 
   @Test
   void testQuizIteration() {
-    Question q1 = new Question("Q1?", UUID.randomUUID(), new Option[]{new Option("A")});
-    Question q2 = new Question("Q2?", UUID.randomUUID(), new Option[]{new Option("B")});
+    Question q1 = new Question("Q1?", UUID.randomUUID(), new Option[] {new Option("A")});
+    Question q2 = new Question("Q2?", UUID.randomUUID(), new Option[] {new Option("B")});
     List<Question> questions = List.of(q1, q2);
     Quiz quiz = new Quiz(questions, "Test Quiz");
     Iterator<Question> it = quiz.iterator();
@@ -44,11 +38,10 @@ public class QuizTest {
 
   @Test
   void testImmutableQuestionsList() {
-    Question q = new Question("Q?", UUID.randomUUID(), new Option[]{new Option("A")});
+    Question q = new Question("Q?", UUID.randomUUID(), new Option[] {new Option("A")});
     List<Question> original = new ArrayList<>(List.of(q));
     Quiz quiz = new Quiz(original, "Quiz");
-    original.add(new Question("Extra", UUID.randomUUID(),
-        new Option[]{new Option("B")}));
+    original.add(new Question("Extra", UUID.randomUUID(), new Option[] {new Option("B")}));
     assertEquals(1, quiz.getQuestions().size());
   }
 }

@@ -5,12 +5,9 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-
-import core.QuizLoader;
 import core.model.Option;
 import core.model.Question;
 import core.model.Quiz;
-
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
@@ -19,9 +16,7 @@ import java.util.List;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
 
-/**
- * Tests for the QuizLoader class.
- */
+/** Tests for the QuizLoader class. */
 public class QuizLoaderTest {
   private final String testFile = "test_quiz.json";
   private final String questionsFile = "questions.json";
