@@ -35,7 +35,13 @@ class QuizLoader{
     + load() : Quiz 
 }
 interface Controller{}
-class HomeController{}
+class HomeController{
+    -Button loadButton
+    -QuizSession context {readOnly}
+    -getFile():File
+    +handleLoadQuiz()
+    
+}
 class PrimaryController{
     -Label questionLabel1
     -Label feedBackLabel1
@@ -51,7 +57,7 @@ class PrimaryController{
     +handleAnswer(ActionEvent event)
     +handleNext(ActionEvent event)
     -render()
-    
+
 }
 class GameViewRenderer{
     -List<Button> answerButtons
