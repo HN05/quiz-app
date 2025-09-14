@@ -1,18 +1,15 @@
 package core;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-
 import core.model.Quiz;
-
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 
-/**
- * Handles loading and saving Quiz objects to/from JSON files.
- */
+/** Handles loading and saving Quiz objects to/from JSON files. */
 public class QuizLoader {
   private final ObjectMapper mapper = new ObjectMapper();
+
   /**
    * Saves a Quiz to a file with the specified filename.
    *
@@ -23,6 +20,7 @@ public class QuizLoader {
   public void save(Quiz quiz, String filename) throws IOException {
     mapper.writeValue(new File(filename), quiz);
   }
+
   /**
    * Saves a Quiz to the default file "quiz.json".
    *
@@ -32,6 +30,7 @@ public class QuizLoader {
   public void save(Quiz quiz) throws IOException {
     save(quiz, "quiz.json");
   }
+
   /**
    * Loads a Quiz from a file with the specified filename.
    *
@@ -42,6 +41,7 @@ public class QuizLoader {
   public Quiz load(String filename) throws IOException {
     return mapper.readValue(new File(filename), Quiz.class);
   }
+
   /**
    * Loads a Quiz from an InputStream.
    *
