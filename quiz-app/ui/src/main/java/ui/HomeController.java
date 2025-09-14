@@ -10,29 +10,29 @@ import java.io.IOException;
 import core.QuizSession;
 
 public class HomeController implements Controller {
-    @FXML
-    private Button loadButton;
+  @FXML
+  private Button loadButton;
 
-    private final QuizSession context = QuizSession.getInstance();
+  private final QuizSession context = QuizSession.getInstance();
 
-    private File getFile() {
-        FileChooser chooser = new FileChooser();
-        chooser.setTitle("Load Quiz");
-        chooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("JSON Files", "*.json"));
-        return chooser.showOpenDialog(loadButton.getScene().getWindow());
+  private File getFile() {
+    FileChooser chooser = new FileChooser();
+    chooser.setTitle("Load Quiz");
+    chooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("JSON Files", "*.json"));
+    return chooser.showOpenDialog(loadButton.getScene().getWindow());
+  }
+
+  @FXML
+  public void handleLoadQuiz() {
+    File selectedFile = getFile();
+    if (selectedFile == null)
+      return;
+
+    context.loadQuiz(selectedFile.getPath());
+    try {
+      Main.setRoot("Primary");
+    } catch (IOException e) {
+      e.printStackTrace();
     }
-
-    @FXML
-    public void handleLoadQuiz() {
-        File selectedFile = getFile();
-        if (selectedFile == null)
-            return;
-
-        context.loadQuiz(selectedFile.getPath());
-        try {
-            Main.setRoot("Primary");
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
+  }
 }
