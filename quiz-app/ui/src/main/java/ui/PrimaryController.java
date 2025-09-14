@@ -40,8 +40,8 @@ public class PrimaryController implements Controller, Initializable {
 
   @FXML
   public void handleAnswer(ActionEvent event) {
-    if (answered) { 
-      return; 
+    if (answered) {
+      return;
     }
     answered = true;
 
@@ -49,7 +49,7 @@ public class PrimaryController implements Controller, Initializable {
     Button selectedButton = (Button) event.getSource();
     UUID selectedId = (UUID) selectedButton.getUserData();
     if (selectedId == null) {
-      return; 
+      return;
     }
 
     session.sumbitAnswer(selectedId);
