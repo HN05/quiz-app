@@ -6,6 +6,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import java.io.Serializable;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Objects;
 
 /**
  * Represents a quiz containing a list of questions and a name.
@@ -22,6 +23,8 @@ public class Quiz implements Iterable<Question>, Serializable {
   @JsonCreator
   public Quiz(@JsonProperty("questions") List<Question> questions,
               @JsonProperty("name") String name) {
+	Objects.requireNonNull(questions);
+	Objects.requireNonNull(name);
     this.questions = List.copyOf(questions);
     this.name = name;
   }

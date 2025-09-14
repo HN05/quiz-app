@@ -6,6 +6,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 
 import java.io.Serializable;
 import java.util.Arrays;
+import java.util.Objects;
 import java.util.UUID;
 
 /**
@@ -26,6 +27,15 @@ public class Question implements Serializable {
   public Question(@JsonProperty("question") String question,
                   @JsonProperty("correctOptionId") UUID correctOptionId,
                   @JsonProperty("options") Option[] options) {
+	Objects.requireNonNull(question);
+	Objects.requireNonNull(correctOptionId);
+	Objects.requireNonNull(options);
+	if (options.length > 4) {
+		throw new IllegalArgumentException("Length of options can't be greater than 4");
+	} 
+	if (options.length == 0) {
+		throw new IllegalArgumentException("Options can't be empty");
+	}
     this.question = question;
     this.correctOptionId = correctOptionId;
     this.options = Arrays.copyOf(options, options.length);
