@@ -13,7 +13,7 @@ public class GameViewRenderer {
   private final Label questionLabel, feedbackLabel;
   private final Button nextButton;
 
-  @SuppressFBWarnings(value = "EI_EXPOSE_REP2", justification = "JavaFX controls are intentionally shared; renderer mutates them by design")
+  @SuppressFBWarnings(value = "EI_EXPOSE_REP2", justification = "JavaFX controls are intentionally shared, renderer mutates them by design")
   public GameViewRenderer(List<Button> answerButtons, Label questionLabel, Label feedbackLabel, Button nextButton) {
     this.answerButtons = answerButtons;
     this.questionLabel = questionLabel;
@@ -57,10 +57,10 @@ public class GameViewRenderer {
       return;
     }
     if (isCorrect) {
-      feedbackLabel.setText("Riktig!");
+      feedbackLabel.setText("Correct!");
       feedbackLabel.getStyleClass().add("correct");
     } else {
-      feedbackLabel.setText("Feil!");
+      feedbackLabel.setText("Wrong!");
       feedbackLabel.getStyleClass().add("incorrect");
     }
   }
