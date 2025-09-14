@@ -16,7 +16,7 @@ public class QuizSession {
     private int totalQuestions = 0;
     private boolean isFinished = false;
     private boolean isCorrect = false;
-    private Iterator iterator;
+    private Iterator<Question> iterator;
 
     private QuizSession() {
     }
@@ -40,7 +40,7 @@ public class QuizSession {
     }
     public Question nextQuestion() {
         if(iterator.hasNext()){
-            currentQuestion = (Question)iterator.next();
+            currentQuestion = iterator.next();
         }
         else{
             isFinished = true;
@@ -65,6 +65,7 @@ public class QuizSession {
             iterator = currentQuiz.iterator();
             nextQuestion();
             totalQuestions = currentQuiz.getQuestions().size();
+            isFinished = false;
         } catch (IOException e) {
             e.printStackTrace();
             currentQuiz = null;
