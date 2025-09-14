@@ -22,7 +22,9 @@ public class HomeController implements Controller {
   @FXML
   public void handleLoadQuiz() {
     File selectedFile = getFile();
-    if (selectedFile == null) return;
+    if (selectedFile == null) {
+      return;
+    }
 
     context.loadQuiz(selectedFile.getPath());
     try {

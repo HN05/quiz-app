@@ -40,13 +40,17 @@ public class PrimaryController implements Controller, Initializable {
 
   @FXML
   public void handleAnswer(ActionEvent event) {
-    if (answered) return;
+    if (answered) { 
+      return; 
+    }
     answered = true;
 
     // Extract the id
     Button selectedButton = (Button) event.getSource();
     UUID selectedId = (UUID) selectedButton.getUserData();
-    if (selectedId == null) return;
+    if (selectedId == null) {
+      return; 
+    }
 
     session.sumbitAnswer(selectedId);
 

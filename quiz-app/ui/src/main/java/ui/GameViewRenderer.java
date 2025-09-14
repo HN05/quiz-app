@@ -9,7 +9,8 @@ import javafx.scene.control.Label;
 
 public class GameViewRenderer {
   private final List<Button> answerButtons;
-  private final Label questionLabel, feedbackLabel;
+  private final Label questionLabel;
+  private final Label feedbackLabel;
   private final Button nextButton;
 
   @SuppressFBWarnings(
