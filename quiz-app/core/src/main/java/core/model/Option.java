@@ -3,6 +3,7 @@ package core.model;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import java.io.Serializable;
+import java.util.Objects;
 import java.util.UUID;
 
 /**
@@ -19,6 +20,8 @@ public class Option implements Serializable {
    */
   @JsonCreator
   public Option(@JsonProperty("optionString") String optionString, @JsonProperty("id") UUID id) {
+	Objects.requireNonNull(id);
+	Objects.requireNonNull(optionString);
     this.optionString = optionString;
     this.id = id;
   }
