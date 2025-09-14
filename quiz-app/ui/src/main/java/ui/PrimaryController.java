@@ -34,6 +34,7 @@ public class PrimaryController implements Controller, Initializable {
     private final QuizSession session = QuizSession.getInstance();
     private GameViewRenderer viewRenderer = null;
 
+    // could make a view controller later if state becomes too much
     private boolean answered = false;
 
     @Override
@@ -88,8 +89,7 @@ public class PrimaryController implements Controller, Initializable {
 
         viewRenderer.renderFeedbackLabel(answered, session.isCorrect());
 
-        questionLabel.setText(currentQuestion.getQuestion());
-        nextButton.setText("→");
-        nextButton.setVisible(answered);
+        viewRenderer.renderQuestionLabel(currentQuestion);
+        viewRenderer.renderNextButton(answered);
     }
 }

@@ -3,6 +3,7 @@ package ui;
 import java.util.List;
 
 import core.model.Option;
+import core.model.Question;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 
@@ -60,5 +61,14 @@ public class GameViewRenderer {
       feedbackLabel.setText("Feil!");
       feedbackLabel.getStyleClass().add("incorrect");
     }
+  }
+
+  public void renderQuestionLabel(Question question) {
+    questionLabel.setText(question.getQuestion());
+  }
+
+  public void renderNextButton(boolean answered) {
+    nextButton.setText("→");
+    nextButton.setVisible(answered);
   }
 }
