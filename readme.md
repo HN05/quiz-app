@@ -38,7 +38,7 @@ The project is structured into two main modules:
   - FXML layouts for quiz screens.
 
 ### Project Tree
-'''
+```
 .
 ├── devfile.yaml
 ├── docs
@@ -99,8 +99,7 @@ The project is structured into two main modules:
 │                       └── README.md
 ├── quiz.json
 └── readme.md
-
-'''
+```
 
 ### Links
 [Userstories](docs\userstories.md)
