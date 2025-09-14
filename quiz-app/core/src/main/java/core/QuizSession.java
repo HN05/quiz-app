@@ -68,15 +68,15 @@ public class QuizSession {
         QuizLoader loader = new QuizLoader();
         try {
             currentQuiz = loader.load(filename);
-            iterator = currentQuiz.iterator();
-            nextQuestion();
-            totalQuestions = currentQuiz.getQuestions().size();
-            isFinished = false;
         } catch (IOException e) {
             e.printStackTrace();
             currentQuiz = null;
             totalQuestions = 0;
             return;
         }
+        isFinished = false;
+        totalQuestions = currentQuiz.getQuestions().size();
+        iterator = currentQuiz.iterator();
+        nextQuestion();
     }
 }
