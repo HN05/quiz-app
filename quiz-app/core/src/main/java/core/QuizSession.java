@@ -45,13 +45,11 @@ public class QuizSession {
     }
     
     public Question nextQuestion() {
-        if (iterator.hasNext()) {
-            currentQuestion = iterator.next();
-        }
-        else {
+        if (!iterator.hasNext()) {
             isFinished = true;
             return null;
         }
+        currentQuestion = iterator.next();
         return currentQuestion;
     }
     
