@@ -79,4 +79,5 @@ PrimaryController --> QuizSession
 PrimaryController --> GameViewRenderer
 Iterable <-- Quiz : Implements Iterable<Question>
 Option <-- Question : 0..4
+QuizSession --> Quiz : 0..1
 @enduml
