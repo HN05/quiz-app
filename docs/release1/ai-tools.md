@@ -1,0 +1,14 @@
+## Thobias have used Grok 4 for these commits:  
+	1. dcd58ec51ccc5ef2ef9e461d55c3c109681cae18  
+### The reason for using AI for commit 1 is that Thobias didnt want to spent so much time coding so he wanted to speed through with the help of Grok 4    
+  
+## Henrik has used chat gpt 5 for these commits:   
+	1. 02a315c4907fa3087798fc2f4c9df029e2a80d34    
+### The reason for using AI for commit 1 is that Henrik thought it had no difference to use AI for this case because he understood the format of the JSON anyways  
+  
+## Jonas has used chat gpt (free) and Gemini 2.5 flash for these commits:  
+	1. 02a315c4907fa3087798fc2f4c9df029e2a80d34  
+	2. 329ce197fe94a02482172587ed0816b0624ed12c  
+	3. 756acc7069db5b55ae631f06e3a8643bc71e68a4  
+### The reason for using AI for commit 1 and 2 is that its faster and the code gets more structured  
+### The reason for using AI for commit 3 was to get an overview of the whole project to know what to write the .md file  
