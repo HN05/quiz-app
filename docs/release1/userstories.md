@@ -1,7 +1,6 @@
 # User Stories
 
-This document collects user stories intended to uncover requirements that the system must fulfill.  
-The stories are written in a semi-formal manner: structured, but not overly rigid.  
+This document collects user stories intended to uncover requirements that the system must fulfill.   
 
 ---
 
