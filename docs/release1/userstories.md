@@ -4,7 +4,7 @@ This document collects user stories intended to uncover requirements that the sy
 
 ---
 
-## Start Quiz (us-1)
+## Start Quiz (us-1) (part of relase 1)
 
 **As a quiz player I want to start a quiz from the main menu, so that I can begin answering questions.**
 
@@ -18,7 +18,7 @@ This document collects user stories intended to uncover requirements that the sy
 ### Important to be able to do
 - Select and load a quiz from files.
 
-## Answer Question (us-2)
+## Answer Question (us-2) (part of relase 1)
 
 **As a quiz player I want to select an answer option for each question.**
 
