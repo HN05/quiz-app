@@ -53,11 +53,10 @@ public class PrimaryController implements Controller, Initializable {
         // Extract the id
         Button selectedButton = (Button) event.getSource();
         UUID selectedId = (UUID) selectedButton.getUserData();
-        if (selectedId == null)
+        if (selectedId == null){
             return;
-
+        }
         session.sumbitAnswer(selectedId);
-
         render();
     }
 
