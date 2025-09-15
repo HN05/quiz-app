@@ -21,6 +21,9 @@ Run this if already installed `sdk env`
 ./quiz-app> cd ui  
 ./quiz-app/ui> mvn javafx:run
 ```
+#### Load quiz
+Click "load quiz" on starting page.
+Then select [quiz.json](quiz.json) in root folder (gr2503).
 
 ### Repository Structure
 This repository contains the source code and documentation for the **Quiz App** project.  
