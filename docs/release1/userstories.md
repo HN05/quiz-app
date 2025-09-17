@@ -9,7 +9,7 @@ This document collects user stories intended to uncover requirements that the sy
 **As a quiz player I want to start a quiz from the main menu, so that I can begin answering questions.**
 
 ### User needs
-- The user needs a way to begin playing a quiz.  
+- The user needs a way to begin playing a quiz.
 
 ### Important to be able to see
 - A list of available quizzes.  
