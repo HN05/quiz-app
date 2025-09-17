@@ -1,8 +1,8 @@
 # Quiz App
 
 # Links
-[AI-tools documentation](docs/release1/ai-tools.md)
-[Userstories](docs/release1/userstories.md)
+[AI-tools documentation](ai-tools.md)
+[Userstories](userstories.md)
 
 ## Images/screenshots
 Below are screenshots of the quiz interface and a diagram of the quiz-model (work in progress):
