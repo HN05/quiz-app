@@ -28,7 +28,7 @@ public class HomeController implements Controller {
 
     context.loadQuiz(selectedFile.getPath());
     try {
-      Main.setRoot("Primary");
+      Main.setRoot("QuizPlayer");
     } catch (IOException e) {
       e.printStackTrace();
     }
