@@ -5,6 +5,7 @@ import core.model.Quiz;
 import java.io.IOException;
 import java.util.Iterator;
 import java.util.UUID;
+import persistence.QuizLoader;
 
 public class QuizSession {
   private static final QuizSession instance = new QuizSession();
