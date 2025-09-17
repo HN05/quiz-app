@@ -17,3 +17,18 @@ body:
       label: Location
       description: Where is the issue? (file name, section header, or URL).
       placeholder: readme.md > Installation section
+  - type: dropdown
+    id: userstory
+    attributes:
+      label: Userstory
+      description: What Userstory is this relevant to
+      options:
+        - None
+        - "#92 (Userstory 1, start quiz)"
+        - "#94 (Userstory 2, answer question)"
+        - "#80 (Userstory 3, create quiz)"
+        - "#79 (Userstory 4, time based scoring)"
+        - "#78 (Userstory 5, review results)"
+    validations:
+      required: true
+
