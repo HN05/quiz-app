@@ -5,9 +5,10 @@ import core.model.Quiz;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
+import core.QuizStorage;
 
 /** Handles loading and saving Quiz objects to/from JSON files. */
-public class QuizLoader {
+public class QuizLoader implements QuizStorage{
   private final ObjectMapper mapper = new ObjectMapper();
 
   /**

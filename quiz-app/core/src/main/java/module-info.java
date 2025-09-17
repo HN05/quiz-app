@@ -6,5 +6,6 @@ module quiz.core {
       com.fasterxml.jackson.databind;
 
   requires com.fasterxml.jackson.databind;
-  requires persistence;
+
+  
 }

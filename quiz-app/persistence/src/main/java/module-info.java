@@ -1,4 +1,9 @@
 module quiz.persistence {
-  exports persistence to core.model;
+  
+  exports persistence;
+
   requires com.fasterxml.jackson.databind;
+  requires quiz.core;
+
+
 }
