@@ -3,14 +3,14 @@
 # Links
 [AI-tools documentation](docs/release1/ai-tools.md)
 [Userstories](docs/release1/userstories.md)
-[quiz-model](images/quiz-model.png)
 
 ## Images/screenshots
-Below is an example screenshot of the quiz interface (work in progress):
+Below are screenshots of the quiz interface and a diagram of the quiz-model (work in progress):
 
 ![Start page](images/image.png)
 ![Question scene](images/image-1.png)
 ![Response scene](images/image-2.png)
+![quiz-model](images/quiz-model.png)
 
 ## About the Project
 This project is a simple quiz application inspired by platforms like Kahoot, but designed for single-player use.  
