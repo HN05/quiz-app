@@ -29,7 +29,7 @@ body:
       label: Userstory
       description: What Userstory is this relevant to
       options:
-        - None
+        - "None"
         - "#92 (Userstory 1, start quiz)"
         - "#94 (Userstory 2, answer question)"
         - "#80 (Userstory 3, create quiz)"
