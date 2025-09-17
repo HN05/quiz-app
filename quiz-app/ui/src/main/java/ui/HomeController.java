@@ -33,4 +33,13 @@ public class HomeController implements Controller {
       e.printStackTrace();
     }
   }
+
+  @FXML
+  public void handleCreateQuiz() {
+    try {
+      Main.setRoot("CreateQuiz");
+    } catch (IOException e) {
+      e.printStackTrace();
+    }
+  }
 }
