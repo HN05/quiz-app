@@ -3,6 +3,7 @@
 [Open repository in Eclipse Che](https://che.stud.ntnu.no/#https://git.ntnu.no/IT1901-2025-groups/gr2503)
 
 ### Links
+#### Release 1
 [readme.md](docs/release1/readme.md)
 [Userstories](docs/release1/userstories.md)
 [AI-tools documentation](docs/release1/ai-tools.md)
