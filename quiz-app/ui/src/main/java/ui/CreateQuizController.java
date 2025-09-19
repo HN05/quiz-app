@@ -9,6 +9,7 @@ import java.io.File;
 import java.io.IOException;
 import java.net.URL;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.ResourceBundle;
 import java.util.UUID;
@@ -38,20 +39,19 @@ public class CreateQuizController implements Controller, Initializable {
   @FXML private Button saveButton;
   @FXML private Button removeButton;
 
-  private ToggleGroup toggleGroup;
   private List<Question> questions = new ArrayList<>();
   private int editingIndex = -1;
+  private CreateQuizViewLogic viewLogic;
 
   @Override
   public void initialize(URL location, ResourceBundle resources) {
-    toggleGroup = new ToggleGroup();
-    rb1.setToggleGroup(toggleGroup);
-    rb2.setToggleGroup(toggleGroup);
-    rb3.setToggleGroup(toggleGroup);
-    rb4.setToggleGroup(toggleGroup);
-    rb1.setSelected(true);
     quizNameField.setText("Untitled Quiz");
     removeButton.setVisible(false);
+
+    var options = Arrays.asList(option1Field, option2Field, option3Field, option4Field);
+    var radioButtons = Arrays.asList(rb1, rb2, rb3, rb4);
+
+    viewLogic = new CreateQuizViewLogic(options, radioButtons);
 
     // Handle ListView selection for editing
     questionsList.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<String>() {
