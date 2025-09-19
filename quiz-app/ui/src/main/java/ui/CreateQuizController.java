@@ -206,39 +206,9 @@ public class CreateQuizController implements Controller, Initializable {
     }
   }
 
-  private void loadQuestionToFields(Question q) {
-    questionTextArea.setText(q.getQuestion());
-    Option[] opts = q.getOptions();
-    option1Field.setText(opts.length > 0 ? opts[0].getOptionString() : "");
-    option2Field.setText(opts.length > 1 ? opts[1].getOptionString() : "");
-    option3Field.setText(opts.length > 2 ? opts[2].getOptionString() : "");
-    option4Field.setText(opts.length > 3 ? opts[3].getOptionString() : "");
-
-    UUID correctId = q.getCorrectOptionId();
-    if (correctId != null) {
-      for (int i = 0; i < 4; i++) {
-        if (opts.length > i && opts[i].getId().equals(correctId)) {
-          switch (i) {
-            case 0:
-              toggleGroup.selectToggle(rb1);
-              break;
-            case 1:
-              toggleGroup.selectToggle(rb2);
-              break;
-            case 2:
-              toggleGroup.selectToggle(rb3);
-              break;
-            case 3:
-              toggleGroup.selectToggle(rb4);
-              break;
-            default:
-              // Unexpected index, no action
-              break;
-          }
-          break;
-        }
-      }
-    }
+  private void loadQuestionToFields(Question question) {
+    questionTextArea.setText(question.getQuestion());
+    viewLogic.loadQuestion(question);
   }
 
   private void showAlert(Alert.AlertType type, String title, String content) {

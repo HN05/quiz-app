@@ -3,7 +3,9 @@ package ui;
 import java.util.List;
 import java.util.UUID;
 
-import javafx.scene.control.Alert;
+import core.model.Option;
+import core.model.Question;
+import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import javafx.scene.control.RadioButton;
 import javafx.scene.control.TextField;
 import javafx.scene.control.ToggleGroup;
@@ -13,6 +15,9 @@ public class CreateQuizViewLogic {
   private List<RadioButton> correctOptionButtons;
   private ToggleGroup toggleGroup;
 
+  @SuppressFBWarnings(
+      value = "EI_EXPOSE_REP2",
+      justification = "JavaFX controls are intentionally shared, renderer mutates them by design")
   public CreateQuizViewLogic(List<TextField> options, List<RadioButton> correctOptionButtons) {
     this.options = options;
     this.correctOptionButtons = correctOptionButtons;
@@ -46,5 +51,19 @@ public class CreateQuizViewLogic {
       throw new IllegalStateException("Somehow no correct id (is null)");
     }
     return correctId;
+  }
+
+  public void loadQuestion(Question question) {
+    Option[] opts = question.getOptions();
+    UUID correctId = question.getCorrectOptionId();
+    for (int i = 0; i < opts.length; i++) {
+      Option opt = opts[i];
+      var field = options.get(i);
+      field.setText(opt.getOptionString());
+
+      if (opt.getId().equals(correctId)) {
+        toggleGroup.selectToggle(correctOptionButtons.get(i));
+      }
+    }
   }
 }
