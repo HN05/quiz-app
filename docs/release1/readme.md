@@ -1,5 +1,17 @@
 # Quiz App
 
+# Links
+[AI-tools documentation](ai-tools.md)
+[Userstories](userstories.md)
+
+## Images/screenshots
+Below are screenshots of the quiz interface and a diagram of the quiz-model (work in progress):
+
+![Start page](images/image.png)
+![Question scene](images/image-1.png)
+![Response scene](images/image-2.png)
+![quiz-model](images/quiz-model.png)
+
 ## About the Project
 This project is a simple quiz application inspired by platforms like Kahoot, but designed for single-player use.  
 The purpose of the app is to let users create, play, and review quizzes in an intuitive way.  
@@ -20,19 +32,3 @@ The app is intended as a fun learning tool.
 - [ ] Time-based scoring (faster answers = more points)  
 - [ ] Review results after finishing a quiz  
 - [ ] Create and edit your own quizzes  
-
----
-
-## Screenshot
-Below is an example screenshot of the quiz interface (work in progress):
-
-![Start page](image.png)
-
-![Question scene](image-1.png)
-
-![Response scene](image-2.png)
-
----
-
-### Documentation
-For detailed user stories see [here](userstories.md).

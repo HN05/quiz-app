@@ -15,17 +15,24 @@ import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 
-public class PrimaryController implements Controller, Initializable {
-  @FXML private Label questionLabel;
-  @FXML private Label feedbackLabel;
-  @FXML private Button answer1;
-  @FXML private Button answer2;
-  @FXML private Button answer3;
-  @FXML private Button answer4;
-  @FXML private Button nextButton;
+public class QuizPlayerController implements Controller, Initializable {
+  @FXML
+  private Label questionLabel;
+  @FXML
+  private Label feedbackLabel;
+  @FXML
+  private Button answer1;
+  @FXML
+  private Button answer2;
+  @FXML
+  private Button answer3;
+  @FXML
+  private Button answer4;
+  @FXML
+  private Button nextButton;
 
   private final QuizSession session = QuizSession.getInstance();
-  private GameViewRenderer viewRenderer = null;
+  private QuizPlayerViewLogic viewLogic = null;
 
   // could make a view controller later if state becomes too much
   private boolean answered = false;
@@ -33,8 +40,7 @@ public class PrimaryController implements Controller, Initializable {
   @Override
   public void initialize(URL location, ResourceBundle resources) {
     List<Button> answerButtons = Arrays.asList(answer1, answer2, answer3, answer4);
-    this.viewRenderer =
-        new GameViewRenderer(answerButtons, questionLabel, feedbackLabel, nextButton);
+    this.viewLogic = new QuizPlayerViewLogic(answerButtons, questionLabel, feedbackLabel, nextButton);
     render();
   }
 
@@ -76,16 +82,16 @@ public class PrimaryController implements Controller, Initializable {
     Question currentQuestion = session.getCurrentQuestion();
 
     if (session.isFinished()) {
-      viewRenderer.renderFinished(session.getScore(), session.getTotalQuestions());
+      viewLogic.renderFinished(session.getScore(), session.getTotalQuestions());
       return;
     }
 
     Option[] options = currentQuestion.getOptions();
-    viewRenderer.renderAnswerButtons(options, answered);
+    viewLogic.renderAnswerButtons(options, answered);
 
-    viewRenderer.renderFeedbackLabel(answered, session.isCorrect());
+    viewLogic.renderFeedbackLabel(answered, session.isCorrect());
 
-    viewRenderer.renderQuestionLabel(currentQuestion);
-    viewRenderer.renderNextButton(answered);
+    viewLogic.renderQuestionLabel(currentQuestion);
+    viewLogic.renderNextButton(answered);
   }
 }
