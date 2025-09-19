@@ -60,7 +60,7 @@ public class QuizSession {
     }
   }
 
-  public void loadQuiz(QuizStorage loader, String filename) {
+  public void loadQuiz(IQuizIO loader, String filename) {
     score = 0;
     try{
       currentQuiz = loader.load(filename);

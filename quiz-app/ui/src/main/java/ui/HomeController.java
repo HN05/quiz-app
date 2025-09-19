@@ -1,7 +1,7 @@
 package ui;
 
 import core.QuizSession;
-import core.QuizStorage;
+import core.IQuizIO;
 
 import java.io.File;
 import java.io.IOException;
@@ -29,7 +29,7 @@ public class HomeController implements Controller {
       return;
     }
 
-    QuizStorage loader = new QuizLoader();
+    IQuizIO loader = new QuizLoader();
     context.loadQuiz(loader, selectedFile.getPath());
     try {
       Main.setRoot("Primary");
