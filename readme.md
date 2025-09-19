@@ -12,11 +12,12 @@
 [AI-tools documentation](docs/release1/ai-tools.md)
 
 #### Release 2
-[reademe.md](docs/release2/readme.md)
+[readme.md](docs/release2/readme.md)
 [AI-tools documentation](docs/release1/ai-tools.md)
 [Teamwork](/docs/release2/teamwork.md)
 [Code-quality](docs/release2/code-quality.md)
 [Workflow](docs/release2/workflow.md)
+[Workpractices](docs/release2/work-practices.md)
 
 
 ### How to run
