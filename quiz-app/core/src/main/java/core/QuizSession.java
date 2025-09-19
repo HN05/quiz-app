@@ -60,10 +60,9 @@ public class QuizSession {
     }
   }
 
-  public void loadQuiz(String filename) {
+  public void loadQuiz(IQuizIO loader, String filename) {
     score = 0;
-    QuizLoader loader = new QuizLoader();
-    try {
+    try{
       currentQuiz = loader.load(filename);
     } catch (IOException e) {
       e.printStackTrace();
