@@ -31,7 +31,6 @@ public class PrimaryController implements Controller, Initializable {
   private boolean answered = false;
 
   @Override
-  
   public void initialize(URL location, ResourceBundle resources) {
     List<Button> answerButtons = Arrays.asList(answer1, answer2, answer3, answer4);
     this.viewRenderer =
