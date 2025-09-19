@@ -112,19 +112,8 @@ public class CreateQuizController implements Controller, Initializable {
     }
 
     // Determine correct option ID based on radio button
-    UUID correctId = null;
-    RadioButton selectedRb = (RadioButton) toggleGroup.getSelectedToggle();
-    if (selectedRb != null) {
-      if (selectedRb == rb1) correctId = optionIds[0];
-      else if (selectedRb == rb2) correctId = optionIds[1];
-      else if (selectedRb == rb3) correctId = optionIds[2];
-      else if (selectedRb == rb4) correctId = optionIds[3];
-    }
-    if (correctId == null) {
-      showAlert(Alert.AlertType.ERROR, "Error", "Please select a correct option.");
-      return;
-    }
-
+    UUID correctId = viewLogic.getCorrectId(optionIds);
+    
     // Create question
     Question newQuestion = new Question(questionText, correctId, options);
 
@@ -200,11 +189,7 @@ public class CreateQuizController implements Controller, Initializable {
 
   private void clearFields() {
     questionTextArea.clear();
-    option1Field.clear();
-    option2Field.clear();
-    option3Field.clear();
-    option4Field.clear();
-    toggleGroup.selectToggle(rb1);
+    viewLogic.clearFields();
   }
 
   private void clearEditingMode() {
