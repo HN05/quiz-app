@@ -1,11 +1,14 @@
 package ui;
 
 import core.QuizSession;
+import core.QuizStorage;
+
 import java.io.File;
 import java.io.IOException;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.stage.FileChooser;
+import persistence.QuizLoader;
 
 public class HomeController implements Controller {
   @FXML private Button loadButton;
@@ -26,7 +29,8 @@ public class HomeController implements Controller {
       return;
     }
 
-    context.loadQuiz(selectedFile.getPath());
+    QuizStorage loader = new QuizLoader();
+    context.loadQuiz(loader, selectedFile.getPath());
     try {
       Main.setRoot("Primary");
     } catch (IOException e) {

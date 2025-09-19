@@ -5,7 +5,6 @@ import core.model.Quiz;
 import java.io.IOException;
 import java.util.Iterator;
 import java.util.UUID;
-import persistence.QuizLoader;
 
 public class QuizSession {
   private static final QuizSession instance = new QuizSession();
@@ -61,10 +60,9 @@ public class QuizSession {
     }
   }
 
-  public void loadQuiz(String filename) {
+  public void loadQuiz(QuizStorage loader, String filename) {
     score = 0;
-    QuizStorage loader = new QuizLoader();
-    try {
+    try{
       currentQuiz = loader.load(filename);
     } catch (IOException e) {
       e.printStackTrace();
