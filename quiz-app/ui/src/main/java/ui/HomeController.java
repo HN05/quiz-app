@@ -8,7 +8,7 @@ import java.io.IOException;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.stage.FileChooser;
-import persistence.QuizLoader;
+import persistence.QuizPersistence;
 
 public class HomeController implements Controller {
   @FXML private Button loadButton;
@@ -29,7 +29,7 @@ public class HomeController implements Controller {
       return;
     }
 
-    IQuizIO loader = new QuizLoader();
+    IQuizIO loader = new QuizPersistence();
     context.loadQuiz(loader, selectedFile.getPath());
     try {
       Main.setRoot("QuizPlayer");
