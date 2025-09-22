@@ -13,6 +13,7 @@ import persistence.QuizPersistence;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
+import java.nio.file.FileSystems;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -23,6 +24,7 @@ public class QuizPersistenceTest {
   private final String testFile = "test_quiz.json";
   private final String questionsFile = "quiz.json";
   private final ObjectMapper mapper = new ObjectMapper();
+  private final String fileSepartor = FileSystems.getDefault().getSeparator();
 
   @Test
   void saveAndLoadTest() throws IOException {
@@ -51,7 +53,7 @@ public class QuizPersistenceTest {
     assertEquals("4", loadedQ.getCorrectOption().getOptionString());
 
     // Cleanup
-    new File(testFile).delete();
+    new File(".." + fileSepartor + ".." + fileSepartor + "quizlibrary" + fileSepartor + testFile).delete();
   }
 
   @Test
