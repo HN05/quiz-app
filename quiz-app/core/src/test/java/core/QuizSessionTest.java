@@ -5,7 +5,12 @@ import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.fail;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -24,8 +29,11 @@ public class QuizSessionTest {
     setPrivate(session, "isFinished", false);
     setPrivate(session, "isCorrect", false);
     setPrivate(session, "currentQuestion", null);
+
+    
+    // loader inn en quiz med 5 spørsmål
+    session.loadQuiz("quiz.json");
   }
-  
 
   private static void setPrivate(Object target, String fileName, Object value) {
     try {
@@ -36,6 +44,7 @@ public class QuizSessionTest {
       throw new RuntimeException(e);
     }
   }
+
   private static void getPrivate(Object target, String fileName) {
     try {
       Field f = target.getClass().getDeclaredField(fileName);
@@ -47,7 +56,7 @@ public class QuizSessionTest {
   }
 
   private static Question makeQuestion(String text, UUID correctId) {
-    Option o1 = new Option("Riktig", correctId);           // matcher correctId
+    Option o1 = new Option("Riktig", correctId); // matcher correctId
     Option o2 = new Option("Feil 1", UUID.randomUUID());
     Option o3 = new Option("Feil 2", UUID.randomUUID());
     Option o4 = new Option("Feil 3", UUID.randomUUID());
@@ -62,17 +71,41 @@ public class QuizSessionTest {
     setPrivate(session, "currentQuestion", q);
     setPrivate(session, "score", 0);
 
-    //If correct answer
+    // If correct answer
     session.sumbitAnswer(correctId);
     assertEquals(1, session.getScore());
     assertTrue(session.isCorrect(), "isCorrect should be true if the answer is correct");
 
-
-    //If wrong anser
+    // If wrong anser
     session.sumbitAnswer(UUID.randomUUID());
     assertEquals(1, session.getScore());
     assertFalse(session.isCorrect(), "isCorrect should be false if the answer is wrong");
   }
 
+  @Test
+  void hasNextQuestion() {
+    for (int i = 0; i < 5; i++) {
+      Question qNext = null;
+
+      try {
+        qNext = session.nextQuestion();
+      } catch (Exception e) {
+        e.printStackTrace();
+        fail("nextQuestion kastet en exception");
+      }
+
+      if (i == 4) {
+        assertNull(qNext);
+        assertTrue(session.isFinished());
+      } else {
+        assertNotNull(qNext);
+        assertFalse(session.isFinished());
+        assertSame(qNext, session.getCurrentQuestion());
+
+      }
+
+    }
+
+  }
 
 }
