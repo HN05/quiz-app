@@ -21,12 +21,11 @@ import org.junit.jupiter.api.Test;
 /** Tests for the QuizLoader class. */
 public class QuizPersistenceTest {
   private final String testFile = "test_quiz.json";
-  private final String questionsFile = "questions.json";
+  private final String questionsFile = "quiz.json";
   private final ObjectMapper mapper = new ObjectMapper();
 
   @Test
   void saveAndLoadTest() throws IOException {
-    System.out.println("Hei balle");
     // Create test data
     Option[] options = new Option[2];
     UUID correctId = new UUID(0, 0);
@@ -66,7 +65,7 @@ public class QuizPersistenceTest {
 
     // Asserts based on questions.json structure
     assertEquals("Math Quiz", loadedQuiz.getName());
-    assertEquals(1, loadedQuiz.getQuestions().size());
+    assertEquals(5, loadedQuiz.getQuestions().size());
     Question loadedQ = loadedQuiz.getQuestions().get(0);
     assertEquals("2 + 2 = ?", loadedQ.getQuestion());
     assertEquals("4", loadedQ.getCorrectOption().getOptionString());
