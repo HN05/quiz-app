@@ -1,12 +1,13 @@
 package core;
 
 import java.util.ArrayList;
-import java.util.Iterator;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.UUID;
 import java.util.function.Consumer;
 
+import core.model.Option;
 import core.model.Question;
 import core.model.Quiz;
 
@@ -33,7 +34,17 @@ public class CreateQuizSession {
     }
   }
 
-  public void addQuestion(Question newQuestion) {
+  public void addQuestion(String questionText, String[] optionTexts, int correctIndex) {
+    // Create options with IDs
+    Option[] options = new Option[4];
+    for (int i = 0; i < 4; i++) {
+      options[i] = new Option(optionTexts[i]);
+    }
+    UUID correctId = options[correctIndex].getId();
+    addQuestion(new Question(questionText, correctId, options));
+  }
+
+  private void addQuestion(Question newQuestion) {
     if (editingIndex >= 0) {
       questions.set(editingIndex, newQuestion);
     } else {

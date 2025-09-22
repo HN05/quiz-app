@@ -6,11 +6,8 @@ import java.util.UUID;
 import core.model.Option;
 import core.model.Question;
 import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
-import javafx.beans.value.ChangeListener;
-import javafx.beans.value.ObservableValue;
-import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
-import javafx.scene.control.ListView;
 import javafx.scene.control.RadioButton;
 import javafx.scene.control.TextField;
 import javafx.scene.control.ToggleGroup;
@@ -46,21 +43,23 @@ public class CreateQuizViewLogic {
     toggleGroup.selectToggle(correctOptionButtons.get(0));
   }
 
-  public UUID getCorrectId(UUID[] optionIds) {
-    UUID correctId = null;
+  public int getCorrectIndex() {
     RadioButton selectedRb = (RadioButton) toggleGroup.getSelectedToggle();
     if (selectedRb == null) {
       throw new IllegalStateException("One radio button should always be selected");
     }
     for (int i = 0; i < correctOptionButtons.size(); i++) {
       if (selectedRb == correctOptionButtons.get(i)) {
-        correctId = optionIds[i];
+        return i;
       }
     }
-    if (correctId == null) {
-      throw new IllegalStateException("Somehow no correct id (is null)");
-    }
-    return correctId;
+    throw new IllegalStateException("Could not find correct id");
+  }
+
+  public String[] getOptionTexts() {
+    return options.stream()
+                  .map(o -> o.getText().trim())
+                  .toArray(String[]::new);
   }
 
   public void loadQuestion(Question question) {
@@ -80,5 +79,13 @@ public class CreateQuizViewLogic {
   public void clearEditingMode() {
     addQuestionButton.setText("Add Question");
     removeButton.setVisible(false);
+  }
+
+  public void showAlert(Alert.AlertType type, String title, String content) {
+    Alert alert = new Alert(type);
+    alert.setTitle(title);
+    alert.setHeaderText(null);
+    alert.setContentText(content);
+    alert.showAndWait();
   }
 }

@@ -2,8 +2,6 @@ package ui;
 
 import core.CreateQuizSession;
 import core.QuizSaver;
-import core.model.Option;
-import core.model.Question;
 import core.model.Quiz;
 
 import java.io.File;
@@ -12,10 +10,7 @@ import java.net.URL;
 import java.util.Arrays;
 import java.util.Optional;
 import java.util.ResourceBundle;
-import java.util.UUID;
 
-import javafx.beans.value.ChangeListener;
-import javafx.beans.value.ObservableValue;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -53,62 +48,50 @@ public class CreateQuizController implements Controller, Initializable {
     viewLogic = new CreateQuizViewLogic(options, radioButtons, removeButton, addQuestionButton);
     session = new CreateQuizSession();
     var selection = questionsList.getSelectionModel();
-    selection.selectedItemProperty().addListener(new ChangeListener<String>() {
-      @Override
-      public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {
-        if (newValue == null) {
-          clearEditingMode();
-          return;
-        }
-        int newIndex = questionsList.getSelectionModel().getSelectedIndex();
-        session.setEditingIndex(newIndex);
-        switchQuestion(session.getCurrentQuestion());
-        addQuestionButton.setText("Update Question");
-        removeButton.setVisible(true);
-      }
+    selection.selectedItemProperty().addListener(
+      (_, _, newValue) -> editingIndexChanged(newValue == null)
+    );
+  }
+
+  private void editingIndexChanged(boolean noneSelected) {
+    if (noneSelected) {
+      clearEditingMode();
+      return;
+    }
+    int newIndex = questionsList.getSelectionModel().getSelectedIndex();
+    session.setEditingIndex(newIndex);
+    session.getCurrentQuestion().ifPresent(q -> {
+      questionTextArea.setText(q.getQuestion());
+      viewLogic.loadQuestion(q);
     });
+    addQuestionButton.setText("Update Question");
+    removeButton.setVisible(true);
   }
 
   @FXML
   public void handleAddQuestion(ActionEvent event) {
     String questionText = questionTextArea.getText().trim();
     if (questionText.isEmpty()) {
-      showAlert(Alert.AlertType.ERROR, "Error", "Question text cannot be empty.");
+      viewLogic.showAlert(Alert.AlertType.ERROR, "Error", "Question text cannot be empty.");
       return;
     }
 
-    String[] optionTexts = {
-        option1Field.getText().trim(),
-        option2Field.getText().trim(),
-        option3Field.getText().trim(),
-        option4Field.getText().trim()
-    };
+    String[] optionTexts = viewLogic.getOptionTexts();
 
     // Check at least 2 options have text
     int nonEmptyOptions = 0;
-    for (String ot : optionTexts) {
-      if (!ot.isEmpty()) nonEmptyOptions++;
+    for (String option : optionTexts) {
+      if (!option.isEmpty()) nonEmptyOptions++;
     }
     if (nonEmptyOptions < 2) {
-      showAlert(Alert.AlertType.ERROR, "Error", "At least 2 options must have text.");
+      viewLogic.showAlert(Alert.AlertType.ERROR, "Error", "At least 2 options must have text.");
       return;
     }
 
-    // Create options with IDs
-    Option[] options = new Option[4];
-    UUID[] optionIds = new UUID[4];
-    for (int i = 0; i < 4; i++) {
-      optionIds[i] = UUID.randomUUID();
-      options[i] = new Option(optionTexts[i], optionIds[i]);
-    }
-
     // Determine correct option ID based on radio button
-    UUID correctId = viewLogic.getCorrectId(optionIds);
+    int correctIndex = viewLogic.getCorrectIndex();
     
-    // Create question
-    Question newQuestion = new Question(questionText, correctId, options);
-
-    session.addQuestion(newQuestion);
+    session.addQuestion(questionText, optionTexts, correctIndex);
 
     updateListView();
     clearEditingMode();
@@ -132,7 +115,7 @@ public class CreateQuizController implements Controller, Initializable {
     }
     Optional<Quiz> quiz = session.createQuiz(name);
     if (quiz.isEmpty()) {
-      showAlert(Alert.AlertType.ERROR, "Error", "No questions added.");
+      viewLogic.showAlert(Alert.AlertType.ERROR, "Error", "No questions added.");
       return;
     }
 
@@ -144,11 +127,11 @@ public class CreateQuizController implements Controller, Initializable {
     try {
       QuizSaver saver = new QuizSaver();
       saver.save(quiz.get(), selectedFile.getPath());
-      showAlert(Alert.AlertType.INFORMATION, "Success", "Quiz saved successfully!");
+      viewLogic.showAlert(Alert.AlertType.INFORMATION, "Success", "Quiz saved successfully!");
       // Optionally go back to home
       handleBack(null);
     } catch (IOException e) {
-      showAlert(Alert.AlertType.ERROR, "Error", "Failed to save quiz: " + e.getMessage());
+      viewLogic.showAlert(Alert.AlertType.ERROR, "Error", "Failed to save quiz: " + e.getMessage());
       e.printStackTrace();
     }
   }
@@ -172,10 +155,6 @@ public class CreateQuizController implements Controller, Initializable {
   private void clearEditingMode() {
     session.resetEditing();
     viewLogic.clearEditingMode();
-    clearFields();
-  }
-
-  private void clearFields() {
     questionTextArea.clear();
     viewLogic.clearFields();
   }
@@ -186,20 +165,4 @@ public class CreateQuizController implements Controller, Initializable {
       questionsList.getItems().add(q.getQuestion());
     });
   }
-
-  private void switchQuestion(Optional<Question> question) {
-    question.ifPresent(q -> {
-      questionTextArea.setText(q.getQuestion());
-      viewLogic.loadQuestion(q);
-    });
-  }
-
-  private void showAlert(Alert.AlertType type, String title, String content) {
-    Alert alert = new Alert(type);
-    alert.setTitle(title);
-    alert.setHeaderText(null);
-    alert.setContentText(content);
-    alert.showAndWait();
-  }
-
 }
