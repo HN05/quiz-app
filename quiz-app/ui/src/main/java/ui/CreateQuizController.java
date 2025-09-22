@@ -1,5 +1,6 @@
 package ui;
 
+import core.CreateQuizSession;
 import core.QuizSaver;
 import core.model.Option;
 import core.model.Question;
@@ -8,9 +9,8 @@ import core.model.Quiz;
 import java.io.File;
 import java.io.IOException;
 import java.net.URL;
-import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.List;
+import java.util.Optional;
 import java.util.ResourceBundle;
 import java.util.UUID;
 
@@ -39,9 +39,8 @@ public class CreateQuizController implements Controller, Initializable {
   @FXML private Button saveButton;
   @FXML private Button removeButton;
 
-  private List<Question> questions = new ArrayList<>();
-  private int editingIndex = -1;
   private CreateQuizViewLogic viewLogic;
+  private CreateQuizSession session;
 
   @Override
   public void initialize(URL location, ResourceBundle resources) {
@@ -51,29 +50,21 @@ public class CreateQuizController implements Controller, Initializable {
     var options = Arrays.asList(option1Field, option2Field, option3Field, option4Field);
     var radioButtons = Arrays.asList(rb1, rb2, rb3, rb4);
 
-    viewLogic = new CreateQuizViewLogic(options, radioButtons);
-
-    // Handle ListView selection for editing
-    questionsList.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<String>() {
+    viewLogic = new CreateQuizViewLogic(options, radioButtons, removeButton, addQuestionButton);
+    session = new CreateQuizSession();
+    var selection = questionsList.getSelectionModel();
+    selection.selectedItemProperty().addListener(new ChangeListener<String>() {
       @Override
       public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {
-        if (newValue != null) {
-          String selected = newValue.toString();
-          if (selected.matches("^\\d+\\. .*")) {
-            try {
-              editingIndex = Integer.parseInt(selected.substring(0, selected.indexOf('.'))) - 1;
-              if (editingIndex >= 0 && editingIndex < questions.size()) {
-                loadQuestionToFields(questions.get(editingIndex));
-                addQuestionButton.setText("Update Question");
-                removeButton.setVisible(true);
-              }
-            } catch (NumberFormatException e) {
-              // Invalid selection format, ignore
-            }
-          }
-        } else {
+        if (newValue == null) {
           clearEditingMode();
+          return;
         }
+        int newIndex = questionsList.getSelectionModel().getSelectedIndex();
+        session.setEditingIndex(newIndex);
+        switchQuestion(session.getCurrentQuestion());
+        addQuestionButton.setText("Update Question");
+        removeButton.setVisible(true);
       }
     });
   }
@@ -117,13 +108,7 @@ public class CreateQuizController implements Controller, Initializable {
     // Create question
     Question newQuestion = new Question(questionText, correctId, options);
 
-    if (editingIndex >= 0) {
-      // Update existing question
-      questions.set(editingIndex, newQuestion);
-    } else {
-      // Add new question
-      questions.add(newQuestion);
-    }
+    session.addQuestion(newQuestion);
 
     updateListView();
     clearEditingMode();
@@ -132,10 +117,7 @@ public class CreateQuizController implements Controller, Initializable {
 
   @FXML
   public void handleRemoveQuestion(ActionEvent event) {
-    if (editingIndex < 0) {
-      return;
-    }
-    questions.remove(editingIndex);
+    session.removeCurrentQuestion();
     updateListView();
     clearEditingMode();
     questionsList.getSelectionModel().clearSelection();
@@ -143,16 +125,16 @@ public class CreateQuizController implements Controller, Initializable {
 
   @FXML
   public void handleSaveQuiz(ActionEvent event) {
-    if (questions.isEmpty()) {
-      showAlert(Alert.AlertType.ERROR, "Error", "No questions added.");
-      return;
-    }
 
     String name = quizNameField.getText().trim();
     if (name.isEmpty()) {
       name = "Untitled Quiz";
     }
-    Quiz quiz = new Quiz(questions, name);
+    Optional<Quiz> quiz = session.createQuiz(name);
+    if (quiz.isEmpty()) {
+      showAlert(Alert.AlertType.ERROR, "Error", "No questions added.");
+      return;
+    }
 
     File selectedFile = getSaveFile();
     if (selectedFile == null) {
@@ -161,7 +143,7 @@ public class CreateQuizController implements Controller, Initializable {
 
     try {
       QuizSaver saver = new QuizSaver();
-      saver.save(quiz, selectedFile.getPath());
+      saver.save(quiz.get(), selectedFile.getPath());
       showAlert(Alert.AlertType.INFORMATION, "Success", "Quiz saved successfully!");
       // Optionally go back to home
       handleBack(null);
@@ -187,28 +169,29 @@ public class CreateQuizController implements Controller, Initializable {
     return chooser.showSaveDialog(saveButton.getScene().getWindow());
   }
 
+  private void clearEditingMode() {
+    session.resetEditing();
+    viewLogic.clearEditingMode();
+    clearFields();
+  }
+
   private void clearFields() {
     questionTextArea.clear();
     viewLogic.clearFields();
   }
 
-  private void clearEditingMode() {
-    editingIndex = -1;
-    addQuestionButton.setText("Add Question");
-    removeButton.setVisible(false);
-    clearFields();
-  }
-
   private void updateListView() {
     questionsList.getItems().clear();
-    for (int i = 0; i < questions.size(); i++) {
-      questionsList.getItems().add((i + 1) + ". " + questions.get(i).getQuestion());
-    }
+    session.forEachQuestion(q -> {
+      questionsList.getItems().add(q.getQuestion());
+    });
   }
 
-  private void loadQuestionToFields(Question question) {
-    questionTextArea.setText(question.getQuestion());
-    viewLogic.loadQuestion(question);
+  private void switchQuestion(Optional<Question> question) {
+    question.ifPresent(q -> {
+      questionTextArea.setText(q.getQuestion());
+      viewLogic.loadQuestion(q);
+    });
   }
 
   private void showAlert(Alert.AlertType type, String title, String content) {

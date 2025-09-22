@@ -6,6 +6,11 @@ import java.util.UUID;
 import core.model.Option;
 import core.model.Question;
 import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
+import javafx.beans.value.ChangeListener;
+import javafx.beans.value.ObservableValue;
+import javafx.fxml.FXML;
+import javafx.scene.control.Button;
+import javafx.scene.control.ListView;
 import javafx.scene.control.RadioButton;
 import javafx.scene.control.TextField;
 import javafx.scene.control.ToggleGroup;
@@ -14,13 +19,18 @@ public class CreateQuizViewLogic {
   private List<TextField> options;
   private List<RadioButton> correctOptionButtons;
   private ToggleGroup toggleGroup;
+  private Button removeButton;
+  private Button addQuestionButton;
+
 
   @SuppressFBWarnings(
       value = "EI_EXPOSE_REP2",
       justification = "JavaFX controls are intentionally shared, renderer mutates them by design")
-  public CreateQuizViewLogic(List<TextField> options, List<RadioButton> correctOptionButtons) {
+  public CreateQuizViewLogic(List<TextField> options, List<RadioButton> correctOptionButtons, Button removeButton, Button addQuestionButton) {
     this.options = options;
     this.correctOptionButtons = correctOptionButtons;
+    this.removeButton = removeButton;
+    this.addQuestionButton = addQuestionButton;
     toggleGroup = new ToggleGroup();
 
     for (var radioButton : correctOptionButtons) {
@@ -65,5 +75,10 @@ public class CreateQuizViewLogic {
         toggleGroup.selectToggle(correctOptionButtons.get(i));
       }
     }
+  }
+
+  public void clearEditingMode() {
+    addQuestionButton.setText("Add Question");
+    removeButton.setVisible(false);
   }
 }
