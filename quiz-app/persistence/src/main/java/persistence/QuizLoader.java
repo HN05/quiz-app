@@ -1,13 +1,14 @@
-package core;
+package persistence;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import core.model.Quiz;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
+import core.IQuizIO;
 
 /** Handles loading and saving Quiz objects to/from JSON files. */
-public class QuizLoader {
+public class QuizLoader implements IQuizIO{
   private final ObjectMapper mapper = new ObjectMapper();
 
   /**
