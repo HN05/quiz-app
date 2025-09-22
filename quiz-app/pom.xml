@@ -88,16 +88,16 @@
                 <artifactId>hamcrest</artifactId>
                 <version>3.0</version>
             </dependency>
-            <!-- Need to update for new versions -->
+            <!-- Dynamically updates -->
             <dependency>
                 <groupId>it1901</groupId>
                 <artifactId>quiz-core</artifactId>
-                <version>0.0.1-SNAPSHOT</version>
+                <version>${project.version}</version>
             </dependency>
             <dependency>
                 <groupId>it1901</groupId>
                 <artifactId>quiz-persistence</artifactId>
-                <version>0.0.1-SNAPSHOT</version>
+                <version>${project.version}</version>
             </dependency>
         </dependencies>
     </dependencyManagement>
