@@ -5,6 +5,9 @@ import core.IQuizIO;
 
 import java.io.File;
 import java.io.IOException;
+import java.nio.file.FileSystem;
+import java.nio.file.FileSystems;
+
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.stage.FileChooser;
@@ -12,11 +15,14 @@ import persistence.QuizLoader;
 
 public class HomeController implements Controller {
   @FXML private Button loadButton;
+  private final String fileSepartor = FileSystems.getDefault().getSeparator();
 
   private final QuizSession context = QuizSession.getInstance();
 
   private File getFile() {
+
     FileChooser chooser = new FileChooser();
+    chooser.setInitialDirectory(new File(System.getProperty("user.dir") + fileSepartor + "gr2503" + fileSepartor + "quizlibrary"));
     chooser.setTitle("Load Quiz");
     chooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("JSON Files", "*.json"));
     return chooser.showOpenDialog(loadButton.getScene().getWindow());
