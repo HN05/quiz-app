@@ -5,6 +5,8 @@ import core.model.Quiz;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.UUID;
+
 import core.IQuizIO;
 
 /** Handles loading and saving Quiz objects to/from JSON files. */
@@ -29,7 +31,8 @@ public class QuizPersistence implements IQuizIO{
    * @throws IOException if an I/O error occurs
    */
   public void save(Quiz quiz) throws IOException {
-    save(quiz, "..\\..\\quiz.json");
+    String id = new UUID(16, 0).toString();
+    save(quiz, "..\\..\\quiz"+ id + ".json");
   }
 
   /**
