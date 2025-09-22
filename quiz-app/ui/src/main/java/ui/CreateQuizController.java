@@ -1,7 +1,6 @@
 package ui;
 
 import core.CreateQuizSession;
-import core.QuizSaver;
 import core.model.Quiz;
 
 import java.io.File;
@@ -16,6 +15,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.*;
 import javafx.stage.FileChooser;
+import persistence.QuizPersistence;
 
 public class CreateQuizController implements Controller, Initializable {
 
@@ -125,7 +125,7 @@ public class CreateQuizController implements Controller, Initializable {
     }
 
     try {
-      QuizSaver saver = new QuizSaver();
+      QuizPersistence saver = new QuizPersistence();
       saver.save(quiz.get(), selectedFile.getPath());
       viewLogic.showAlert(Alert.AlertType.INFORMATION, "Success", "Quiz saved successfully!");
       // Optionally go back to home
