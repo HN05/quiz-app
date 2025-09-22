@@ -2,7 +2,7 @@
 
 # Links
 [AI-tools documentation](ai-tools.md)
-[Userstories](userstories.md)
+[Userstories](/docs/userstories.md)
 
 ## Images/screenshots
 Below are screenshots of the quiz interface and a diagram of the quiz-model (work in progress):
