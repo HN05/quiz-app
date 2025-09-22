@@ -16,20 +16,13 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 
 public class QuizPlayerController implements Controller, Initializable {
-  @FXML
-  private Label questionLabel;
-  @FXML
-  private Label feedbackLabel;
-  @FXML
-  private Button answer1;
-  @FXML
-  private Button answer2;
-  @FXML
-  private Button answer3;
-  @FXML
-  private Button answer4;
-  @FXML
-  private Button nextButton;
+  @FXML private Label questionLabel;
+  @FXML private Label feedbackLabel;
+  @FXML private Button answer1;
+  @FXML private Button answer2;
+  @FXML private Button answer3;
+  @FXML private Button answer4;
+  @FXML private Button nextButton;
 
   private final QuizSession session = QuizSession.getInstance();
   private QuizPlayerViewLogic viewLogic = null;
@@ -40,7 +33,8 @@ public class QuizPlayerController implements Controller, Initializable {
   @Override
   public void initialize(URL location, ResourceBundle resources) {
     List<Button> answerButtons = Arrays.asList(answer1, answer2, answer3, answer4);
-    this.viewLogic = new QuizPlayerViewLogic(answerButtons, questionLabel, feedbackLabel, nextButton);
+    this.viewLogic =
+        new QuizPlayerViewLogic(answerButtons, questionLabel, feedbackLabel, nextButton);
     render();
   }
 
