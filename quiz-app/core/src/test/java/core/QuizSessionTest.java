@@ -1,6 +1,7 @@
 package core;
 
 import java.lang.reflect.Field;
+import java.net.URISyntaxException;
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -21,7 +22,7 @@ public class QuizSessionTest {
   private QuizSession session;
 
   @BeforeEach
-  void setUp() {
+  void setUp() throws URISyntaxException {
     session = QuizSession.getInstance();
 
     // Nullstiller private felter
@@ -31,8 +32,12 @@ public class QuizSessionTest {
     setPrivate(session, "currentQuestion", null);
 
     
-    // loader inn en quiz med 5 spørsmål
-    session.loadQuiz("quiz.json");
+    /* // loader inn en quiz med 5 spørsmål
+    session.loadQuiz("quiz.json"); */
+
+    String path = java.nio.file.Paths.get(java.util.Objects.requireNonNull(QuizSessionTest.class.getClassLoader().getResource("quiz.json")).toURI()).toString();
+    session.loadQuiz(path);
+
   }
 
   private static void setPrivate(Object target, String fileName, Object value) {
