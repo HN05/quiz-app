@@ -2,6 +2,8 @@ package core;
 
 import java.lang.reflect.Field;
 import java.net.URISyntaxException;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -17,6 +19,7 @@ import org.junit.jupiter.api.Test;
 
 import core.model.Option;
 import core.model.Question;
+import core.model.Quiz;
 
 public class QuizSessionTest {
   private QuizSession session;
@@ -30,13 +33,6 @@ public class QuizSessionTest {
     setPrivate(session, "isFinished", false);
     setPrivate(session, "isCorrect", false);
     setPrivate(session, "currentQuestion", null);
-
-    
-    /* // loader inn en quiz med 5 spørsmål
-    session.loadQuiz("quiz.json"); */
-
-    String path = java.nio.file.Paths.get(java.util.Objects.requireNonNull(QuizSessionTest.class.getClassLoader().getResource("quiz.json")).toURI()).toString();
-    session.loadQuiz(path);
 
   }
 
@@ -89,6 +85,21 @@ public class QuizSessionTest {
 
   @Test
   void hasNextQuestion() {
+
+    Option o1 = new Option("3", UUID.randomUUID());
+    Option[] options = new Option[] {o1};
+    Question q1 = new Question("Hva er 2 + 3?", UUID.randomUUID(), options);
+    Question q2 = new Question("Hva er 3 + 4?", UUID.randomUUID(), options);
+    Question q3 = new Question("Hva er 4 + 5?", UUID.randomUUID(), options);
+    ArrayList<Question> question = new ArrayList<Question>(List.of(q1, q2, q3));
+    Quiz testquiz = new Quiz(question, "testquiz");
+
+
+
+
+
+
+
     for (int i = 0; i < 5; i++) {
       Question qNext = null;
 
