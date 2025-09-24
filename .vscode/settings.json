@@ -1,28 +1,32 @@
 {
-  "java.configuration.updateBuildConfiguration": "automatic",
-  "[java]": {
-    "editor.tabSize": 2
-  },
-  "java.test.config": [
-    {
-      "name": "coreTesting",
-      "vmArgs": []
-    },
-    {
-      "name": "quiz-app testing",
-      "vmArgs": [
-        "--add-opens",
-        "quiz.ui/ui=ALL-UNNAMED",
-        "--add-exports",
-        "javafx.graphics/com.sun.javafx.application=ALL-UNNAMED",
-        "--add-opens",
-        "javafx.graphics/com.sun.javafx.application=ALL-UNNAMED"
-      ]
-    }
-  ],
-  "java.test.defaultConfig": "quiz-app testing",
-  "java.compile.nullAnalysis.mode": "automatic",
-  "java.debug.settings.onBuildFailureProceed": true,
-  "java.format.settings.url": ".vscode/java-formatter.xml",
-  "java.checkstyle.configuration": "/google_checks.xml"
+	"java.configuration.updateBuildConfiguration": "automatic",
+	"[java]": {
+		"editor.tabSize": 2
+	},
+	"java.test.config": [
+		{
+			"name": "coreTesting",
+			"vmArgs": []
+		},
+		{
+			"name": "quiz-app testing",
+			"vmArgs": [
+				"--add-opens",
+				"quiz.ui/ui=ALL-UNNAMED",
+				"--add-exports",
+				"javafx.graphics/com.sun.javafx.application=ALL-UNNAMED",
+				"--add-opens",
+				"javafx.graphics/com.sun.javafx.application=ALL-UNNAMED"
+			]
+		}
+	],
+	"java.test.defaultConfig": "quiz-app testing",
+	"java.compile.nullAnalysis.mode": "automatic",
+	"java.debug.settings.onBuildFailureProceed": true,
+	"java.format.settings.url": ".vscode/java-formatter.xml",
+	"java.checkstyle.configuration": "/google_checks.xml",
+	"conventionalCommits.gitmoji": false,
+	"conventionalCommits.promptFooter": true,
+	"conventionalCommits.promptBody": true,
+	"conventionalCommits.scopes": ["core", "persistence", "ui"]
 }
