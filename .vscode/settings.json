@@ -28,5 +28,5 @@
 	"conventionalCommits.gitmoji": false,
 	"conventionalCommits.promptFooter": true,
 	"conventionalCommits.promptBody": true,
-	"conventionalCommits.scopes": ["core", "persistence", "ui", "vscode"]
+	"conventionalCommits.scopes": ["core", "persistence", "ui"]
 }
