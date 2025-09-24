@@ -77,7 +77,9 @@ public class QuizSession {
     nextQuestion();
   }
 
-  public void setQuiz(Quiz quiz) {
+  public void setQuiz(Quiz quiz, int totalQuestions, Iterator<Question> iterator) {
     this.currentQuiz = quiz;
+    this.totalQuestions = totalQuestions;
+    this.iterator = iterator;
   }
 }
