@@ -52,7 +52,7 @@ public class QuizPersistenceTest {
     assertEquals("4", loadedQ.getCorrectOption().getOptionString());
 
     // Cleanup
-    new File(".." + fileSepartor + ".." + fileSepartor + "quizlibrary" + fileSepartor + testFile).delete();
+    new File(testFile).delete();
   }
 
   @Test
