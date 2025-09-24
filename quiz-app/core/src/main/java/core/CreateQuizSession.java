@@ -11,6 +11,9 @@ import core.model.Option;
 import core.model.Question;
 import core.model.Quiz;
 
+
+
+//TODO: rename to QuizFactory at later date
 public class CreateQuizSession {
   private List<Question> questions = new ArrayList<>();
   private int editingIndex = -1; // -1 when adding question
