@@ -88,6 +88,7 @@ public class QuizSessionTest {
     Question q3 = new Question("Hva er 4 + 5?", UUID.randomUUID(), options);
     ArrayList<Question> question = new ArrayList<Question>(List.of(q1, q2, q3));
     Quiz testquiz = new Quiz(question, "testquiz");
+    session.setQuiz(testquiz);
   
     Question s1 = session.getCurrentQuestion();
     assertEquals(q1, s1);
