@@ -15,8 +15,8 @@ class Question{
     -UUID correctOptionId
     -Option[] options
     + getCorrectOption():Option
-        + getOptions():Option[]
-        + getQuestion():String
+    + getOptions():Option[]
+    + getQuestion():String
 }
 class Option{
     -String optionString
@@ -71,13 +71,13 @@ class GameViewRenderer{
     +renderNextButton(boolean answered)
 }
 
-QuizSession --> QuizLoader
-Controller <-- HomeController : Implements
-Controller <-- PrimaryController : Implements
-Quiz --> Question : 1..*
-PrimaryController --> QuizSession
-PrimaryController --> GameViewRenderer
-Iterable <-- Quiz : Implements Iterable<Question>
-Option <-- Question : 0..4
-QuizSession --> Quiz : 0..1
+QuizSession --o QuizLoader : 1..1
+Controller <|.. HomeController
+Controller <|.. PrimaryController
+Quiz --o Question : 1..*
+PrimaryController --* QuizSession : 1..1
+PrimaryController --* GameViewRenderer : 1..1
+Iterable <|.. Quiz : Implements Iterable<Question>
+Option o-- Question : 0..4
+QuizSession --o Quiz : 0..1
 @enduml

@@ -1,4 +1,4 @@
-package no.ntnu.it1901.gr25nn.persistence;
+package persistence;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -8,8 +8,6 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import core.model.Option;
 import core.model.Question;
 import core.model.Quiz;
-import persistence.QuizPersistence;
-
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
@@ -18,6 +16,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
+import persistence.QuizPersistence;
 
 /** Tests for the QuizLoader class. */
 public class QuizPersistenceTest {

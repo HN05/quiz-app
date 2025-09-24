@@ -1,6 +1,7 @@
 package persistence;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import core.IQuizIO;
 import core.model.Quiz;
 import java.io.File;
 import java.io.IOException;
@@ -8,10 +9,8 @@ import java.io.InputStream;
 import java.nio.file.FileSystems;
 import java.util.UUID;
 
-import core.IQuizIO;
-
 /** Handles loading and saving Quiz objects to/from JSON files. */
-public class QuizPersistence implements IQuizIO{
+public class QuizPersistence implements IQuizIO {
   private final ObjectMapper mapper = new ObjectMapper();
   private final String fileSepartor = FileSystems.getDefault().getSeparator();
   private final String quizLibraryPath = ".." + fileSepartor + ".." + fileSepartor + "quizlibrary" + fileSepartor;
@@ -24,7 +23,7 @@ public class QuizPersistence implements IQuizIO{
    * @throws IOException if an I/O error occurs
    */
   public void save(Quiz quiz, String filename) throws IOException {
-    mapper.writeValue(new File(quizLibraryPath + filename), quiz);
+    mapper.writeValue(new File(filename), quiz);
   }
 
   /**
@@ -35,7 +34,7 @@ public class QuizPersistence implements IQuizIO{
    */
   public void save(Quiz quiz) throws IOException {
     String id = new UUID(16, 0).toString();
-    save(quiz, quizLibraryPath + "quiz"+ id + ".json");
+    save(quiz, "quiz-" + id + ".json");
   }
 
   /**
@@ -46,7 +45,7 @@ public class QuizPersistence implements IQuizIO{
    * @throws IOException if an I/O error occurs
    */
   public Quiz load(String filename) throws IOException {
-    return mapper.readValue(new File(quizLibraryPath + filename ), Quiz.class);
+    return mapper.readValue(new File(filename), Quiz.class);
   }
 
   /**
