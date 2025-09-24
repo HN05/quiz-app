@@ -62,7 +62,7 @@ public class QuizSession {
 
   public void loadQuiz(IQuizIO loader, String filename) {
     score = 0;
-    try{
+    try {
       currentQuiz = loader.load(filename);
     } catch (IOException e) {
       e.printStackTrace();

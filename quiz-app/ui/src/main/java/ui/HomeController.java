@@ -1,8 +1,7 @@
 package ui;
 
-import core.QuizSession;
 import core.IQuizIO;
-
+import core.QuizSession;
 import java.io.File;
 import java.io.IOException;
 import javafx.fxml.FXML;
@@ -33,6 +32,15 @@ public class HomeController implements Controller {
     context.loadQuiz(loader, selectedFile.getPath());
     try {
       Main.setRoot("QuizPlayer");
+    } catch (IOException e) {
+      e.printStackTrace();
+    }
+  }
+
+  @FXML
+  public void handleCreateQuiz() {
+    try {
+      Main.setRoot("CreateQuiz");
     } catch (IOException e) {
       e.printStackTrace();
     }
