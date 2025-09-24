@@ -1,4 +1,4 @@
-package core;
+package persistence;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -15,11 +15,12 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
+import persistence.QuizPersistence;
 
 /** Tests for the QuizLoader class. */
-public class QuizLoaderTest {
+public class QuizPersistenceTest {
   private final String testFile = "test_quiz.json";
-  private final String questionsFile = "questions.json";
+  private final String questionsFile = "quiz.json";
   private final ObjectMapper mapper = new ObjectMapper();
 
   @Test
@@ -35,7 +36,7 @@ public class QuizLoaderTest {
     Quiz originalQuiz = new Quiz(questions, "My Quiz");
 
     // Save
-    QuizLoader loader = new QuizLoader();
+    QuizPersistence loader = new QuizPersistence();
     loader.save(originalQuiz, testFile);
 
     // Load
@@ -55,15 +56,15 @@ public class QuizLoaderTest {
   @Test
   void loadFromQuestionsFileTest() throws IOException {
     // Load from classpath resource
-    InputStream is = QuizLoaderTest.class.getClassLoader().getResourceAsStream(questionsFile);
+    InputStream is = QuizPersistenceTest.class.getClassLoader().getResourceAsStream(questionsFile);
     assertNotNull(is, "questions.json must be in src/main/resources or src/test/resources");
 
-    QuizLoader loader = new QuizLoader();
+    QuizPersistence loader = new QuizPersistence();
     Quiz loadedQuiz = loader.load(is);
 
     // Asserts based on questions.json structure
     assertEquals("Math Quiz", loadedQuiz.getName());
-    assertEquals(1, loadedQuiz.getQuestions().size());
+    assertEquals(5, loadedQuiz.getQuestions().size());
     Question loadedQ = loadedQuiz.getQuestions().get(0);
     assertEquals("2 + 2 = ?", loadedQ.getQuestion());
     assertEquals("4", loadedQ.getCorrectOption().getOptionString());
@@ -71,7 +72,7 @@ public class QuizLoaderTest {
 
   @Test
   void loadNonExistentFileThrows() {
-    QuizLoader loader = new QuizLoader();
+    QuizPersistence loader = new QuizPersistence();
     assertThrows(IOException.class, () -> loader.load("nonexistent.json"));
   }
 }

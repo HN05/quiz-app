@@ -1,11 +1,13 @@
 package ui;
 
+import core.IQuizIO;
 import core.QuizSession;
 import java.io.File;
 import java.io.IOException;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.stage.FileChooser;
+import persistence.QuizPersistence;
 
 public class HomeController implements Controller {
   @FXML private Button loadButton;
@@ -26,9 +28,19 @@ public class HomeController implements Controller {
       return;
     }
 
-    context.loadQuiz(selectedFile.getPath());
+    IQuizIO loader = new QuizPersistence();
+    context.loadQuiz(loader, selectedFile.getPath());
     try {
       Main.setRoot("QuizPlayer");
+    } catch (IOException e) {
+      e.printStackTrace();
+    }
+  }
+
+  @FXML
+  public void handleCreateQuiz() {
+    try {
+      Main.setRoot("CreateQuiz");
     } catch (IOException e) {
       e.printStackTrace();
     }

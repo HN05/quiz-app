@@ -3,10 +3,22 @@
 [Open repository in Eclipse Che](https://che.stud.ntnu.no/#https://git.ntnu.no/IT1901-2025-groups/gr2503)
 
 ### Links
+
+#### General
+[Userstories](docs/userstories.md)
+
 #### Release 1
 [readme.md](docs/release1/readme.md)
-[Userstories](docs/release1/userstories.md)
 [AI-tools documentation](docs/release1/ai-tools.md)
+
+#### Release 2
+[readme.md](docs/release2/readme.md)
+[AI-tools documentation](docs/release1/ai-tools.md)
+[Teamwork](/docs/release2/teamwork.md)
+[Code-quality](docs/release2/code-quality.md)
+[Workflow](docs/release2/workflow.md)
+[Workpractices](docs/release2/work-practices.md)
+
 
 ### How to run
 #### Activate env with sdkman
