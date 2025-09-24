@@ -1,10 +1,11 @@
 package core;
 
-import core.model.Question;
-import core.model.Quiz;
 import java.io.IOException;
 import java.util.Iterator;
 import java.util.UUID;
+
+import core.model.Question;
+import core.model.Quiz;
 
 public class QuizSession {
   private static final QuizSession instance = new QuizSession();
@@ -75,5 +76,9 @@ public class QuizSession {
     totalQuestions = currentQuiz.getQuestions().size();
     iterator = currentQuiz.iterator();
     nextQuestion();
+  }
+
+  public void setQuiz(Quiz quiz) {
+    this.currentQuiz = quiz;
   }
 }

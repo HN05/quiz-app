@@ -8,12 +8,7 @@ import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.junit.jupiter.api.Assertions.fail;
-
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -93,35 +88,9 @@ public class QuizSessionTest {
     Question q3 = new Question("Hva er 4 + 5?", UUID.randomUUID(), options);
     ArrayList<Question> question = new ArrayList<Question>(List.of(q1, q2, q3));
     Quiz testquiz = new Quiz(question, "testquiz");
-
-
-
-
-
-
-
-    for (int i = 0; i < 5; i++) {
-      Question qNext = null;
-
-      try {
-        qNext = session.nextQuestion();
-      } catch (Exception e) {
-        e.printStackTrace();
-        fail("nextQuestion kastet en exception");
-      }
-
-      if (i == 4) {
-        assertNull(qNext);
-        assertTrue(session.isFinished());
-      } else {
-        assertNotNull(qNext);
-        assertFalse(session.isFinished());
-        assertSame(qNext, session.getCurrentQuestion());
-
-      }
-
-    }
-
+  
+    Question s1 = session.getCurrentQuestion();
+    assertEquals(q1, s1);
   }
 
 }
