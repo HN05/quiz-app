@@ -1,5 +1,8 @@
 package core;
 
+import core.model.Option;
+import core.model.Question;
+import core.model.Quiz;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -7,14 +10,7 @@ import java.util.Optional;
 import java.util.UUID;
 import java.util.function.Consumer;
 
-import core.model.Option;
-import core.model.Question;
-import core.model.Quiz;
-
-
-
-//TODO: rename to QuizFactory at later date
-public class CreateQuizSession {
+public class QuizFactory {
   private List<Question> questions = new ArrayList<>();
   private int editingIndex = -1; // -1 when adding question
 
@@ -62,7 +58,7 @@ public class CreateQuizSession {
   public void removeCurrentQuestion() {
     if (editingIndex == -1) {
       return;
-    } 
+    }
     questions.remove(editingIndex);
   }
 
