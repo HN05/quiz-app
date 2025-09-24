@@ -4,7 +4,6 @@ import core.IQuizIO;
 import core.QuizSession;
 import java.io.File;
 import java.io.IOException;
-import java.nio.file.FileSystem;
 import java.nio.file.FileSystems;
 
 import javafx.fxml.FXML;

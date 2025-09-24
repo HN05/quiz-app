@@ -12,8 +12,8 @@ import java.util.UUID;
 /** Handles loading and saving Quiz objects to/from JSON files. */
 public class QuizPersistence implements IQuizIO {
   private final ObjectMapper mapper = new ObjectMapper();
-  private final String fileSepartor = FileSystems.getDefault().getSeparator();
-  private final String quizLibraryPath = ".." + fileSepartor + ".." + fileSepartor + "quizlibrary" + fileSepartor;
+  //private final String fileSepartor = FileSystems.getDefault().getSeparator();
+  //private final String quizLibraryPath = ".." + fileSepartor + ".." + fileSepartor + "quizlibrary" + fileSepartor;
 
   /**
    * Saves a Quiz to a file with the specified filename.

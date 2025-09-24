@@ -23,7 +23,6 @@ public class QuizPersistenceTest {
   private final String testFile = "test_quiz.json";
   private final String questionsFile = "quiz.json";
   private final ObjectMapper mapper = new ObjectMapper();
-  private final String fileSepartor = FileSystems.getDefault().getSeparator();
 
   @Test
   void saveAndLoadTest() throws IOException {
