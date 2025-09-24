@@ -29,10 +29,16 @@ public class HomeController implements Controller {
     }
 
     IQuizIO loader = new QuizPersistence();
-    context.loadQuiz(loader, selectedFile.getPath());
+    try {
+      context.loadQuiz(loader, selectedFile.getPath());
+    } catch(IOException e) {
+      // add error handeling later
+      e.printStackTrace();
+    }
     try {
       Main.setRoot("QuizPlayer");
     } catch (IOException e) {
+      // add error handeling later
       e.printStackTrace();
     }
   }

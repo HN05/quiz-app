@@ -60,16 +60,12 @@ public class QuizSession {
     }
   }
 
-  public void loadQuiz(IQuizIO loader, String filename) {
+  public void loadQuiz(IQuizIO loader, String filename) throws IOException {
     score = 0;
-    try {
-      currentQuiz = loader.load(filename);
-    } catch (IOException e) {
-      e.printStackTrace();
-      currentQuiz = null;
-      totalQuestions = 0;
-      return;
-    }
+    currentQuiz = null;
+    totalQuestions = 0;
+    
+    currentQuiz = loader.load(filename);
     isFinished = false;
     totalQuestions = currentQuiz.getQuestions().size();
     iterator = currentQuiz.iterator();
