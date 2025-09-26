@@ -23,7 +23,7 @@ import persistence.QuizPersistence;
 /**
  * Controller for the CreateQuiz.fxml view, responsible for handling user interactions during quiz
  * creation. It manages the addition, editing, removal, and saving of questions within a quiz,
- * integrating with the {@link CreateQuizModule} for business logic and {@link CreateQuizViewLogic}
+ * integrating with the {@link CreateQuizModule} for business logic and {@link CreateQuizViewHelper}
  * for UI-specific behaviors.
  *
  * <p>This class initializes the UI components, sets up event listeners for dynamic updates (e.g.,
@@ -34,7 +34,7 @@ import persistence.QuizPersistence;
  * @author Thobias Knudsen and Henrik Nordvik
  * @version 1.0
  * @see CreateQuizModule
- * @see CreateQuizViewLogic
+ * @see CreateQuizViewHelper
  * @see persistence.QuizPersistence
  */
 public class CreateQuizController implements Controller, Initializable {

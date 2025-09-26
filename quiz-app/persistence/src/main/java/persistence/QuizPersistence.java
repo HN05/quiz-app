@@ -1,7 +1,7 @@
 package persistence;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import core.IQuizIO;
+import core.QuizIo;
 import core.model.Quiz;
 import java.io.File;
 import java.io.IOException;
@@ -9,7 +9,7 @@ import java.io.InputStream;
 import java.util.UUID;
 
 /** Handles loading and saving Quiz objects to/from JSON files. */
-public class QuizPersistence implements IQuizIO {
+public class QuizPersistence implements QuizIo {
   private final ObjectMapper mapper = new ObjectMapper();
 
   /**

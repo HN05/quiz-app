@@ -17,10 +17,9 @@ import javafx.scene.control.ToggleGroup;
  * for selecting the correct answer, and provides methods for loading, clearing, and validating
  * question data.
  *
- * <p>This class encapsulates JavaFX-specific behaviors, such as toggle groups for radio buttons
- * and alert dialogs, to keep the main controller focused on higher-level orchestration.
- * It is designed to be instantiated once per quiz creation session and shared with the controller.
- * </p>
+ * <p>This class encapsulates JavaFX-specific behaviors, such as toggle groups for radio buttons and
+ * alert dialogs, to keep the main controller focused on higher-level orchestration. It is designed
+ * to be instantiated once per quiz creation session and shared with the controller.
  *
  * @author Your Name (or Team)
  * @version 1.0
@@ -28,7 +27,7 @@ import javafx.scene.control.ToggleGroup;
  * @see core.model.Question
  * @see javafx.scene.control.ToggleGroup
  */
-public class CreateQuizViewLogic {
+public class CreateQuizViewHelper {
   private List<TextField> options;
   private List<RadioButton> correctOptionButtons;
   private ToggleGroup toggleGroup;
@@ -36,24 +35,24 @@ public class CreateQuizViewLogic {
   private Button addQuestionButton;
 
   /**
-   * Constructs a new view logic instance, initializing the toggle group for radio buttons
-   * and pre-selecting the first radio button as the default correct option.
+   * Constructs a new view logic instance, initializing the toggle group for radio buttons and
+   * pre-selecting the first radio button as the default correct option.
    *
-   * <p>Note: This constructor intentionally exposes and shares JavaFX controls for mutation,
-   * as required by the UI design. FindBugs suppression is applied for this pattern, because 
-   * fxml data from the Controller cannot be shared with this class
-   * </p>
+   * <p>Note: This constructor intentionally exposes and shares JavaFX controls for mutation, as
+   * required by the UI design. FindBugs suppression is applied for this pattern, because fxml data
+   * from the Controller cannot be shared with this class
    *
    * @param options the list of text fields for option inputs (expected size: 4)
-   * @param correctOptionButtons the list of radio buttons for correct answer selection (expected size: 4)
+   * @param correctOptionButtons the list of radio buttons for correct answer selection (expected
+   *     size: 4)
    * @param removeButton the button to show/hide for question removal
    * @param addQuestionButton the button to update text for add/update modes
-   * @throws IllegalArgumentException
+   * @throws IllegalArgumentException is thrown when options or correctOptionButtons is not 4
    */
   @SuppressFBWarnings(
       value = "EI_EXPOSE_REP2",
       justification = "JavaFX controls are intentionally shared, renderer mutates them by design")
-  public CreateQuizViewLogic(
+  public CreateQuizViewHelper(
       List<TextField> options,
       List<RadioButton> correctOptionButtons,
       Button removeButton,
@@ -65,7 +64,7 @@ public class CreateQuizViewLogic {
     if (correctOptionButtons.size() != 4) {
       throw new IllegalArgumentException("correctOptionButtons must be of length 4");
     }
-    
+
     this.options = options;
     this.correctOptionButtons = correctOptionButtons;
     this.removeButton = removeButton;
@@ -79,7 +78,8 @@ public class CreateQuizViewLogic {
   }
 
   /**
-   * Clears all option text fields and resets the correct answer selection to the first radio button.
+   * Clears all option text fields and resets the correct answer selection to the first radio
+   * button.
    */
   public void clearFields() {
     for (var option : options) {
@@ -121,7 +121,7 @@ public class CreateQuizViewLogic {
    * Assumes the question has exactly as many options as configured fields (typically 4).
    *
    * @param question the question to load (must not be null)
-   * @throws IllegalArgumentException
+   * @throws IllegalArgumentException if opts length is not 4
    */
   public void loadQuestion(Question question) {
     Option[] opts = question.getOptions();
@@ -141,8 +141,8 @@ public class CreateQuizViewLogic {
   }
 
   /**
-   * Resets the UI to "add new question" mode by updating the add button text
-   * and hiding the remove button.
+   * Resets the UI to "add new question" mode by updating the add button text and hiding the remove
+   * button.
    */
   public void clearEditingMode() {
     addQuestionButton.setText("Add Question");
@@ -150,8 +150,8 @@ public class CreateQuizViewLogic {
   }
 
   /**
-   * Displays a modal alert dialog with the specified type, title, and content.
-   * The dialog waits for user acknowledgment before proceeding.
+   * Displays a modal alert dialog with the specified type, title, and content. The dialog waits for
+   * user acknowledgment before proceeding.
    *
    * @param type the alert type (e.g., INFORMATION, ERROR)
    * @param title the dialog title
