@@ -1,11 +1,13 @@
 package core;
 
+
 import java.io.IOException;
 import java.util.Iterator;
 import java.util.UUID;
 
 import core.model.Question;
 import core.model.Quiz;
+
 
 public class QuizSession {
   private static final QuizSession instance = new QuizSession();
@@ -77,9 +79,11 @@ public class QuizSession {
     nextQuestion();
   }
 
-  public void setQuiz(Quiz quiz, int totalQuestions, Iterator<Question> iterator) {
-    this.currentQuiz = quiz;
-    this.totalQuestions = totalQuestions;
-    this.iterator = iterator;
+  public void setQuiz(Quiz quiz, int totalQuestions) {
+    this.currentQuiz = quiz.clone(); //Makes clone so session cant be modified from outside through argument
+  
+    this.iterator = currentQuiz.iterator();
+    this.totalQuestions = currentQuiz.getQuestions().size();
+
   }
 }

@@ -3,11 +3,13 @@ package core;
 import java.lang.reflect.Field;
 import java.net.URISyntaxException;
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -81,17 +83,42 @@ public class QuizSessionTest {
   @Test
   void hasNextQuestion() {
 
+    // Creating a hardcoded quiz
     Option o1 = new Option("3", UUID.randomUUID());
-    Option[] options = new Option[] {o1};
+    Option[] options = new Option[] { o1 };
     Question q1 = new Question("Hva er 2 + 3?", UUID.randomUUID(), options);
     Question q2 = new Question("Hva er 3 + 4?", UUID.randomUUID(), options);
     Question q3 = new Question("Hva er 4 + 5?", UUID.randomUUID(), options);
     ArrayList<Question> question = new ArrayList<Question>(List.of(q1, q2, q3));
-    Quiz testquiz = new Quiz(question, "testquiz");
-    session.setQuiz(testquiz);
-  
-    Question s1 = session.getCurrentQuestion();
-    assertEquals(q1, s1);
+    Quiz testQuiz = new Quiz(question, "testquiz");
+
+    // Set quiz state in quizSession
+    session.setQuiz(testQuiz, 3);
+
+
+    // Check if iterator starts at expected first question
+    Question firstQ = session.nextQuestion();
+    assertEquals(q1, firstQ);
+    assertFalse(session.isFinished());
+
+    // Check if iterator correcty iterates to expected next question
+    Question secondQ = session.nextQuestion();
+    assertEquals(q2, secondQ);
+    assertFalse(session.isFinished());
+
+    // Check if iterator behaves as expected when no more question left in quiz
+    Question thirdQ = session.nextQuestion();
+    Question fourthQ = session.nextQuestion();
+    assertNull(fourthQ);
+    assertTrue(session.isFinished());
   }
 
+  /* Nye tester incoming
+   * // test if session.getTotalQuestions() returns correct value
+    assertEquals(3, session.getTotalQuestions());
+
+    // test sumbitAnswer()
+    session.sumbitAnswer(q3.getCorrectOptionId());
+    assertEquals(1, session.getScore());
+   */
 }

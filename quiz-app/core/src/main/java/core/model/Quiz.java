@@ -8,7 +8,7 @@ import java.util.List;
 import java.util.Objects;
 
 /** Represents a quiz containing a list of questions and a name. */
-public class Quiz implements Iterable<Question>, Serializable {
+public class Quiz implements Iterable<Question>, Serializable, Cloneable {
   private final List<Question> questions;
   private final String name;
 
@@ -25,6 +25,14 @@ public class Quiz implements Iterable<Question>, Serializable {
     Objects.requireNonNull(name);
     this.questions = List.copyOf(questions);
     this.name = name;
+  }
+  @Override
+  public Quiz clone() {
+    try {
+      return (Quiz) super.clone();
+    } catch (CloneNotSupportedException e) {
+      throw new AssertionError(); // Can't happen
+    }
   }
 
   /**
