@@ -7,7 +7,7 @@ import java.util.List;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 
-public class QuizPlayerViewLogic {
+public class QuizPlayerViewHelper {
   private final List<Button> answerButtons;
   private final Label questionLabel;
   private final Label feedbackLabel;
@@ -16,7 +16,7 @@ public class QuizPlayerViewLogic {
   @SuppressFBWarnings(
       value = "EI_EXPOSE_REP2",
       justification = "JavaFX controls are intentionally shared, renderer mutates them by design")
-  public QuizPlayerViewLogic(
+  public QuizPlayerViewHelper(
       List<Button> answerButtons, Label questionLabel, Label feedbackLabel, Button nextButton) {
     this.answerButtons = answerButtons;
     this.questionLabel = questionLabel;
