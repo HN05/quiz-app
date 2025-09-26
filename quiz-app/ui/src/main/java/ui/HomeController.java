@@ -20,7 +20,7 @@ public class HomeController implements Controller {
   private File getFile() {
 
     FileChooser chooser = new FileChooser();
-    chooser.setInitialDirectory(new File(System.getProperty("user.dir") + fileSepartor + ".." + fileSepartor + ".." + fileSepartor + "quizlibrary"));
+    chooser.setInitialDirectory(new File(System.getProperty("user.dir") + fileSepartor + ".." + fileSepartor + ".." + fileSepartor + "quiz-archive"));
     chooser.setTitle("Load Quiz");
     chooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("JSON Files", "*.json"));
     return chooser.showOpenDialog(loadButton.getScene().getWindow());
