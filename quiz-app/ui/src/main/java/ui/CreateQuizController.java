@@ -5,6 +5,7 @@ import core.model.Quiz;
 import java.io.File;
 import java.io.IOException;
 import java.net.URL;
+import java.nio.file.FileSystems;
 import java.util.Arrays;
 import java.util.Optional;
 import java.util.ResourceBundle;
@@ -34,6 +35,7 @@ public class CreateQuizController implements Controller, Initializable {
 
   private CreateQuizViewHelper viewHelper;
   private QuizFactory session;
+  private final String fileSepartor = FileSystems.getDefault().getSeparator();
 
   @Override
   public void initialize(URL location, ResourceBundle resources) {
@@ -151,6 +153,7 @@ public class CreateQuizController implements Controller, Initializable {
     FileChooser chooser = new FileChooser();
     chooser.setTitle("Save Quiz");
     chooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("JSON Files", "*.json"));
+    chooser.setInitialDirectory(new File(System.getProperty("user.dir") + fileSepartor + ".." + fileSepartor + ".." + fileSepartor + "quiz-archive"));
     return chooser.showSaveDialog(saveButton.getScene().getWindow());
   }
 
