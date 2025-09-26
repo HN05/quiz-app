@@ -1,29 +1,31 @@
 package ui;
 
-import java.util.List;
-import java.util.UUID;
-
 import core.model.Option;
 import core.model.Question;
 import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
+import java.util.List;
+import java.util.UUID;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.RadioButton;
 import javafx.scene.control.TextField;
 import javafx.scene.control.ToggleGroup;
 
-public class CreateQuizViewLogic {
+public class CreateQuizViewHelper {
   private List<TextField> options;
   private List<RadioButton> correctOptionButtons;
   private ToggleGroup toggleGroup;
   private Button removeButton;
   private Button addQuestionButton;
 
-
   @SuppressFBWarnings(
       value = "EI_EXPOSE_REP2",
       justification = "JavaFX controls are intentionally shared, renderer mutates them by design")
-  public CreateQuizViewLogic(List<TextField> options, List<RadioButton> correctOptionButtons, Button removeButton, Button addQuestionButton) {
+  public CreateQuizViewHelper(
+      List<TextField> options,
+      List<RadioButton> correctOptionButtons,
+      Button removeButton,
+      Button addQuestionButton) {
     this.options = options;
     this.correctOptionButtons = correctOptionButtons;
     this.removeButton = removeButton;
@@ -57,9 +59,7 @@ public class CreateQuizViewLogic {
   }
 
   public String[] getOptionTexts() {
-    return options.stream()
-                  .map(o -> o.getText().trim())
-                  .toArray(String[]::new);
+    return options.stream().map(o -> o.getText().trim()).toArray(String[]::new);
   }
 
   public void loadQuestion(Question question) {
