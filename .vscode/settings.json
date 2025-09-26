@@ -29,4 +29,3 @@
 	"conventionalCommits.promptFooter": true,
 	"conventionalCommits.promptBody": true,
 	"conventionalCommits.scopes": ["core", "persistence", "ui"]
-}
