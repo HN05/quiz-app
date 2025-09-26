@@ -58,12 +58,14 @@ public class CreateQuizViewLogic {
       List<RadioButton> correctOptionButtons,
       Button removeButton,
       Button addQuestionButton) {
+
     if (options.size() != 4) {
       throw new IllegalArgumentException("options must be of length 4");
     }
     if (correctOptionButtons.size() != 4) {
       throw new IllegalArgumentException("correctOptionButtons must be of length 4");
     }
+    
     this.options = options;
     this.correctOptionButtons = correctOptionButtons;
     this.removeButton = removeButton;

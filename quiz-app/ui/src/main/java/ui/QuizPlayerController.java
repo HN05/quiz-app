@@ -25,7 +25,7 @@ public class QuizPlayerController implements Controller, Initializable {
   @FXML private Button nextButton;
 
   private final QuizSession session = QuizSession.getInstance();
-  private QuizPlayerViewLogic viewLogic = null;
+  private QuizPlayerViewHelper viewHelper = null;
 
   // could make a view controller later if state becomes too much
   private boolean answered = false;
@@ -33,8 +33,8 @@ public class QuizPlayerController implements Controller, Initializable {
   @Override
   public void initialize(URL location, ResourceBundle resources) {
     List<Button> answerButtons = Arrays.asList(answer1, answer2, answer3, answer4);
-    this.viewLogic =
-        new QuizPlayerViewLogic(answerButtons, questionLabel, feedbackLabel, nextButton);
+    this.viewHelper =
+        new QuizPlayerViewHelper(answerButtons, questionLabel, feedbackLabel, nextButton);
     render();
   }
 
@@ -76,16 +76,16 @@ public class QuizPlayerController implements Controller, Initializable {
     Question currentQuestion = session.getCurrentQuestion();
 
     if (session.isFinished()) {
-      viewLogic.renderFinished(session.getScore(), session.getTotalQuestions());
+      viewHelper.renderFinished(session.getScore(), session.getTotalQuestions());
       return;
     }
 
     Option[] options = currentQuestion.getOptions();
-    viewLogic.renderAnswerButtons(options, answered);
+    viewHelper.renderAnswerButtons(options, answered);
 
-    viewLogic.renderFeedbackLabel(answered, session.isCorrect());
+    viewHelper.renderFeedbackLabel(answered, session.isCorrect());
 
-    viewLogic.renderQuestionLabel(currentQuestion);
-    viewLogic.renderNextButton(answered);
+    viewHelper.renderQuestionLabel(currentQuestion);
+    viewHelper.renderNextButton(answered);
   }
 }

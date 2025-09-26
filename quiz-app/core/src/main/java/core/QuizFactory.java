@@ -10,7 +10,7 @@ import java.util.Optional;
 import java.util.UUID;
 import java.util.function.Consumer;
 
-public class CreateQuizSession {
+public class QuizFactory {
   private List<Question> questions = new ArrayList<>();
   private int editingIndex = -1; // -1 when adding question
 
