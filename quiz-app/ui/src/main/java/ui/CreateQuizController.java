@@ -153,7 +153,15 @@ public class CreateQuizController implements Controller, Initializable {
     FileChooser chooser = new FileChooser();
     chooser.setTitle("Save Quiz");
     chooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("JSON Files", "*.json"));
-    chooser.setInitialDirectory(new File(System.getProperty("user.dir") + fileSepartor + ".." + fileSepartor + ".." + fileSepartor + "quiz-archive"));
+    chooser.setInitialDirectory(
+        new File(
+            System.getProperty("user.dir")
+                + fileSepartor
+                + ".."
+                + fileSepartor
+                + ".."
+                + fileSepartor
+                + "quiz-archive"));
     return chooser.showSaveDialog(saveButton.getScene().getWindow());
   }
 

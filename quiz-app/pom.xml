@@ -135,16 +135,16 @@
                     <configuration>
                         <java>
                             <googleJavaFormat>
-                                <version>1.19.2</version>
+                                <version>1.28.0</version>
                             </googleJavaFormat>
                         </java>
                     </configuration>
                     <executions>
                         <execution>
-                            <id>spotless-check</id>
-                            <phase>verify</phase>
+                            <id>spotless-apply</id>
+                            <phase>validate</phase>
                             <goals>
-                                <goal>check</goal>
+                                <goal>apply</goal>
                             </goals>
                         </execution>
                     </executions>

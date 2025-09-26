@@ -64,7 +64,7 @@ public class QuizSession {
     score = 0;
     currentQuiz = null;
     totalQuestions = 0;
-    
+
     currentQuiz = loader.load(filename);
     isFinished = false;
     totalQuestions = currentQuiz.getQuestions().size();
