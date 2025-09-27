@@ -28,6 +28,7 @@ body:
     attributes:
       label: Userstory
       description: What Userstory is this relevant to
+      multiple: true
       options:
         - "#92 (Userstory 1, start quiz)"
         - "#94 (Userstory 2, answer question)"
