@@ -6,6 +6,7 @@ type(scope): <short title>
 Works on / Closes #Issuenum
 # Optionally if coauthored use line below
 #Co-authored-by: name <name@stud.ntnu.no>
+#
 # Here is a list of types for conventional commits:
 # feat: A new feature
 # fix: A bug fix
