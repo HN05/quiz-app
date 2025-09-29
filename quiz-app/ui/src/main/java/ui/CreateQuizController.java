@@ -5,12 +5,14 @@ import core.model.Quiz;
 import java.io.File;
 import java.io.IOException;
 import java.net.URL;
+import java.nio.file.FileSystems;
 import java.util.Arrays;
 import java.util.Optional;
 import java.util.ResourceBundle;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+<<<<<<< HEAD
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ListView;
@@ -18,6 +20,9 @@ import javafx.scene.control.RadioButton;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.stage.FileChooser;
+=======
+import javafx.scene.control.*;
+>>>>>>> de2487429bcb6468c1084e159c736ca46320cacf
 import persistence.QuizPersistence;
 
 /**
@@ -56,6 +61,7 @@ public class CreateQuizController implements Controller, Initializable {
 
   private CreateQuizViewHelper viewHelper;
   private QuizFactory session;
+  private final String fileSepartor = FileSystems.getDefault().getSeparator();
 
   /**
    * Initializes the controller after FXML injection. Sets default values, configures the view
@@ -180,22 +186,24 @@ public class CreateQuizController implements Controller, Initializable {
       return;
     }
 
-    File selectedFile = getSaveFile();
-    if (selectedFile == null) {
+    Optional<File> selectedFile = FilePickerUtil.createQuizFile(saveButton.getScene().getWindow());
+    if (selectedFile.isEmpty()) {
       return;
     }
 
+    String filePath = selectedFile.get().getPath();
+    QuizPersistence saver = new QuizPersistence();
+
     try {
-      QuizPersistence saver = new QuizPersistence();
-      saver.save(quiz.get(), selectedFile.getPath());
-      viewHelper.showAlert(Alert.AlertType.INFORMATION, "Success", "Quiz saved successfully!");
-      // Optionally go back to home
-      handleBack(null);
+      saver.save(quiz.get(), filePath);
     } catch (IOException e) {
       viewHelper.showAlert(
           Alert.AlertType.ERROR, "Error", "Failed to save quiz: " + e.getMessage());
       e.printStackTrace();
+      return;
     }
+    viewHelper.showAlert(Alert.AlertType.INFORMATION, "Success", "Quiz saved successfully!");
+    handleBack(null);
   }
 
   /**
