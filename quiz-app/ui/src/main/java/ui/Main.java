@@ -30,7 +30,7 @@ public class Main extends Application {
   }
 
   static void loadHome() throws IOException {
-    scene = new Scene(loadFxml("Home"), 640, 480);
+    scene = new Scene(loadFxml("Home"), 600, 700);
   }
 
   static void setRoot(String fxml) throws IOException {
