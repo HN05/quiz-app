@@ -3,7 +3,6 @@ package ui;
 import java.io.File;
 import java.nio.file.Paths;
 import java.util.Optional;
-
 import javafx.stage.FileChooser;
 import javafx.stage.Window;
 
@@ -11,7 +10,8 @@ public class FilePickerUtil {
   private FilePickerUtil() {}
 
   private static final String USER_DIR = System.getProperty("user.dir");
-  private static final File SAVE_DIR = Paths.get(USER_DIR, "..", "..", "quiz-archive").normalize().toFile();  
+  private static final File SAVE_DIR =
+      Paths.get(USER_DIR, "..", "..", "quiz-archive").normalize().toFile();
 
   private static FileChooser creatFileChooser() {
     FileChooser chooser = new FileChooser();

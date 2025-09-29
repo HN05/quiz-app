@@ -1,4 +1,4 @@
 #!/bin/bash
-java -jar google-java-format.jar -i $(git ls-files '*.java')
 cd quiz-app
+mvn spotless:apply > /dev/null
 mvn checkstyle:check | grep "^\[WARN\]"
