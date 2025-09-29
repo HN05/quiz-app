@@ -76,10 +76,7 @@ public class QuizSession {
   }
 
   public void setQuiz(Quiz quiz, int totalQuestions) {
-    this.currentQuiz = quiz.clone(); //Makes clone so session cant be modified from outside through argument
-  
     this.iterator = currentQuiz.iterator();
     this.totalQuestions = currentQuiz.getQuestions().size();
-
   }
 }
