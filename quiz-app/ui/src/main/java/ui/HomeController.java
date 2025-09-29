@@ -28,17 +28,6 @@ public class HomeController implements Controller {
    */
   private final QuizSession context = QuizSession.getInstance();
 
-  /**
-   * Opens a file chooser dialog to select a JSON file for loading a quiz.
-   *
-   * @return the selected file, or null if no file was selected or the dialog was cancelled
-   */
-  private File getFile() {
-    FileChooser chooser = new FileChooser();
-    chooser.setTitle("Load Quiz");
-    chooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("JSON Files", "*.json"));
-    return chooser.showOpenDialog(loadButton.getScene().getWindow());
-  }
 
   /**
    * Handles the event when the user clicks the load quiz button. Opens a file dialog to select a
