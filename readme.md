@@ -5,19 +5,19 @@
 ### Links
 
 #### General
-[Userstories](docs/userstories.md)
+- [Userstories](docs/userstories.md)
 
 #### Release 1
-[readme.md](docs/release1/readme.md)
-[AI-tools documentation](docs/release1/ai-tools.md)
+- [readme.md](docs/release1/readme.md)
+- [AI-tools documentation](docs/release1/ai-tools.md)
 
 #### Release 2
-[readme.md](docs/release2/readme.md)
-[AI-tools documentation](docs/release1/ai-tools.md)
-[Teamwork](/docs/release2/teamwork.md)
-[Code-quality](docs/release2/code-quality.md)
-[Workflow](docs/release2/workflow.md)
-[Workpractices](docs/release2/work-practices.md)
+- [readme.md](docs/release2/readme.md)
+- [AI-tools documentation](docs/release1/ai-tools.md)
+- [Teamwork](/docs/release2/teamwork.md)
+- [Code-quality](docs/release2/code-quality.md)
+- [Workflow](docs/release2/workflow.md)
+- [Workpractices](docs/release2/work-practices.md)
 
 
 ### How to run
