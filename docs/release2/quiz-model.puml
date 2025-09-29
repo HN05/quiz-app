@@ -25,11 +25,13 @@ class Option{
     +getId():UUID
 }
 class QuizSession{
+    -Quiz currentQuiz
     -QuizSession()
     +getInstance():QuizSession
     +getCurrentQuestion():Question
 }
-class QuizLoader{
+interface QuizIO{}
+class QuizPersistence{
     + save(Quiz quiz, String filename)
     + save(Quiz quiz)
     + load() : Quiz 
@@ -42,7 +44,7 @@ class HomeController{
     +handleLoadQuiz()
     
 }
-class PrimaryController{
+class QuizPlayerController{
     -Label questionLabel1
     -Label feedBackLabel1
     -Button answer1
@@ -51,7 +53,7 @@ class PrimaryController{
     -Button answer4
     -Button nextButton
     -QuizSession session : {readOnly}
-    -GameViewRenderer viewRenderer
+    -QuizPLa viewRenderer
     -boolean answered
     +initialize(URL location, ResourceBundle resources)
     +handleAnswer(ActionEvent event)
@@ -59,7 +61,7 @@ class PrimaryController{
     -render()
 
 }
-class GameViewRenderer{
+class QuizPLayerViewHelper{
     -List<Button> answerButtons
     -Label QuestionLabel
     -Label feedBackLabel
@@ -70,14 +72,47 @@ class GameViewRenderer{
     +renderQuestionLabel(Question question)
     +renderNextButton(boolean answered)
 }
+class QuizFactory{}
+class CreateQuizController{
+    -QuizFactory session
+    +initialize(URL location, ResorceBundle resources)
+    +addQuestion(ActionEvent event)
+    +handleRemoveQuestion(ActionEvent event)
+    +handleSaveQuiz(ActionEvent event)
+    +handleBack(ActionEvent event)
+}
 
-QuizSession --o QuizLoader : 1..1
+' QuizSession o-- QuizPersistence : 1..1
 Controller <|.. HomeController
-Controller <|.. PrimaryController
-Quiz --o Question : 1..*
-PrimaryController --* QuizSession : 1..1
-PrimaryController --* GameViewRenderer : 1..1
+Controller <|.. QuizPlayerController
+Controller <|.. CreateQuizController
+CreateQuizController o-- QuizPersistence : 0..1
+HomeController *-- QuizSession : 1..1
+QuizPlayerController *-- QuizSession : 1..1
+QuizPlayerController *-- QuizPLayerViewHelper : 1..1
+Quiz o-- Question : 1..*
 Iterable <|.. Quiz : Implements Iterable<Question>
-Option o-- Question : 0..4
-QuizSession --o Quiz : 0..1
+Option --o Question : 0..4
+QuizIO <|.. QuizPersistence : Implements QuizIO
+QuizSession o-- Quiz : 0..1
+QuizFactory --* CreateQuizController: 1..1
+
+package ui{
+    interface Controller
+    class QuizPlayerController
+    class HomeController
+    class CreateQuizController
+    class QuizPLayerViewHelper
+}
+package core{
+    interface QuizIO
+    class QuizSession
+    class QuizFactory
+    class Quiz
+    class Question
+    class Option
+}
+package persistence{
+    class QuizPersistence
+}
 @enduml
