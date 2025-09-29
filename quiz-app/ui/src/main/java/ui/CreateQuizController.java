@@ -13,7 +13,6 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.*;
-import javafx.stage.FileChooser;
 import persistence.QuizPersistence;
 
 public class CreateQuizController implements Controller, Initializable {
@@ -122,22 +121,24 @@ public class CreateQuizController implements Controller, Initializable {
       return;
     }
 
-    File selectedFile = getSaveFile();
-    if (selectedFile == null) {
+    Optional<File> selectedFile = FilePickerUtil.createQuizFile(saveButton.getScene().getWindow());
+    if (selectedFile.isEmpty()) {
       return;
     }
 
+    String filePath = selectedFile.get().getPath();
+    QuizPersistence saver = new QuizPersistence();
+
     try {
-      QuizPersistence saver = new QuizPersistence();
-      saver.save(quiz.get(), selectedFile.getPath());
-      viewHelper.showAlert(Alert.AlertType.INFORMATION, "Success", "Quiz saved successfully!");
-      // Optionally go back to home
-      handleBack(null);
+      saver.save(quiz.get(), filePath);
     } catch (IOException e) {
       viewHelper.showAlert(
           Alert.AlertType.ERROR, "Error", "Failed to save quiz: " + e.getMessage());
       e.printStackTrace();
+      return;
     }
+    viewHelper.showAlert(Alert.AlertType.INFORMATION, "Success", "Quiz saved successfully!");
+    handleBack(null);
   }
 
   @FXML
@@ -147,22 +148,6 @@ public class CreateQuizController implements Controller, Initializable {
     } catch (IOException e) {
       e.printStackTrace();
     }
-  }
-
-  private File getSaveFile() {
-    FileChooser chooser = new FileChooser();
-    chooser.setTitle("Save Quiz");
-    chooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("JSON Files", "*.json"));
-    chooser.setInitialDirectory(
-        new File(
-            System.getProperty("user.dir")
-                + fileSepartor
-                + ".."
-                + fileSepartor
-                + ".."
-                + fileSepartor
-                + "quiz-archive"));
-    return chooser.showSaveDialog(saveButton.getScene().getWindow());
   }
 
   private void clearEditingMode() {
