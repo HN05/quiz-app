@@ -165,9 +165,8 @@ public class QuizSession {
    * Set quiz to current quiz in session.
    *
    * @param quiz The quiz to use from now on
-   * @param totalQuestions number of questions inside Quiz
    */
-  public void setQuiz(Quiz quiz, int totalQuestions) {
+  public void setQuiz(Quiz quiz) {
     this.currentQuiz = quiz;
     this.iterator = currentQuiz.iterator();
     this.totalQuestions = currentQuiz.getQuestions().size();

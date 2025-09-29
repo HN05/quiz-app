@@ -16,11 +16,7 @@ import java.util.UUID;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-<<<<<<< HEAD
 /** Test for the QuizSession class. */
-=======
-/** Tests the QuizSession class. */
->>>>>>> 85d5a72dcf82cec6328a424ffa1423e1844b4c37
 public class QuizSessionTest {
   private QuizSession session;
 
