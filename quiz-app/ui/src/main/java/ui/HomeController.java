@@ -28,7 +28,6 @@ public class HomeController implements Controller {
    */
   private final QuizSession context = QuizSession.getInstance();
 
-<<<<<<< HEAD
   /**
    * Opens a file chooser dialog to select a JSON file for loading a quiz.
    *
@@ -46,24 +45,16 @@ public class HomeController implements Controller {
    * JSON quiz file, loads it into the quiz session, and navigates to the quiz player view. Error
    * handling for IO exceptions is minimal and prints stack traces for now.
    */
-=======
->>>>>>> main
   @FXML
   public void handleLoadQuiz() {
     Optional<File> selectedFile = FilePickerUtil.getQuizFile(loadButton.getScene().getWindow());
     if (selectedFile.isEmpty()) return;
 
-<<<<<<< HEAD
-    QuizIo loader = new QuizPersistence();
-    try {
-      context.loadQuiz(loader, selectedFile.getPath());
-=======
     String filePath = selectedFile.get().getPath();
-    IQuizIO loader = new QuizPersistence();
+    QuizIo loader = new QuizPersistence();
 
     try {
       context.loadQuiz(loader, filePath);
->>>>>>> main
     } catch (IOException e) {
       // add error handeling later
       e.printStackTrace();
