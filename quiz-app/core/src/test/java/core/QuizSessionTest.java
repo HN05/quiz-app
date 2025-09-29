@@ -16,6 +16,7 @@ import java.util.UUID;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+/** Test for the QuizSession class. */
 public class QuizSessionTest {
   private QuizSession session;
 
@@ -49,8 +50,9 @@ public class QuizSessionTest {
     return new Question(text, correctId, options);
   }
 
+  /** Checks if increasing score for Quiz Session works. */
   @Test
-  void IncreaseScoreByCorrectAnswer() {
+  void increaseScoreByCorrectAnswer() {
     UUID correctId = UUID.randomUUID();
     Question q = makeQuestion("Hva er 1 + 1?", correctId);
     setPrivate(session, "currentQuestion", q);
@@ -67,6 +69,7 @@ public class QuizSessionTest {
     assertFalse(session.isCorrect(), "isCorrect should be false if the answer is wrong");
   }
 
+  /** Checks if has next question works. */
   @Test
   void hasNextQuestion() {
 
