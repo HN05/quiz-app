@@ -24,7 +24,7 @@
 	"java.debug.settings.onBuildFailureProceed": true,
 	"java.format.settings.url": ".vscode/java-formatter.xml",
 	"java.checkstyle.configuration": "/google_checks.xml",
-	"conventionalCommits.gitmoji": false,
+	"conventionalCommits.gitmoji": true,
 	"conventionalCommits.promptFooter": true,
 	"conventionalCommits.promptBody": true,
 	"conventionalCommits.scopes": ["core", "persistence", "ui"]
