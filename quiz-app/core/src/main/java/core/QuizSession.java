@@ -1,6 +1,7 @@
 package core;
 
-import core.model.*;
+import core.model.Question;
+import core.model.Quiz;
 import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import java.io.IOException;
 import java.util.Iterator;
@@ -160,9 +161,13 @@ public class QuizSession {
     nextQuestion();
   }
 
-  public void setQuiz(Quiz quiz, int totalQuestions) {
+  /**
+   * Sets a Quiz manually.
+   *
+   * @param quiz The quiz to set
+   */
+  public void setQuiz(Quiz quiz) {
     this.currentQuiz = quiz;
-    this.totalQuestions = totalQuestions;
     this.iterator = currentQuiz.iterator();
     this.totalQuestions = currentQuiz.getQuestions().size();
   }

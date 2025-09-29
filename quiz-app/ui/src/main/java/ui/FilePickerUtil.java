@@ -6,6 +6,7 @@ import java.util.Optional;
 import javafx.stage.FileChooser;
 import javafx.stage.Window;
 
+/** Util class for creating a file chooser. */
 public class FilePickerUtil {
   private FilePickerUtil() {}
 
@@ -14,6 +15,8 @@ public class FilePickerUtil {
       Paths.get(USER_DIR, "..", "..", "quiz-archive").normalize().toFile();
 
   /**
+   * Helper method for creating a filechooser.
+   *
    * @return new FileChooser
    */
   private static FileChooser creatFileChooser() {
@@ -26,7 +29,7 @@ public class FilePickerUtil {
   /**
    * Gets selected file from chooser window.
    *
-   * @param window
+   * @param window The window of the application
    * @return Optional File
    */
   public static Optional<File> getQuizFile(Window window) {
@@ -36,7 +39,7 @@ public class FilePickerUtil {
   }
 
   /**
-   * Create quiz file in chooser window
+   * Create quiz file in chooser window.
    *
    * @param window application window
    * @return Optional File

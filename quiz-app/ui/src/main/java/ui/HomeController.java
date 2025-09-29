@@ -36,7 +36,9 @@ public class HomeController implements Controller {
   @FXML
   public void handleLoadQuiz() {
     Optional<File> selectedFile = FilePickerUtil.getQuizFile(loadButton.getScene().getWindow());
-    if (selectedFile.isEmpty()) return;
+    if (selectedFile.isEmpty()) {
+      return;
+    }
 
     String filePath = selectedFile.get().getPath();
     QuizIo loader = new QuizPersistence();
