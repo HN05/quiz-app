@@ -38,7 +38,7 @@ public class FilePickerUtil {
    * directory. If no file is selected or the dialog is canceled, returns an empty Optional.
    *
    * @param window the parent window for the dialog (non-null recommended to avoid errors)
-   * @return Optional&lt;File&gt; containing the selected file, or empty if none selected
+   * @return Optional<File> containing the selected file, or empty if none selected
    */
   public static Optional<File> getQuizFile(Window window) throws IllegalArgumentException {
     if (window == null) {
@@ -54,7 +54,7 @@ public class FilePickerUtil {
    * user must confirm the filename; if canceled, returns an empty Optional.
    *
    * @param window the parent window for the dialog (non-null recommended to avoid errors)
-   * @return Optional&lt;File&gt; containing the saved file path, or empty if canceled
+   * @return Optional<File>; containing the saved file path, or empty if canceled
    */
   public static Optional<File> createQuizFile(Window window) throws IllegalArgumentException {
     if (window == null) {

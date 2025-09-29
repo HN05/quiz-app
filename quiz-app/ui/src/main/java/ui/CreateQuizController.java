@@ -18,7 +18,6 @@ import javafx.scene.control.ListView;
 import javafx.scene.control.RadioButton;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
-import javafx.stage.FileChooser;
 import persistence.QuizPersistence;
 
 /**
@@ -216,19 +215,6 @@ public class CreateQuizController implements Controller, Initializable {
     } catch (IOException e) {
       e.printStackTrace();
     }
-  }
-
-  /**
-   * Opens a file chooser dialog for selecting a save location for the quiz. Filters for JSON files
-   * only.
-   *
-   * @return the selected file, or null if canceled
-   */
-  private File getSaveFile() {
-    FileChooser chooser = new FileChooser();
-    chooser.setTitle("Save Quiz");
-    chooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("JSON Files", "*.json"));
-    return chooser.showSaveDialog(saveButton.getScene().getWindow());
   }
 
   /**
