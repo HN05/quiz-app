@@ -13,6 +13,9 @@ public class FilePickerUtil {
   private static final File SAVE_DIR =
       Paths.get(USER_DIR, "..", "..", "quiz-archive").normalize().toFile();
 
+  /**
+   * @return new FileChooser
+   */
   private static FileChooser creatFileChooser() {
     FileChooser chooser = new FileChooser();
     chooser.setInitialDirectory(SAVE_DIR);
@@ -20,12 +23,24 @@ public class FilePickerUtil {
     return chooser;
   }
 
+  /**
+   * Gets selected file from chooser window.
+   *
+   * @param window
+   * @return Optional File
+   */
   public static Optional<File> getQuizFile(Window window) {
     FileChooser chooser = creatFileChooser();
     chooser.setTitle("Load Quiz");
     return Optional.ofNullable(chooser.showOpenDialog(window));
   }
 
+  /**
+   * Create quiz file in chooser window
+   *
+   * @param window application window
+   * @return Optional File
+   */
   public static Optional<File> createQuizFile(Window window) {
     FileChooser chooser = creatFileChooser();
     chooser.setTitle("Save Quiz");
