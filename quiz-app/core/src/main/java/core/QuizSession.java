@@ -2,6 +2,7 @@ package core;
 
 import core.model.Question;
 import core.model.Quiz;
+import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import java.io.IOException;
 import java.util.Iterator;
 import java.util.UUID;
@@ -18,6 +19,10 @@ public class QuizSession {
 
   private QuizSession() {}
 
+  @SuppressFBWarnings(
+      value = "MS_EXPOSE_REP",
+      justification =
+          "This class is a mutable singleton by design; tests use reset() to clear state.")
   public static QuizSession getInstance() {
     return instance;
   }
@@ -64,11 +69,18 @@ public class QuizSession {
     score = 0;
     currentQuiz = null;
     totalQuestions = 0;
-    
+
     currentQuiz = loader.load(filename);
     isFinished = false;
     totalQuestions = currentQuiz.getQuestions().size();
     iterator = currentQuiz.iterator();
     nextQuestion();
+  }
+
+  public void setQuiz(Quiz quiz, int totalQuestions) {
+    this.currentQuiz = quiz;
+    this.totalQuestions = totalQuestions;
+    this.iterator = currentQuiz.iterator();
+    this.totalQuestions = currentQuiz.getQuestions().size();
   }
 }

@@ -7,5 +7,6 @@ The reason for using AI for commit 1 is that Thobias and Henrik didnt want to sp
    
 ### Henrik has used chat gpt 5 for these commits:   
    
-### Jonas has used chat gpt (free) and Gemini 2.5 flash for these commits:  
- 
+### Jonas has used chat gpt 5 for these commits:  
+	1. c93e89966a1f03bc58f000731375d6252c4cfc46
+The reason for using AI for this commit is that Jonas and Sivert needed help finding the right spot for spotless in pom.xml
