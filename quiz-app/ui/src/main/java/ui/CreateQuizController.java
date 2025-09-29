@@ -5,6 +5,7 @@ import core.model.Quiz;
 import java.io.File;
 import java.io.IOException;
 import java.net.URL;
+import java.nio.file.FileSystems;
 import java.util.Arrays;
 import java.util.Optional;
 import java.util.ResourceBundle;
@@ -56,6 +57,7 @@ public class CreateQuizController implements Controller, Initializable {
 
   private CreateQuizViewHelper viewHelper;
   private QuizFactory session;
+  private final String fileSepartor = FileSystems.getDefault().getSeparator();
 
   /**
    * Initializes the controller after FXML injection. Sets default values, configures the view
@@ -180,22 +182,24 @@ public class CreateQuizController implements Controller, Initializable {
       return;
     }
 
-    File selectedFile = getSaveFile();
-    if (selectedFile == null) {
+    Optional<File> selectedFile = FilePickerUtil.createQuizFile(saveButton.getScene().getWindow());
+    if (selectedFile.isEmpty()) {
       return;
     }
 
+    String filePath = selectedFile.get().getPath();
+    QuizPersistence saver = new QuizPersistence();
+
     try {
-      QuizPersistence saver = new QuizPersistence();
-      saver.save(quiz.get(), selectedFile.getPath());
-      viewHelper.showAlert(Alert.AlertType.INFORMATION, "Success", "Quiz saved successfully!");
-      // Optionally go back to home
-      handleBack(null);
+      saver.save(quiz.get(), filePath);
     } catch (IOException e) {
       viewHelper.showAlert(
           Alert.AlertType.ERROR, "Error", "Failed to save quiz: " + e.getMessage());
       e.printStackTrace();
+      return;
     }
+    viewHelper.showAlert(Alert.AlertType.INFORMATION, "Success", "Quiz saved successfully!");
+    handleBack(null);
   }
 
   /**
