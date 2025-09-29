@@ -16,7 +16,11 @@ import java.util.UUID;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+<<<<<<< HEAD
 /** Test for the QuizSession class. */
+=======
+/** Tests the QuizSession class. */
+>>>>>>> 85d5a72dcf82cec6328a424ffa1423e1844b4c37
 public class QuizSessionTest {
   private QuizSession session;
 
@@ -83,7 +87,7 @@ public class QuizSessionTest {
     Quiz testQuiz = new Quiz(question, "testquiz");
 
     // Set quiz state in quizSession
-    session.setQuiz(testQuiz, 3);
+    session.setQuiz(testQuiz);
 
     // Check if iterator starts at expected first question
     Question firstQ = session.nextQuestion();

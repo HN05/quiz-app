@@ -169,7 +169,6 @@ public class QuizSession {
    */
   public void setQuiz(Quiz quiz, int totalQuestions) {
     this.currentQuiz = quiz;
-    this.totalQuestions = totalQuestions;
     this.iterator = currentQuiz.iterator();
     this.totalQuestions = currentQuiz.getQuestions().size();
   }
