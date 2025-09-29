@@ -28,7 +28,6 @@ public class HomeController implements Controller {
    */
   private final QuizSession context = QuizSession.getInstance();
 
-
   /**
    * Handles the event when the user clicks the load quiz button. Opens a file dialog to select a
    * JSON quiz file, loads it into the quiz session, and navigates to the quiz player view. Error
