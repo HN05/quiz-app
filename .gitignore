@@ -1,3 +1,7 @@
+# ignore all quizzes except for test one
+quiz-archive/*
+!quiz-archive/test.json
+
 # ignore maven build folder
 target/
 ui/target/
