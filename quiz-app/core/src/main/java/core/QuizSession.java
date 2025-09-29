@@ -1,6 +1,6 @@
 package core;
 
-
+import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import java.io.IOException;
 import java.util.Iterator;
 import java.util.UUID;
@@ -20,7 +20,7 @@ public class QuizSession {
   private Iterator<Question> iterator;
 
   private QuizSession() {}
-
+@SuppressFBWarnings(value = "MS_EXPOSE_REP", justification = "This class is a mutable singleton by design; tests use reset() to clear state.")
   public static QuizSession getInstance() {
     return instance;
   }

@@ -6,4 +6,5 @@ module quiz.core {
       com.fasterxml.jackson.databind;
 
   requires com.fasterxml.jackson.databind;
+  requires static com.github.spotbugs.annotations;
 }

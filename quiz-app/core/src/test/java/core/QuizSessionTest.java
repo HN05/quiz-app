@@ -3,7 +3,6 @@ package core;
 import java.lang.reflect.Field;
 import java.net.URISyntaxException;
 import java.util.ArrayList;
-import java.util.Iterator;
 import java.util.List;
 import java.util.UUID;
 
@@ -30,7 +29,6 @@ public class QuizSessionTest {
     setPrivate(session, "isFinished", false);
     setPrivate(session, "isCorrect", false);
     setPrivate(session, "currentQuestion", null);
-
   }
 
   private static void setPrivate(Object target, String fileName, Object value) {
@@ -38,16 +36,6 @@ public class QuizSessionTest {
       Field f = target.getClass().getDeclaredField(fileName);
       f.setAccessible(true);
       f.set(target, value);
-    } catch (ReflectiveOperationException e) {
-      throw new RuntimeException(e);
-    }
-  }
-
-  private static void getPrivate(Object target, String fileName) {
-    try {
-      Field f = target.getClass().getDeclaredField(fileName);
-      f.setAccessible(true);
-      f.get(target);
     } catch (ReflectiveOperationException e) {
       throw new RuntimeException(e);
     }
@@ -95,7 +83,6 @@ public class QuizSessionTest {
     // Set quiz state in quizSession
     session.setQuiz(testQuiz, 3);
 
-
     // Check if iterator starts at expected first question
     Question firstQ = session.nextQuestion();
     assertEquals(q1, firstQ);
@@ -107,18 +94,9 @@ public class QuizSessionTest {
     assertFalse(session.isFinished());
 
     // Check if iterator behaves as expected when no more question left in quiz
-    Question thirdQ = session.nextQuestion();
+    session.nextQuestion(); // Move to last question
     Question fourthQ = session.nextQuestion();
     assertNull(fourthQ);
     assertTrue(session.isFinished());
   }
-
-  /* Nye tester incoming
-   * // test if session.getTotalQuestions() returns correct value
-    assertEquals(3, session.getTotalQuestions());
-
-    // test sumbitAnswer()
-    session.sumbitAnswer(q3.getCorrectOptionId());
-    assertEquals(1, session.getScore());
-   */
 }
