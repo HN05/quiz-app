@@ -18,3 +18,7 @@ Below are screenshots of the quiz interface and a diagram of the quiz-model (wor
 - [ ] Time-based scoring (faster answers = more points)  
 - [ ] Review results after finishing a quiz  
 - [ ] Create and edit your own quizzes  
+
+
+##### Tests
+To test core module "mvn -pl core test"
