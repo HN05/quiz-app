@@ -1,6 +1,7 @@
 package core;
 
-import core.model.*;
+import core.model.Question;
+import core.model.Quiz;
 import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import java.io.IOException;
 import java.util.Iterator;
