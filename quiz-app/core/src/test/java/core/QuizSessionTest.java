@@ -1,4 +1,4 @@
-git package core;
+package core;
 
 import java.lang.reflect.Field;
 import java.net.URISyntaxException;
