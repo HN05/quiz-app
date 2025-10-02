@@ -57,7 +57,7 @@ public class QuizPlayerViewHelper {
       if (i < options.length) {
         // fill out option info
         Option option = options[i];
-        button.setText(option.getOptionString());
+        button.setText(option.getText());
         button.setUserData(option.getId());
         button.setDisable(answered);
       } else {
@@ -117,7 +117,7 @@ public class QuizPlayerViewHelper {
    * @param question the question to display
    */
   public void renderQuestionLabel(Question question) {
-    questionLabel.setText(question.getQuestion());
+    questionLabel.setText(question.getQuestionText());
   }
 
   /**

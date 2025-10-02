@@ -8,20 +8,20 @@ import java.util.UUID;
 
 /** Represents an option for a quiz question, with a text string and a unique identifier. */
 public class Option implements Serializable {
-  private final String optionString;
+  private final String text;
   private final UUID id;
 
   /**
    * Constructs an Option with the specified text and ID.
    *
-   * @param optionString the text of the option
+   * @param text the text of the option
    * @param id the unique identifier for the option
    */
   @JsonCreator
-  public Option(@JsonProperty("optionString") String optionString, @JsonProperty("id") UUID id) {
+  public Option(@JsonProperty("text") String text, @JsonProperty("id") UUID id) {
     Objects.requireNonNull(id);
-    Objects.requireNonNull(optionString);
-    this.optionString = optionString;
+    Objects.requireNonNull(text);
+    this.text = text;
     this.id = id;
   }
 
@@ -39,8 +39,8 @@ public class Option implements Serializable {
    *
    * @return the option text
    */
-  public String getOptionString() {
-    return optionString;
+  public String getText() {
+    return text;
   }
 
   /**

@@ -10,23 +10,23 @@ import java.util.UUID;
 
 /** Represents a quiz question with a text, a correct option ID, and an array of options. */
 public class Question implements Serializable {
-  private final String question;
+  private final String questionText;
   private final UUID correctOptionId;
   private final Option[] options;
 
   /**
    * Constructs a Question with the specified text, correct option ID, and options.
    *
-   * @param question the question text
+   * @param questionText the question text
    * @param correctOptionId the UUID of the correct option
    * @param options the array of possible options
    */
   @JsonCreator
   public Question(
-      @JsonProperty("question") String question,
+      @JsonProperty("questionText") String questionText,
       @JsonProperty("correctOptionId") UUID correctOptionId,
       @JsonProperty("options") Option[] options) {
-    Objects.requireNonNull(question);
+    Objects.requireNonNull(questionText);
     Objects.requireNonNull(correctOptionId);
     Objects.requireNonNull(options);
     if (options.length > 4) {
@@ -35,7 +35,7 @@ public class Question implements Serializable {
     if (options.length == 0) {
       throw new IllegalArgumentException("Options can't be empty");
     }
-    this.question = question;
+    this.questionText = questionText;
     this.correctOptionId = correctOptionId;
     this.options = Arrays.copyOf(options, options.length);
   }
@@ -79,7 +79,7 @@ public class Question implements Serializable {
    *
    * @return the question text
    */
-  public String getQuestion() {
-    return question;
+  public String getQuestionText() {
+    return questionText;
   }
 }

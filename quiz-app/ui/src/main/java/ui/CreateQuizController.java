@@ -98,7 +98,7 @@ public class CreateQuizController implements Controller, Initializable {
         .getCurrentQuestion()
         .ifPresent(
             q -> {
-              questionTextArea.setText(q.getQuestion());
+              questionTextArea.setText(q.getQuestionText());
               viewHelper.loadQuestion(q);
             });
     addQuestionButton.setText("Update Question");
@@ -234,7 +234,7 @@ public class CreateQuizController implements Controller, Initializable {
     questionsList.getItems().clear();
     factory.forEachQuestion(
         q -> {
-          questionsList.getItems().add(q.getQuestion());
+          questionsList.getItems().add(q.getQuestionText());
         });
   }
 }

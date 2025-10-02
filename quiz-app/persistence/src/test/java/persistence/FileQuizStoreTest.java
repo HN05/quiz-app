@@ -43,8 +43,8 @@ public class FileQuizStoreTest {
     assertEquals(originalQuiz.getName(), loadedQuiz.getName());
     assertEquals(1, loadedQuiz.getQuestions().size());
     Question loadedQ = loadedQuiz.getQuestions().get(0);
-    assertEquals("2 + 2 = ?", loadedQ.getQuestion());
-    assertEquals("4", loadedQ.getCorrectOption().getOptionString());
+    assertEquals("2 + 2 = ?", loadedQ.getQuestionText());
+    assertEquals("4", loadedQ.getCorrectOption().getText());
 
     // Cleanup
     new File(testFile).delete();
@@ -63,8 +63,8 @@ public class FileQuizStoreTest {
     assertEquals("Math Quiz", loadedQuiz.getName());
     assertEquals(5, loadedQuiz.getQuestions().size());
     Question loadedQ = loadedQuiz.getQuestions().get(0);
-    assertEquals("2 + 2 = ?", loadedQ.getQuestion());
-    assertEquals("4", loadedQ.getCorrectOption().getOptionString());
+    assertEquals("2 + 2 = ?", loadedQ.getQuestionText());
+    assertEquals("4", loadedQ.getCorrectOption().getText());
   }
 
   @Test
