@@ -21,6 +21,15 @@ public class Main extends Application {
     return controller;
   }
 
+  /**
+   * Current scene.
+   *
+   * @return currently selected scene
+   */
+  public static Scene getScene() {
+    return scene;
+  }
+
   @Override
   public void start(Stage stage) throws IOException {
     loadHome();
