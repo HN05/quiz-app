@@ -5,7 +5,6 @@ import core.model.Quiz;
 import java.io.File;
 import java.io.IOException;
 import java.net.URL;
-import java.nio.file.FileSystems;
 import java.util.Arrays;
 import java.util.Optional;
 import java.util.ResourceBundle;
@@ -55,12 +54,11 @@ public class CreateQuizController implements Controller, Initializable {
   @FXML private Button removeButton;
 
   private CreateQuizViewHelper viewHelper;
-  private QuizFactory session;
-  private final String fileSepartor = FileSystems.getDefault().getSeparator();
+  private QuizFactory factory;
 
   /**
    * Initializes the controller after FXML injection. Sets default values, configures the view
-   * logic, creates a new session, and adds a listener for list selection changes to toggle editing
+   * logic, creates a new factory, and adds a listener for list selection changes to toggle editing
    * mode.
    *
    * @param location (unused) the location used to resolve relative paths for the root object
@@ -75,7 +73,7 @@ public class CreateQuizController implements Controller, Initializable {
     var radioButtons = Arrays.asList(rb1, rb2, rb3, rb4);
 
     viewHelper = new CreateQuizViewHelper(options, radioButtons, removeButton, addQuestionButton);
-    session = new QuizFactory();
+    factory = new QuizFactory();
     var selection = questionsList.getSelectionModel();
     selection
         .selectedItemProperty()
@@ -95,8 +93,8 @@ public class CreateQuizController implements Controller, Initializable {
       return;
     }
     int newIndex = questionsList.getSelectionModel().getSelectedIndex();
-    session.setEditingIndex(newIndex);
-    session
+    factory.setEditingIndex(newIndex);
+    factory
         .getCurrentQuestion()
         .ifPresent(
             q -> {
@@ -110,7 +108,7 @@ public class CreateQuizController implements Controller, Initializable {
   /**
    * Handles the "Add Question" or "Update Question" button click. Validates the question text and
    * options (at least two non-empty), determines the correct answer, adds or updates the question
-   * in the session, refreshes the list, and clears the form.
+   * in the factory, refreshes the list, and clears the form.
    *
    * @param event the action event from the button click
    */
@@ -139,7 +137,7 @@ public class CreateQuizController implements Controller, Initializable {
     // Determine correct option ID based on radio button
     int correctIndex = viewHelper.getCorrectIndex();
 
-    session.addQuestion(questionText, optionTexts, correctIndex);
+    factory.addQuestion(questionText, optionTexts, correctIndex);
 
     updateListView();
     clearEditingMode();
@@ -148,13 +146,13 @@ public class CreateQuizController implements Controller, Initializable {
 
   /**
    * Handles the "Remove Question" button click. Removes the currently selected question from the
-   * session, refreshes the list, and clears the editing mode.
+   * factory, refreshes the list, and clears the editing mode.
    *
    * @param event the action event from the button click
    */
   @FXML
   public void handleRemoveQuestion(ActionEvent event) {
-    session.removeCurrentQuestion();
+    factory.removeCurrentQuestion();
     updateListView();
     clearEditingMode();
     questionsList.getSelectionModel().clearSelection();
@@ -175,7 +173,7 @@ public class CreateQuizController implements Controller, Initializable {
     if (name.isEmpty()) {
       name = "Untitled Quiz";
     }
-    Optional<Quiz> quiz = session.createQuiz(name);
+    Optional<Quiz> quiz = factory.createQuiz(name);
     if (quiz.isEmpty()) {
       viewHelper.showAlert(Alert.AlertType.ERROR, "Error", "No questions added.");
       return;
@@ -218,11 +216,11 @@ public class CreateQuizController implements Controller, Initializable {
   }
 
   /**
-   * Clears the editing mode by resetting the session, clearing UI fields, and resetting the add
+   * Clears the editing mode by resetting the factory, clearing UI fields, and resetting the add
    * button text.
    */
   private void clearEditingMode() {
-    session.resetEditing();
+    factory.resetEditing();
     viewHelper.clearEditingMode();
     questionTextArea.clear();
     viewHelper.clearFields();
@@ -230,11 +228,11 @@ public class CreateQuizController implements Controller, Initializable {
 
   /**
    * Updates the questions list view by clearing it and repopulating with current questions from the
-   * session.
+   * factory.
    */
   private void updateListView() {
     questionsList.getItems().clear();
-    session.forEachQuestion(
+    factory.forEachQuestion(
         q -> {
           questionsList.getItems().add(q.getQuestion());
         });
