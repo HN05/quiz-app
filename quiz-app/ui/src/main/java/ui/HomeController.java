@@ -1,13 +1,13 @@
 package ui;
 
-import core.QuizIo;
 import core.QuizSession;
+import core.QuizStore;
 import java.io.File;
 import java.io.IOException;
 import java.util.Optional;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
-import persistence.QuizPersistence;
+import persistence.FileQuizStore;
 
 /**
  * Controller for the home view of the quiz application. Handles user interactions for loading
@@ -41,7 +41,7 @@ public class HomeController implements Controller {
     }
 
     String filePath = selectedFile.get().getPath();
-    QuizIo loader = new QuizPersistence();
+    QuizStore loader = new FileQuizStore();
 
     try {
       context.loadQuiz(loader, filePath);

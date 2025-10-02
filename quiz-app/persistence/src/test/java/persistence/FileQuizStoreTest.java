@@ -4,7 +4,6 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import core.model.Option;
 import core.model.Question;
 import core.model.Quiz;
@@ -17,10 +16,9 @@ import java.util.UUID;
 import org.junit.jupiter.api.Test;
 
 /** Tests for the QuizLoader class. */
-public class QuizPersistenceTest {
+public class FileQuizStoreTest {
   private final String testFile = "test_quiz.json";
   private final String questionsFile = "quiz.json";
-  private final ObjectMapper mapper = new ObjectMapper();
 
   @Test
   void saveAndLoadTest() throws IOException {
@@ -35,7 +33,7 @@ public class QuizPersistenceTest {
     Quiz originalQuiz = new Quiz(questions, "My Quiz");
 
     // Save
-    QuizPersistence loader = new QuizPersistence();
+    FileQuizStore loader = new FileQuizStore();
     loader.save(originalQuiz, testFile);
 
     // Load
@@ -55,10 +53,10 @@ public class QuizPersistenceTest {
   @Test
   void loadFromQuestionsFileTest() throws IOException {
     // Load from classpath resource
-    InputStream is = QuizPersistenceTest.class.getClassLoader().getResourceAsStream(questionsFile);
+    InputStream is = FileQuizStoreTest.class.getClassLoader().getResourceAsStream(questionsFile);
     assertNotNull(is, "questions.json must be in src/main/resources or src/test/resources");
 
-    QuizPersistence loader = new QuizPersistence();
+    FileQuizStore loader = new FileQuizStore();
     Quiz loadedQuiz = loader.load(is);
 
     // Asserts based on questions.json structure
@@ -71,7 +69,7 @@ public class QuizPersistenceTest {
 
   @Test
   void loadNonExistentFileThrows() {
-    QuizPersistence loader = new QuizPersistence();
+    FileQuizStore loader = new FileQuizStore();
     assertThrows(IOException.class, () -> loader.load("nonexistent.json"));
   }
 }

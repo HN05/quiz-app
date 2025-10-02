@@ -30,8 +30,8 @@ class QuizSession{
     +getInstance():QuizSession
     +getCurrentQuestion():Question
 }
-interface QuizIO{}
-class QuizPersistence{
+interface QuizStore{}
+class FileQuizStore{
     + save(Quiz quiz, String filename)
     + save(Quiz quiz)
     + load() : Quiz 
@@ -82,18 +82,18 @@ class CreateQuizController{
     +handleBack(ActionEvent event)
 }
 
-' QuizSession o-- QuizPersistence : 1..1
+' QuizSession o-- FileQuizStore : 1..1
 Controller <|.. HomeController
 Controller <|.. QuizPlayerController
 Controller <|.. CreateQuizController
-CreateQuizController o-- QuizPersistence : 0..1
+CreateQuizController o-- FileQuizStore : 0..1
 HomeController *-- QuizSession : 1..1
 QuizPlayerController *-- QuizSession : 1..1
 QuizPlayerController *-- QuizPLayerViewHelper : 1..1
 Quiz o-- Question : 1..*
 Iterable <|.. Quiz : Implements Iterable<Question>
 Option --o Question : 0..4
-QuizIO <|.. QuizPersistence : Implements QuizIO
+QuizStore <|.. FileQuizStore : Implements QuizStore
 QuizSession o-- Quiz : 0..1
 QuizFactory --* CreateQuizController: 1..1
 
@@ -105,7 +105,7 @@ package ui{
     class QuizPLayerViewHelper
 }
 package core{
-    interface QuizIO
+    interface QuizStore
     class QuizSession
     class QuizFactory
     class Quiz
@@ -113,6 +113,6 @@ package core{
     class Option
 }
 package persistence{
-    class QuizPersistence
+    class FileQuizStore
 }
 @enduml
