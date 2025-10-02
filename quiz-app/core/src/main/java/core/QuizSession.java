@@ -1,50 +1,121 @@
 package core;
 
+import core.model.Question;
+import core.model.Quiz;
 import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import java.io.IOException;
 import java.util.Iterator;
 import java.util.UUID;
 
-import core.model.Question;
-import core.model.Quiz;
-
-
+/**
+ * Singleton class that manages the state of the current quiz session. It handles loading a quiz,
+ * tracking the score, navigating through questions, submitting answers, and determining if the quiz
+ * is finished. This class provides a centralized context for the quiz application's state.
+ */
 public class QuizSession {
+  /**
+   * The singleton instance of QuizSession. Ensures only one instance exists throughout the
+   * application.
+   */
   private static final QuizSession instance = new QuizSession();
+
+  /** The currently loaded quiz. Null if no quiz is loaded. */
   private Quiz currentQuiz;
+
+  /**
+   * The current question being presented to the user. Null if no quiz is loaded or quiz is
+   * finished.
+   */
   private Question currentQuestion;
+
+  /** The user's current score. Incremented for each correct answer. */
   private int score = 0;
+
+  /** The total number of questions in the current quiz. */
   private int totalQuestions = 0;
+
+  /** Indicates whether the quiz has been completed. */
   private boolean isFinished = false;
+
+  /** Indicates whether the last submitted answer was correct. */
   private boolean isCorrect = false;
+
+  /**
+   * Iterator over the questions in the current quiz. Used for sequential navigation through
+   * questions.
+   */
   private Iterator<Question> iterator;
 
+  /**
+   * Private constructor to prevent instantiation from outside the class. Enforces the singleton
+   * pattern.
+   */
   private QuizSession() {}
-@SuppressFBWarnings(value = "MS_EXPOSE_REP", justification = "This class is a mutable singleton by design; tests use reset() to clear state.")
+
+  /**
+   * Returns the singleton instance of QuizSession.
+   *
+   * @return the single instance of QuizSession
+   */
+  @SuppressFBWarnings(
+      value = "MS_EXPOSE_REP",
+      justification =
+          "This class is a mutable singleton by design; tests use reset() to clear state.")
   public static QuizSession getInstance() {
     return instance;
   }
 
+  /**
+   * Returns the current score.
+   *
+   * @return the user's score
+   */
   public int getScore() {
     return score;
   }
 
+  /**
+   * Returns the total number of questions in the quiz.
+   *
+   * @return the total questions count
+   */
   public int getTotalQuestions() {
     return totalQuestions;
   }
 
+  /**
+   * Checks if the quiz is finished.
+   *
+   * @return true if all questions have been answered, false otherwise
+   */
   public boolean isFinished() {
     return isFinished;
   }
 
+  /**
+   * Checks if the last submitted answer was correct.
+   *
+   * @return true if the last answer was correct, false otherwise
+   */
   public boolean isCorrect() {
     return isCorrect;
   }
 
+  /**
+   * Returns the current question.
+   *
+   * @return the current Question, or null if no quiz is loaded or quiz is finished
+   */
   public Question getCurrentQuestion() {
     return currentQuestion;
   }
 
+  /**
+   * Advances to the next question in the quiz. Sets isFinished to true if no more questions are
+   * available.
+   *
+   * @return the next Question, or null if the quiz is finished
+   */
   public Question nextQuestion() {
     if (!iterator.hasNext()) {
       isFinished = true;
@@ -54,6 +125,12 @@ public class QuizSession {
     return currentQuestion;
   }
 
+  /**
+   * Submits the user's answer for the current question. Updates the score if the answer is correct
+   * and sets isCorrect accordingly.
+   *
+   * @param optionId the UUID of the selected option
+   */
   public void sumbitAnswer(UUID optionId) {
     if (optionId.equals(currentQuestion.getCorrectOptionId())) {
       score++;
@@ -63,7 +140,16 @@ public class QuizSession {
     }
   }
 
-  public void loadQuiz(IQuizIO loader, String filename) throws IOException {
+  /**
+   * Loads a quiz from the specified file using the provided loader. Resets the session state
+   * (score, currentQuiz, etc.) and initializes the question iterator. Automatically advances to the
+   * first question.
+   *
+   * @param loader the QuizIo implementation to use for loading
+   * @param filename the path to the quiz file
+   * @throws IOException if an error occurs while loading the file
+   */
+  public void loadQuiz(QuizIo loader, String filename) throws IOException {
     score = 0;
     currentQuiz = null;
     totalQuestions = 0;
@@ -75,9 +161,13 @@ public class QuizSession {
     nextQuestion();
   }
 
-  public void setQuiz(Quiz quiz, int totalQuestions) {
+  /**
+   * Set quiz to current quiz in session.
+   *
+   * @param quiz The quiz to use from now on
+   */
+  public void setQuiz(Quiz quiz) {
     this.currentQuiz = quiz;
-    this.totalQuestions = totalQuestions;
     this.iterator = currentQuiz.iterator();
     this.totalQuestions = currentQuiz.getQuestions().size();
   }

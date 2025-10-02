@@ -6,6 +6,14 @@ import java.util.Optional;
 import javafx.stage.FileChooser;
 import javafx.stage.Window;
 
+/**
+ * Utility class for selecting existing JSON quiz files or creating new ones in the {@code
+ * quiz-archive} directory (located at {@code <project-root>/quiz-archive}). Uses JavaFX FileChooser
+ * dialogs, defaulting to the quiz-archive folder.
+ *
+ * <p>Note: Assumes the quiz-archive directory exists relative to the project root. If not, the
+ * chooser falls back to the user's default directory.
+ */
 public class FilePickerUtil {
   private FilePickerUtil() {}
 
@@ -13,21 +21,46 @@ public class FilePickerUtil {
   private static final File SAVE_DIR =
       Paths.get(USER_DIR, "..", "..", "quiz-archive").normalize().toFile();
 
-  private static FileChooser creatFileChooser() {
+  /**
+   * Creates and configures a FileChooser for JSON quiz files.
+   *
+   * @return a new FileChooser instance with JSON filter and initial directory set to quiz-archive
+   */
+  private static FileChooser createFileChooser() {
     FileChooser chooser = new FileChooser();
     chooser.setInitialDirectory(SAVE_DIR);
     chooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("JSON Files", "*.json"));
     return chooser;
   }
 
-  public static Optional<File> getQuizFile(Window window) {
-    FileChooser chooser = creatFileChooser();
+  /**
+   * Opens a file chooser dialog to select an existing JSON quiz file from the quiz-archive
+   * directory. If no file is selected or the dialog is canceled, returns an empty Optional.
+   *
+   * @param window the parent window for the dialog (non-null recommended to avoid errors)
+   * @return Optional of File containing the selected file, or empty if none selected
+   */
+  public static Optional<File> getQuizFile(Window window) throws IllegalArgumentException {
+    if (window == null) {
+      throw new IllegalArgumentException("window is NULL");
+    }
+    FileChooser chooser = createFileChooser();
     chooser.setTitle("Load Quiz");
     return Optional.ofNullable(chooser.showOpenDialog(window));
   }
 
-  public static Optional<File> createQuizFile(Window window) {
-    FileChooser chooser = creatFileChooser();
+  /**
+   * Opens a save dialog to create or overwrite a JSON quiz file in the quiz-archive directory. The
+   * user must confirm the filename; if canceled, returns an empty Optional.
+   *
+   * @param window the parent window for the dialog (non-null recommended to avoid errors)
+   * @return Optional of File containing the saved file path, or empty if canceled
+   */
+  public static Optional<File> createQuizFile(Window window) throws IllegalArgumentException {
+    if (window == null) {
+      throw new IllegalArgumentException("window is NULL");
+    }
+    FileChooser chooser = createFileChooser();
     chooser.setTitle("Save Quiz");
     return Optional.ofNullable(chooser.showSaveDialog(window));
   }

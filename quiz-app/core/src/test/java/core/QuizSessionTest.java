@@ -1,22 +1,22 @@
 package core;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import core.model.Option;
+import core.model.Question;
+import core.model.Quiz;
 import java.lang.reflect.Field;
 import java.net.URISyntaxException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import core.model.Option;
-import core.model.Question;
-import core.model.Quiz;
-
+/** Test for the QuizSession class. */
 public class QuizSessionTest {
   private QuizSession session;
 
@@ -46,12 +46,13 @@ public class QuizSessionTest {
     Option o2 = new Option("Feil 1", UUID.randomUUID());
     Option o3 = new Option("Feil 2", UUID.randomUUID());
     Option o4 = new Option("Feil 3", UUID.randomUUID());
-    Option[] options = new Option[] { o1, o2, o3, o4 };
+    Option[] options = new Option[] {o1, o2, o3, o4};
     return new Question(text, correctId, options);
   }
 
+  /** Checks if increasing score for Quiz Session works. */
   @Test
-  void IncreaseScoreByCorrectAnswer() {
+  void increaseScoreByCorrectAnswer() {
     UUID correctId = UUID.randomUUID();
     Question q = makeQuestion("Hva er 1 + 1?", correctId);
     setPrivate(session, "currentQuestion", q);
@@ -68,12 +69,13 @@ public class QuizSessionTest {
     assertFalse(session.isCorrect(), "isCorrect should be false if the answer is wrong");
   }
 
+  /** Checks if has next question works. */
   @Test
   void hasNextQuestion() {
 
     // Creating a hardcoded quiz
     Option o1 = new Option("3", UUID.randomUUID());
-    Option[] options = new Option[] { o1 };
+    Option[] options = new Option[] {o1};
     Question q1 = new Question("Hva er 2 + 3?", UUID.randomUUID(), options);
     Question q2 = new Question("Hva er 3 + 4?", UUID.randomUUID(), options);
     Question q3 = new Question("Hva er 4 + 5?", UUID.randomUUID(), options);
@@ -81,7 +83,7 @@ public class QuizSessionTest {
     Quiz testQuiz = new Quiz(question, "testquiz");
 
     // Set quiz state in quizSession
-    session.setQuiz(testQuiz, 3);
+    session.setQuiz(testQuiz);
 
     // Check if iterator starts at expected first question
     Question firstQ = session.nextQuestion();
