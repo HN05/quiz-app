@@ -26,6 +26,8 @@
   "java.format.settings.url": ".vscode/java-formatter.xml",
   "java.checkstyle.configuration": "/google_checks.xml",
   "conventionalCommits.scopes": [
-    "core"
+    "core",
+    "readme",
+    "testdocumentation"
   ]
 }

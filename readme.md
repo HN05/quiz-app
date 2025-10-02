@@ -19,25 +19,34 @@
 [Workflow](docs/release2/workflow.md)
 [Workpractices](docs/release2/work-practices.md)
 
+
+
 ##### Tests
 For all tests do `cd quiz-app`
 * Run all tests with `mvn test`
 * Run quality checks with `mvn verify`
 * Run `mvn clean verify` to also remove earlier builds
 
-###### For running specific tests
+#### Specific tests
 Run `mvn checkstyle:check` for codeQualityControll
 Run `mvn spotbugs:check` for bug detection
+
+##### Test links
 
 ###### Core
 [QuestionTest.java](quiz-app/core/src/test/java/core/model/QuestionTest.java)
 [QuizTest.java](quiz-app/core/src/test/java/core/model/QuizTest.java)
+[QuizSessionTest.java](quiz-app/core/src/test/java/core/QuizSessionTest.java)
 
 ###### Persistence
-[QuizPersistenceTest.java](quiz-app/persistence/src/test/persistence/QuizPersistenceTest.java)
+[QuizPersistenceTest.java](quiz-app/persistence/src/test/java/persistence/QuizPersistenceTest.java)
 
 ###### Ui
 [QuizControllerTest.java](quiz-app/ui/src/test/java/ui/QuizControllerTest.java)
+
+###### Release test-coverage
+[tests.md](docs/release2/tests.md)
+
 
 ### How to run
 #### Activate env with sdkman
