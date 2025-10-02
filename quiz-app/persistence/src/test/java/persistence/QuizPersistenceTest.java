@@ -4,7 +4,6 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import core.model.Option;
 import core.model.Question;
 import core.model.Quiz;
@@ -18,9 +17,8 @@ import org.junit.jupiter.api.Test;
 
 /** Tests for the QuizLoader class. */
 public class QuizPersistenceTest {
-  private final String testFile = "test_quiz.json";
-  private final String questionsFile = "quiz.json";
-  private final ObjectMapper mapper = new ObjectMapper();
+  private final String tempFile = "temp_test.json";
+  private final String testFile = "test.json";
 
   @Test
   void saveAndLoadTest() throws IOException {
@@ -36,10 +34,10 @@ public class QuizPersistenceTest {
 
     // Save
     QuizPersistence loader = new QuizPersistence();
-    loader.save(originalQuiz, testFile);
+    loader.save(originalQuiz, tempFile);
 
     // Load
-    Quiz loadedQuiz = loader.load(testFile);
+    Quiz loadedQuiz = loader.load(tempFile);
 
     // Assert equality
     assertEquals(originalQuiz.getName(), loadedQuiz.getName());
@@ -49,13 +47,13 @@ public class QuizPersistenceTest {
     assertEquals("4", loadedQ.getCorrectOption().getOptionString());
 
     // Cleanup
-    new File(testFile).delete();
+    new File(tempFile).delete();
   }
 
   @Test
   void loadFromQuestionsFileTest() throws IOException {
     // Load from classpath resource
-    InputStream is = QuizPersistenceTest.class.getClassLoader().getResourceAsStream(questionsFile);
+    InputStream is = QuizPersistenceTest.class.getClassLoader().getResourceAsStream(testFile);
     assertNotNull(is, "questions.json must be in src/main/resources or src/test/resources");
 
     QuizPersistence loader = new QuizPersistence();
