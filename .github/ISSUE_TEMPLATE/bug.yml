@@ -34,6 +34,4 @@ body:
         - "#80 (Userstory 3, create quiz)"
         - "#79 (Userstory 4, time based scoring)"
         - "#78 (Userstory 5, review results)"
-    validations:
-      required: true
 
