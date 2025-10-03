@@ -19,14 +19,6 @@ public interface QuizIo {
   void save(Quiz quiz, String filename) throws IOException;
 
   /**
-   * Saves a Quiz to a default file.
-   *
-   * @param quiz the Quiz to save
-   * @throws IOException if an I/O error occurs
-   */
-  void save(Quiz quiz) throws IOException;
-
-  /**
    * Loads a Quiz from a file with the specified filename.
    *
    * @param filename the name of the file to load from
