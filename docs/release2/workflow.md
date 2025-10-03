@@ -37,6 +37,7 @@
   - **JaCoCo**: code coverage reports  
   - **Checkstyle**: code style validation  
   - **SpotBugs**: bug detection and unsafe code checks  
+  - **SpotLess**: automatically formats and forces code style standards
 - Pull requests could only be merged after these checks passed.  
 
 ## Commit and Code Review Culture
