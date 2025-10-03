@@ -1,6 +1,9 @@
 package core;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import core.model.Question;
 import core.model.Quiz;
@@ -40,6 +43,36 @@ public class QuizFactoryTest {
     Question current = questions.get(1);
     assertEquals("What letter is second in alphabet?", current.getQuestion());
     assertEquals("B", current.getCorrectOption().getOptionString());
+  }
+
+  @Test
+  void testSetEditingThrowsException() {
+    assertThrows(
+        IllegalArgumentException.class,
+        () -> {
+          factory.setEditingIndex(-100);
+        });
+    factory.addQuestion("What letter is first in alphabet?", new String[] {"A", "B", "C", "D"}, 0);
+    factory.addQuestion("What letter is second in alphabet?", new String[] {"A", "B", "C", "D"}, 1);
+    factory.addQuestion("What letter is third in alphabet?", new String[] {"A", "B", "C", "D"}, 2);
+    assertThrows(
+        IllegalArgumentException.class,
+        () -> {
+          factory.setEditingIndex(100);
+        });
+  }
+
+  @Test
+  void testIterator() {
+    factory.addQuestion("What letter is first in alphabet?", new String[] {"A", "B", "C", "D"}, 0);
+    factory.addQuestion("What letter is second in alphabet?", new String[] {"A", "B", "C", "D"}, 1);
+    factory.addQuestion("What letter is third in alphabet?", new String[] {"A", "B", "C", "D"}, 2);
+    var a = factory.createQuiz("test");
+    var I = a.get().iterator();
+    assertNotNull(I.next());
+    assertNotNull(I.next());
+    assertNotNull(I.next());
+    assertFalse(I.hasNext());
   }
 
   /* @Test
