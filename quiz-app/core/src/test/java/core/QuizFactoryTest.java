@@ -7,6 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import core.model.Question;
 import core.model.Quiz;
+import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -80,4 +81,17 @@ public class QuizFactoryTest {
     assertFalse(I.hasNext());
   }
 
+  @Test
+  @DisplayName("applies action to every stored question")
+  void testForEachQuestion() {
+    factory.addQuestion("First", new String[] {"A", "B", "C", "D"}, 0);
+    factory.addQuestion("Second", new String[] {"E", "F", "G", "H"}, 1);
+
+    var visited = new ArrayList<Question>();
+    factory.forEachQuestion(visited::add);
+
+    assertEquals(2, visited.size());
+    assertEquals("First", visited.get(0).getQuestion());
+    assertEquals("Second", visited.get(1).getQuestion());
+  }
 }
