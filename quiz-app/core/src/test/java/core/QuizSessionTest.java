@@ -86,7 +86,7 @@ public class QuizSessionTest {
     session.setQuiz(testQuiz);
 
     // Check if iterator starts at expected first question
-    Question firstQ = session.nextQuestion();
+    Question firstQ = session.getCurrentQuestion();
     assertEquals(q1, firstQ);
     assertFalse(session.isFinished());
 
