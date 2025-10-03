@@ -46,15 +46,13 @@ public class HomeController implements Controller {
     try {
       context.loadQuiz(loader, filePath);
     } catch (IOException e) {
-      // add error handeling later
-      e.printStackTrace();
+      throw new RuntimeException("Failed to load quiz from file: " + filePath, e);
     }
 
     try {
       Main.setRoot("QuizPlayer");
     } catch (IOException e) {
-      // add error handeling later
-      e.printStackTrace();
+      throw new RuntimeException("Failed to navigate to quiz player view", e);
     }
   }
 
@@ -67,7 +65,7 @@ public class HomeController implements Controller {
     try {
       Main.setRoot("CreateQuiz");
     } catch (IOException e) {
-      e.printStackTrace();
+      throw new RuntimeException("Failed to navigate to create quiz view", e);
     }
   }
 }

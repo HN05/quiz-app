@@ -1,5 +1,6 @@
 package ui;
 
+import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import java.io.IOException;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
@@ -26,6 +27,7 @@ public class Main extends Application {
    *
    * @return currently selected scene
    */
+  @SuppressFBWarnings("MS_EXPOSE_REP")
   public static Scene getScene() {
     return scene;
   }
