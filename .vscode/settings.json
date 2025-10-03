@@ -27,7 +27,6 @@
   "java.checkstyle.configuration": "/google_checks.xml",
   "conventionalCommits.scopes": [
     "core",
-    "readme",
-    "testdocumentation"
+    "docs"
   ]
 }

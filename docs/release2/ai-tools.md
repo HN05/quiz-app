@@ -12,4 +12,4 @@ The reason for using AI for commit 1 is that Thobias and Henrik didnt want to sp
 The reason for using AI for this commit is that Jonas and Sivert needed help finding the right spot for spotless in pom.xml
 
 ### Erlend and Jonathan used GPT-5:
-	1. 	
+	1. c999924b5f835c41e668e1c4855dbf875d74e866
