@@ -56,7 +56,6 @@ public class CreateQuizController implements Controller, Initializable {
 
   private CreateQuizViewHelper viewHelper;
   private QuizFactory session;
-  private final String fileSepartor = FileSystems.getDefault().getSeparator();
 
   /**
    * Initializes the controller after FXML injection. Sets default values, configures the view
