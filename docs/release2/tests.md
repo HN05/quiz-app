@@ -1,6 +1,35 @@
-### Approach to Testing
+## Approach to Testing
 
-Our project uses several quality assurance tools, all configured through Maven (`pom.xml` in the root module).
+### Test Strategy
+We test all three layers of the architecture:
+
+- **Core (domain):** unit tests for rules, validation, and calculations.  
+- **Persistence (JSON):** integration tests that actually read/write files with Jackson. We use `@TempDir` for safe temporary directories and test both valid and invalid input.  
+- **UI:** we test controller logic and input handling (not full JavaFX rendering). The UI is connected to test doubles of the domain layer. 
+
+New features are only made together with corresponding tests.  
+See also [work-practices](work-practices.md).
+
+### Coverage Goals
+We prioritize high coverage in **core** (goal ≥ 80% lines / high branch coverage).  
+Persistence/UI: somewhat lower acceptable, but all critical control-flow branches and error cases must be covered.
+
+### Core
+* QuizSession.java 69%
+* Question.java 88%
+* Option.jav 88%
+* Quiz.java 100%
+
+### Ui
+
+### Persistance
+* QuizPersistence.java 72% test-coverage
+
+### Where Tests Are Located
+- All tests are under `src/test/java` in each module.
+- Test data (JSON templates etc.) are under `src/test/resources/...` only for core.  
+
+Our project uses several quality assurance tools, all configured through Maven (`pom.xml` in root, and in each module).
 - **Unit Testing (JUnit 5):**
   - Managed via `maven-surefire-plugin`.
   - All tests in `core`, `ui` and `persistence` run automatically, and the build fails if tests fail.
@@ -21,6 +50,7 @@ Our project uses several quality assurance tools, all configured through Maven (
   - Plugin: `jacoco-maven-plugin`.
   - Configuration: generates both module-level and aggregated coverage reports in the `verify` phase.
   - Purpose: monitors test coverage across all modules.
+
 **Summary:**
 All tools are integrated in the Maven build lifecycle. This means:
 - Style violations → fail the build (Checkstyle, Spotless)
@@ -29,13 +59,27 @@ All tools are integrated in the Maven build lifecycle. This means:
 - Insufficient coverage is visible in reports (JaCoCo)
 This setup ensures that `core`, `ui`, and `persistence` remain consistent, reliable, and maintainable throughout development.
 
-## Test coverage
-### Core
-* QuizSession.java 69%
-* Question.java 88%
-* Option.jav 88%
-* Quiz.java 100%
-### Ui
+All of the above are run in `mvn verify`. Any failure will block merging.  
+Config details/thresholds: see [code-quality](code-quality.md)
 
-### Persistance
-* QuizPersistence.java 72% test-coverage
+### Pull requests/Merge Policy
+- Pull requests must be linked to an issue with clear acceptance criteria.  
+- `mvn verify` must pass (tests, coverage, Checkstyle, SpotBugs).  
+- Pair programming is documented in commit footers with:  Co-authored-by: Name <email>
+
+### What We Test
+# Core Module Tests
+- **QuestionTest:** verifies question creation, getters, correct option lookup, and error handling.  
+- **QuizTest:** checks quiz name, iteration order, and immutability of the questions list.  
+- **QuizSessionTest:** tests score updates on answers, correctness flag, and quiz progression until finished.  
+
+## Persistence Tests
+- **QuizPersistenceTest:** verifies saving/loading quizzes to JSON, reading from bundled quiz.json, and throwing errors on missing files.  
+
+## UI controllers
+- **QuizControllerTest:** currently only a placeholder test, no actual UI logic tested yet.  
+
+### Troubleshooting
+- **Failing tests:** check reports in `target/surefire-reports`.  
+- **Low coverage:** open `target/site/jacoco/index.html` and check “missed lines/branches”.  
+- **Checkstyle/SpotBugs:** see HTML reports in `target/site/`.  
