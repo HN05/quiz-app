@@ -9,6 +9,7 @@ import core.model.Question;
 import core.model.Quiz;
 import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 public class QuizFactoryTest {
@@ -21,6 +22,7 @@ public class QuizFactoryTest {
   }
 
   @Test
+  @DisplayName("returns question at current editing index")
   void testGetCurrentQuestion() {
     factory.addQuestion("What letter is first in alphabet?", new String[] {"A", "B", "C", "D"}, 0);
     factory.addQuestion("What letter is second in alphabet?", new String[] {"A", "B", "C", "D"}, 1);
@@ -31,6 +33,7 @@ public class QuizFactoryTest {
   }
 
   @Test
+  @DisplayName("adds questions to the created quiz")
   void testAddQuestion() {
     factory.addQuestion("What letter is first in alphabet?", new String[] {"A", "B", "C", "D"}, 0);
     factory.addQuestion("What letter is second in alphabet?", new String[] {"A", "B", "C", "D"}, 1);
@@ -46,6 +49,7 @@ public class QuizFactoryTest {
   }
 
   @Test
+  @DisplayName("rejects editing indexes outside the valid range")
   void testSetEditingThrowsException() {
     assertThrows(
         IllegalArgumentException.class,
@@ -63,6 +67,7 @@ public class QuizFactoryTest {
   }
 
   @Test
+  @DisplayName("iterates through all questions then stops")
   void testIterator() {
     factory.addQuestion("What letter is first in alphabet?", new String[] {"A", "B", "C", "D"}, 0);
     factory.addQuestion("What letter is second in alphabet?", new String[] {"A", "B", "C", "D"}, 1);
@@ -75,14 +80,4 @@ public class QuizFactoryTest {
     assertFalse(I.hasNext());
   }
 
-  /* @Test
-  void testCreateQuiz() {
-    factory.addQuestion("What letter is first in alphabet?", new String[] {"A", "B", "C", "D"}, 0);
-    factory.addQuestion("What letter is second in alphabet?", new String[] {"A", "B", "C", "D"}, 1);
-    factory.addQuestion("What letter is third in alphabet?", new String[] {"A", "B", "C", "D"}, 2);
-    Quiz quiz = factory.createQuiz("testQuiz").orElseThrow();
-
-    List<Question> questions = quiz.getQuestions();
-
-  } */
 }
