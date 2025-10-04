@@ -11,6 +11,9 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.testfx.framework.junit5.ApplicationTest;
 
+/**
+ * Tests the CreateQuiz.fxml + CreateQuizController.java + CreateQuizViewHelper.java.
+ */
 @DisplayName("CreateQuizTest")
 public class CreateQuizTest extends ApplicationTest {
 
