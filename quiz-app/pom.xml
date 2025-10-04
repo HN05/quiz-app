@@ -99,6 +99,11 @@
                 <artifactId>quiz-persistence</artifactId>
                 <version>${project.version}</version>
             </dependency>
+            <dependency>
+                <groupId>it1901</groupId>
+                <artifactId>quiz-ui</artifactId>
+                <version>${project.version}</version>
+            </dependency>
         </dependencies>
     </dependencyManagement>
 
@@ -192,33 +197,14 @@
                         </execution>
                     </executions>
                 </plugin>
-                <!-- Configure jacoco code coverage -->
                 <plugin>
                     <groupId>org.jacoco</groupId>
                     <artifactId>jacoco-maven-plugin</artifactId>
                     <version>0.8.13</version>
                     <executions>
-                        <!-- Agent + modulrapporter (fra steg 1) -->
                         <execution>
-                            <id>jacoco-prepare-agent</id>
                             <goals>
                                 <goal>prepare-agent</goal>
-                            </goals>
-                        </execution>
-                        <execution>
-                            <id>jacoco-report</id>
-                            <phase>verify</phase>
-                            <goals>
-                                <goal>report</goal>
-                            </goals>
-                        </execution>
-
-                        <!-- Aggregate report on root -->
-                        <execution>
-                            <id>jacoco-report-aggregate</id>
-                            <phase>verify</phase>
-                            <goals>
-                                <goal>report-aggregate</goal>
                             </goals>
                         </execution>
                     </executions>
@@ -260,5 +246,6 @@
         <module>core</module>
         <module>persistence</module>
         <module>ui</module>
+        <module>report-aggregate</module>
     </modules>
 </project>

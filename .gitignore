@@ -2,6 +2,9 @@
 quiz-archive/*
 !quiz-archive/test.json
 
+# ignore jacoco folder
+quiz-app/jacoco
+
 # ignore maven build folder
 target/
 ui/target/
