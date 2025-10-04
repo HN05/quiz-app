@@ -2,7 +2,7 @@
 source "$HOME/.sdkman/bin/sdkman-init.sh"
 sdk env install
 cd quiz-app
-mvn clean test
+mvn clean verify
 FILE="jacoco/index.html"
 case "$(uname)" in
     Darwin*) open "$FILE";;
