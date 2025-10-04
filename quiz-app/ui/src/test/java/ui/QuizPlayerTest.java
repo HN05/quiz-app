@@ -2,6 +2,8 @@ package ui;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import core.QuizIo;
 import core.QuizSession;
@@ -36,30 +38,38 @@ public class QuizPlayerTest extends ApplicationTest {
   }
 
   @Test
-  public void testLoadQuiz() {
+  public void monotest() {
     Label feedbackLabel = lookup("#feedback").query();
     String correctString = "Correct!";
     String wrongString = "Wrong!";
-    assertEquals("", feedbackLabel.getText());
+    assertNotEquals(correctString, feedbackLabel.getText());
+    assertNotEquals(wrongString, feedbackLabel.getText());
 
     // Click on wrong answer
     clickOn("#answer1");
+    assertEquals(wrongString, feedbackLabel.getText());
     clickOn("#nextButton");
-    assertEquals(feedbackLabel.getText(), wrongString);
 
     // Click on correct one
     clickOn("#answer2");
+    assertEquals(correctString, feedbackLabel.getText());
     clickOn("#nextButton");
-    assertEquals(feedbackLabel.getText(), correctString);
 
     // Wrong
     clickOn("#answer4");
+    assertEquals(wrongString, feedbackLabel.getText());
     clickOn("#nextButton");
-    assertEquals(feedbackLabel.getText(), wrongString);
 
     // Wrong
     clickOn("#answer3");
+    assertEquals(wrongString, feedbackLabel.getText());
     clickOn("#nextButton");
-    assertEquals(feedbackLabel.getText(), wrongString);
+
+    Label finalAnswer = lookup("#questionHeader").query();
+    boolean correct = finalAnswer.getText().contains("1/4");
+    assertTrue(correct);
+    clickOn("#nextButton");
+
+    assertInstanceOf(HomeController.class, Main.getController());
   }
 }
