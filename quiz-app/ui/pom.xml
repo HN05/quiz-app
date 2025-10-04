@@ -61,12 +61,12 @@
                 </configuration>
             </plugin>
             <plugin>
-				<!-- Fetched from here: https://github.com/TestFX/TestFX/issues/638 -->
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
                 <configuration>
                     <argLine>
                         ${jacocoArgLine}
+                        <!-- Fetched from here: https://github.com/TestFX/TestFX/issues/638 -->
                         --add-opens=javafx.graphics/com.sun.javafx.application=ALL-UNNAMED
                     </argLine>
                     <skipTests>${skipTests}</skipTests>
