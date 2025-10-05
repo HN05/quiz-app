@@ -21,11 +21,6 @@ import org.testfx.framework.junit5.ApplicationTest;
 @DisplayName("QuizPlay Test")
 public class QuizPlayerTest extends ApplicationTest {
 
-  @AfterEach
-  void tearDown() {
-    // No cleanup needed
-  }
-
   @Override
   public void start(Stage stage) throws IOException {
     Main.loadHome();
@@ -37,11 +32,11 @@ public class QuizPlayerTest extends ApplicationTest {
     if (!saveDir.exists()) {
       saveDir.mkdirs();
     }
-    // Copy quiz.json from resources to saveDir for UI loading (overwrite if exists)
-    try (InputStream is = QuizPlayerTest.class.getClassLoader().getResourceAsStream("quiz.json")) {
+    // Copy test.json from resources to saveDir for UI loading (overwrite if exists)
+    try (InputStream is = QuizPlayerTest.class.getClassLoader().getResourceAsStream("test.json")) {
       if (is != null) {
         Files.copy(
-            is, new File(saveDir, "quiz.json").toPath(), StandardCopyOption.REPLACE_EXISTING);
+            is, new File(saveDir, "test.json").toPath(), StandardCopyOption.REPLACE_EXISTING);
       }
     }
   }
@@ -53,7 +48,7 @@ public class QuizPlayerTest extends ApplicationTest {
     clickOn("#selectButton");
     clickOn("OK");
     // Select the quiz file in the dialog
-    clickOn("quiz.json");
+    clickOn("test.json");
     clickOn("#selectButton");
     // Verify loaded into QuizPlayer
     assertInstanceOf(QuizPlayerController.class, Main.getController());

@@ -19,12 +19,7 @@ import org.testfx.framework.junit5.ApplicationTest;
 /** Tests the CreateQuiz.fxml + CreateQuizController.java + CreateQuizViewHelper.java. */
 @DisplayName("CreateQuizTest")
 public class CreateQuizTest extends ApplicationTest {
-
-  @AfterEach
-  void tearDown() {
-    // No cleanup needed
-  }
-
+  
   @Override
   public void start(Stage stage) throws IOException {
     Main.loadHome();
