@@ -1,58 +1,86 @@
 package ui;
 
-import javafx.fxml.FXML;
-import javafx.fxml.Initializable;
-import javafx.scene.control.Alert;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.control.ListView;
-import javafx.scene.control.TextField;
-import javafx.scene.control.Alert.AlertType;
-import javafx.scene.layout.VBox;
-import javafx.stage.Stage;
-
+import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import java.io.File;
 import java.net.URL;
 import java.util.Optional;
 import java.util.ResourceBundle;
-
-import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
+import javafx.fxml.FXML;
+import javafx.fxml.Initializable;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Alert.AlertType;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.ListView;
+import javafx.scene.control.TextField;
+import javafx.scene.layout.VBox;
+import javafx.stage.Stage;
 
 /**
- * Controller for the custom FilePicker.fxml dialog. Handles load (list selection) and save (name input) modes
- * for selecting or creating JSON quiz files in the quiz-archive directory. Returns the selected/created file
- * via a result property after dialog close.
+ * Controller for the custom FilePicker.fxml dialog. Handles load (list selection) and save (name
+ * input) modes for selecting or creating JSON quiz files in the quiz-archive directory. Returns the
+ * selected/created file via a result property after dialog close.
  */
 public class FilePickerController implements Initializable {
 
   @FXML private Label titleLabel;
-  @FXML private VBox loadVBox;
+  @FXML private VBox loadVbox;
   @FXML private ListView<String> filesList;
-  @FXML private VBox saveVBox;
+  @FXML private VBox saveVbox;
   @FXML private TextField fileNameField;
   @FXML private Button selectButton;
   @FXML private Button cancelButton;
 
+  /** Flag indicating whether the dialog is in save mode (true) or load mode (false). */
   private boolean isSaveMode = false;
+
+  /** The dialog stage for setting owner and modality. */
   private Stage stage;
+
+  /**
+   * The result of the file selection, containing the selected or created file, or empty if
+   * canceled.
+   */
   private Optional<File> result = Optional.empty();
+
+  /** The directory where quizzes are stored, obtained from {@link FilePickerUtil#getSaveDir()}. */
   private final File saveDir = FilePickerUtil.getSaveDir();
 
+  /**
+   * {@inheritDoc}
+   *
+   * <p>Initializes the controller after FXML injection. Defaults to load mode and updates the UI
+   * accordingly.
+   *
+   * @param location the location used to resolve relative paths for the root object, or {@code
+   *     null}
+   * @param resources the resources used to localize the root object, or {@code null}
+   */
   @Override
   public void initialize(URL location, ResourceBundle resources) {
     // Default to load mode UI
-    updateUI();
+    updateUi();
   }
 
+  /**
+   * Sets the mode of the dialog to either save (true) or load (false) and updates the UI to reflect
+   * the change.
+   *
+   * @param isSave true for save mode, false for load mode
+   */
   public void setMode(boolean isSave) {
     this.isSaveMode = isSave;
-    updateUI();
+    updateUi();
   }
 
-  private void updateUI() {
+  /**
+   * Updates the UI elements based on the current mode (save or load). Configures visibility of
+   * load/save sections, button texts, and initializes mode-specific content.
+   */
+  private void updateUi() {
     titleLabel.setText(isSaveMode ? "Save Quiz" : "Load Quiz");
-    loadVBox.setVisible(!isSaveMode);
-    saveVBox.setVisible(isSaveMode);
+    loadVbox.setVisible(!isSaveMode);
+    saveVbox.setVisible(isSaveMode);
     selectButton.setText(isSaveMode ? "Save" : "Open");
     if (!isSaveMode) {
       loadFiles();
@@ -67,20 +95,36 @@ public class FilePickerController implements Initializable {
    * @param stage the stage to set
    */
   @SuppressFBWarnings(
-    value = "EI_EXPOSE_REP2",
-    justification = "JavaFX Stage is intentionally shared for dialog ownership and modality.")
+      value = "EI_EXPOSE_REP2",
+      justification = "JavaFX Stage is intentionally shared for dialog ownership and modality.")
   public void setStage(Stage stage) {
     this.stage = stage;
   }
 
+  /**
+   * Retrieves the result of the file selection after the dialog is closed.
+   *
+   * @return an Optional containing the selected or created File, or empty if the operation was
+   *     canceled
+   */
   public Optional<File> getResult() {
     return result;
   }
 
+  /**
+   * Sets the result of the file selection.
+   *
+   * @param newResult the Optional containing the File to set, or empty for no result
+   */
   private void setResult(Optional<File> newResult) {
     this.result = newResult;
   }
 
+  /**
+   * Handles the selection action (Open in load mode, Save in save mode). Validates input based on
+   * mode, constructs the File, sets the result, and closes the dialog. Shows an error alert if
+   * validation fails.
+   */
   @FXML
   private void handleSelect() {
     if (isSaveMode) {
@@ -106,35 +150,48 @@ public class FilePickerController implements Initializable {
     stage.close();
   }
 
-    @FXML
-    private void handleCancel() {
-        stage.close();
-    }
+  /** Handles the cancel action by closing the dialog without setting a result. */
+  @FXML
+  private void handleCancel() {
+    stage.close();
+  }
 
-    private void loadFiles() {
-        filesList.getItems().clear();
-        if (!saveDir.exists()) {
-            if (!saveDir.mkdirs()) {
-                showAlert(AlertType.WARNING, "Warning", "Could not create quiz-archive directory.");
-            }
-            return;
-        }
-        File[] files = saveDir.listFiles((dir, n) -> n.toLowerCase().endsWith(".json"));
-        if (files != null) {
-            for (File f : files) {
-                filesList.getItems().add(f.getName());
-            }
-        }
+  /**
+   * Loads the list of existing JSON files in the save directory into the filesList ListView.
+   * Creates the directory if it does not exist and shows a warning if creation fails.
+   */
+  private void loadFiles() {
+    filesList.getItems().clear();
+    if (!saveDir.exists()) {
+      if (!saveDir.mkdirs()) {
+        showAlert(AlertType.WARNING, "Warning", "Could not create quiz-archive directory.");
+      }
+      return;
     }
+    File[] files = saveDir.listFiles((dir, n) -> n.toLowerCase().endsWith(".json"));
+    if (files != null) {
+      for (File f : files) {
+        filesList.getItems().add(f.getName());
+      }
+    }
+  }
 
-    private void showAlert(AlertType type, String title, String content) {
-        Alert alert = new Alert(type);
-        alert.setTitle(title);
-        alert.setHeaderText(null);
-        alert.setContentText(content);
-        if (stage != null) {
-            alert.initOwner(stage);
-        }
-        alert.showAndWait();
+  /**
+   * Displays a modal alert dialog with the specified type, title, and content text. Sets the dialog
+   * owner to the current stage if available.
+   *
+   * @param type the AlertType (e.g., ERROR, WARNING)
+   * @param title the title of the alert
+   * @param content the content text to display
+   */
+  private void showAlert(AlertType type, String title, String content) {
+    Alert alert = new Alert(type);
+    alert.setTitle(title);
+    alert.setHeaderText(null);
+    alert.setContentText(content);
+    if (stage != null) {
+      alert.initOwner(stage);
     }
+    alert.showAndWait();
+  }
 }

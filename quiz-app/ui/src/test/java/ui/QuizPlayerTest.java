@@ -17,9 +17,7 @@ import org.junit.jupiter.api.Test;
 import org.testfx.framework.junit5.ApplicationTest;
 import persistence.QuizPersistence;
 
-/**
- * Tests the QuizPlayer.fxml + QuizPlayerController.java + QuizPlayerViewHelper.java.
- */
+/** Tests the QuizPlayer.fxml + QuizPlayerController.java + QuizPlayerViewHelper.java. */
 @DisplayName("QuizPlay Test")
 public class QuizPlayerTest extends ApplicationTest {
 

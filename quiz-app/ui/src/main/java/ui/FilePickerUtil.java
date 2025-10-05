@@ -1,17 +1,15 @@
 package ui;
 
 import java.io.File;
+import java.io.IOException;
 import java.nio.file.Paths;
 import java.util.Optional;
-import javafx.stage.FileChooser;
-import javafx.stage.Window;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
-import ui.FilePickerController;
-import java.io.IOException;
+import javafx.stage.Window;
 
 /**
  * Utility class for selecting existing JSON quiz files or creating new ones in the {@code
@@ -34,7 +32,7 @@ public class FilePickerUtil {
    * @return the quiz-archive directory file
    */
   public static File getSaveDir() {
-      return SAVE_DIR;
+    return SAVE_DIR;
   }
 
   /**
@@ -46,28 +44,29 @@ public class FilePickerUtil {
    * @return the controller instance after dialog closes (use getResult() to retrieve selected file)
    * @throws IOException if FXML loading fails
    */
-  private static FilePickerController showCustomPicker(Window window, boolean isSave, String title) throws IOException {
-      if (window == null) {
-          throw new IllegalArgumentException("window is NULL");
-      }
-      String resource = "/FilePicker.fxml";
-      FXMLLoader fxmlLoader = new FXMLLoader(FilePickerUtil.class.getResource(resource));
-      if (fxmlLoader.getLocation() == null) {
-          throw new IOException("Custom FXML resource not found on classpath: " + resource);
-      }
-      Parent root = fxmlLoader.load();
-      FilePickerController controller = fxmlLoader.getController();
+  private static FilePickerController showCustomPicker(Window window, boolean isSave, String title)
+      throws IOException {
+    if (window == null) {
+      throw new IllegalArgumentException("window is NULL");
+    }
+    String resource = "/FilePicker.fxml";
+    FXMLLoader fxmlLoader = new FXMLLoader(FilePickerUtil.class.getResource(resource));
+    if (fxmlLoader.getLocation() == null) {
+      throw new IOException("Custom FXML resource not found on classpath: " + resource);
+    }
+    FilePickerController controller = fxmlLoader.getController();
 
-      Stage stage = new Stage();
-      stage.initModality(Modality.WINDOW_MODAL);
-      stage.initOwner(window);
-      controller.setStage(stage);
-      controller.setMode(isSave);
-      Scene scene = new Scene(root, 400, 300);
-      stage.setScene(scene);
-      stage.setTitle(title);
-      stage.showAndWait();
-      return controller;
+    Stage stage = new Stage();
+    stage.initModality(Modality.WINDOW_MODAL);
+    stage.initOwner(window);
+    controller.setStage(stage);
+    controller.setMode(isSave);
+    Parent root = fxmlLoader.load();
+    Scene scene = new Scene(root, 400, 300);
+    stage.setScene(scene);
+    stage.setTitle(title);
+    stage.showAndWait();
+    return controller;
   }
 
   /**
