@@ -5,6 +5,13 @@ import java.nio.file.Paths;
 import java.util.Optional;
 import javafx.stage.FileChooser;
 import javafx.stage.Window;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
+import ui.FilePickerController;
+import java.io.IOException;
 
 /**
  * Utility class for selecting existing JSON quiz files or creating new ones in the {@code
@@ -22,15 +29,45 @@ public class FilePickerUtil {
       Paths.get(USER_DIR, "..", "..", "quiz-archive").normalize().toFile();
 
   /**
-   * Creates and configures a FileChooser for JSON quiz files.
+   * Gets the save directory for quizzes.
    *
-   * @return a new FileChooser instance with JSON filter and initial directory set to quiz-archive
+   * @return the quiz-archive directory file
    */
-  private static FileChooser createFileChooser() {
-    FileChooser chooser = new FileChooser();
-    chooser.setInitialDirectory(SAVE_DIR);
-    chooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("JSON Files", "*.json"));
-    return chooser;
+  public static File getSaveDir() {
+      return SAVE_DIR;
+  }
+
+  /**
+   * Shows the custom file picker dialog for load or save mode.
+   *
+   * @param window the parent window
+   * @param isSave true for save mode, false for load mode
+   * @param title the dialog title
+   * @return the controller instance after dialog closes (use getResult() to retrieve selected file)
+   * @throws IOException if FXML loading fails
+   */
+  private static FilePickerController showCustomPicker(Window window, boolean isSave, String title) throws IOException {
+      if (window == null) {
+          throw new IllegalArgumentException("window is NULL");
+      }
+      String resource = "/FilePicker.fxml";
+      FXMLLoader fxmlLoader = new FXMLLoader(FilePickerUtil.class.getResource(resource));
+      if (fxmlLoader.getLocation() == null) {
+          throw new IOException("Custom FXML resource not found on classpath: " + resource);
+      }
+      Parent root = fxmlLoader.load();
+      FilePickerController controller = fxmlLoader.getController();
+
+      Stage stage = new Stage();
+      stage.initModality(Modality.WINDOW_MODAL);
+      stage.initOwner(window);
+      controller.setStage(stage);
+      controller.setMode(isSave);
+      Scene scene = new Scene(root, 400, 300);
+      stage.setScene(scene);
+      stage.setTitle(title);
+      stage.showAndWait();
+      return controller;
   }
 
   /**
@@ -44,9 +81,13 @@ public class FilePickerUtil {
     if (window == null) {
       throw new IllegalArgumentException("window is NULL");
     }
-    FileChooser chooser = createFileChooser();
-    chooser.setTitle("Load Quiz");
-    return Optional.ofNullable(chooser.showOpenDialog(window));
+    try {
+      FilePickerController controller = showCustomPicker(window, false, "Load Quiz");
+      return controller.getResult();
+    } catch (IOException e) {
+      e.printStackTrace();
+      return Optional.empty();
+    }
   }
 
   /**
@@ -60,8 +101,12 @@ public class FilePickerUtil {
     if (window == null) {
       throw new IllegalArgumentException("window is NULL");
     }
-    FileChooser chooser = createFileChooser();
-    chooser.setTitle("Save Quiz");
-    return Optional.ofNullable(chooser.showSaveDialog(window));
+    try {
+      FilePickerController controller = showCustomPicker(window, true, "Save Quiz");
+      return controller.getResult();
+    } catch (IOException e) {
+      e.printStackTrace();
+      return Optional.empty();
+    }
   }
 }
