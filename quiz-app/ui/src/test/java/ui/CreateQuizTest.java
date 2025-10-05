@@ -152,7 +152,7 @@ public class CreateQuizTest extends ApplicationTest {
     // 3. tries to save quiz with empty title
     // Add a question
     clickOn("#questionTextArea");
-    write("Title test question");
+    write("T");
     clickOn("#option1Field");
     write("1");
     clickOn("#option2Field");
@@ -175,7 +175,7 @@ public class CreateQuizTest extends ApplicationTest {
     assertInstanceOf(CreateQuizController.class, Main.getController());
     // Set title
     clickOn("#quizNameField");
-    write("Test Title");
+    write("Test");
 
     // Click save
     clickOn("#saveButton");
