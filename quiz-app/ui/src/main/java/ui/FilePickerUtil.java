@@ -54,14 +54,16 @@ public class FilePickerUtil {
     if (fxmlLoader.getLocation() == null) {
       throw new IOException("Custom FXML resource not found on classpath: " + resource);
     }
-    FilePickerController controller = fxmlLoader.getController();
+    // Manually create and set controller to avoid potential instantiation issues via FXML
+    FilePickerController controller = new FilePickerController();
+    fxmlLoader.setController(controller);
 
     Stage stage = new Stage();
     stage.initModality(Modality.WINDOW_MODAL);
     stage.initOwner(window);
     controller.setStage(stage);
-    controller.setMode(isSave);
     Parent root = fxmlLoader.load();
+    controller.setMode(isSave);
     Scene scene = new Scene(root, 400, 300);
     stage.setScene(scene);
     stage.setTitle(title);

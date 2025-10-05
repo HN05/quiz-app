@@ -5,7 +5,6 @@
 <?import javafx.scene.layout.*?>
 
 <AnchorPane xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="ui.FilePickerController"
             prefWidth="400.0" prefHeight="300.0">
    <children>
       <VBox AnchorPane.topAnchor="0.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0"
@@ -14,13 +13,13 @@
             <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
          </padding>
          <Label fx:id="titleLabel" text="Load Quiz" />
-         <VBox fx:id="loadVBox" spacing="5.0">
+         <VBox fx:id="loadVbox" spacing="5.0">
             <children>
                <Label text="Select a quiz file:" />
                <ListView fx:id="filesList" prefHeight="150.0" />
             </children>
          </VBox>
-         <VBox fx:id="saveVBox" spacing="5.0" visible="false">
+         <VBox fx:id="saveVbox" spacing="5.0" visible="false">
             <children>
                <Label text="Enter quiz file name:" />
                <TextField fx:id="fileNameField" promptText="NewQuiz.json" />

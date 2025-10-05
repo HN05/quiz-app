@@ -137,6 +137,13 @@ public class FilePickerController implements Initializable {
         name += ".json";
       }
       File file = new File(saveDir, name);
+      // Ensure directory exists for save
+      if (!saveDir.exists()) {
+        if (!saveDir.mkdirs()) {
+          showAlert(AlertType.WARNING, "Warning", "Could not create quiz-archive directory.");
+          return;
+        }
+      }
       setResult(Optional.of(file));
     } else {
       String name = filesList.getSelectionModel().getSelectedItem();
