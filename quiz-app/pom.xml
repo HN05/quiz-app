@@ -139,6 +139,8 @@
                         <skipTests>${skipTests}</skipTests>
                     </configuration>
                 </plugin>
+
+                <!-- Used Chatgpt-5 for finding right spot for spotless plugin -->
                 <plugin>
                     <groupId>com.diffplug.spotless</groupId>
                     <artifactId>spotless-maven-plugin</artifactId>
@@ -150,7 +152,19 @@
                             </googleJavaFormat>
                         </java>
                     </configuration>
+
+                    <executions>
+                        <execution>
+                            <id>spotless-check</id>
+                            <phase>validate</phase>
+                            <goals>
+                                <goal>check</goal>
+                            </goals>
+                        </execution>
+                    </executions>
+
                 </plugin>
+                <!-- End Chatgpt-5 -->
                 <!-- Run the checkstyle code quality tool -->
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
@@ -208,6 +222,9 @@
                     <artifactId>jacoco-maven-plugin</artifactId>
                     <version>0.8.13</version>
                     <executions>
+
+                        <!-- Agent + modulrapporter -->
+
                         <execution>
                             <goals>
                                 <goal>prepare-agent</goal>
@@ -233,10 +250,14 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-checkstyle-plugin</artifactId>
             </plugin>
+
+            <!-- Used Chatgpt-5 for finding right spot for spotless plugin -->
             <plugin>
                 <groupId>com.diffplug.spotless</groupId>
                 <artifactId>spotless-maven-plugin</artifactId>
             </plugin>
+            <!-- End Chatgpt-5 -->
+             
             <plugin>
                 <groupId>com.github.spotbugs</groupId>
                 <artifactId>spotbugs-maven-plugin</artifactId>
