@@ -1,7 +1,7 @@
 # Quiz App
 
 # Links
-- [AI-tools documentation](ai-tools.md)
+- [AI-tools documentation](/docs/ai-tools.md)
 - [Userstories](/docs/userstories.md)
 
 ## Images/screenshots

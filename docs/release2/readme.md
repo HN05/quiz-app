@@ -1,7 +1,7 @@
 # Quiz App
 
 # Links
-- [AI-tools documentation](ai-tools.md)
+- [AI-tools documentation](/docs/ai-tools.md)
 - [Userstories](/docs/userstories.md)
 - [Teamwork](teamwork.md)
 - [Code-quality](code-quality.md)
@@ -14,8 +14,9 @@
 
 ## Features (planned and implemented)
 - [x] Start a quiz  
-- [x] Answer questions with multiple choices  
+- [x] Answer questions with multiple choices
+- [x] Create and edit your own quizzes (currently only implemented creating)
 - [ ] Time-based scoring (faster answers = more points)  
 - [ ] Review results after finishing a quiz  
-- [ ] Create and edit your own quizzes  
+
 
