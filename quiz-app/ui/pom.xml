@@ -48,6 +48,7 @@
             <artifactId>hamcrest</artifactId>
             <scope>test</scope>
         </dependency>
+        
 
     </dependencies>
 
@@ -58,6 +59,18 @@
                 <artifactId>javafx-maven-plugin</artifactId>
                 <configuration>
                     <mainClass>quiz.ui/ui.Main</mainClass>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <configuration>
+                    <argLine>
+                        ${jacocoArgLine}
+                        <!-- Fetched from here: https://github.com/TestFX/TestFX/issues/638 -->
+                        --add-opens=javafx.graphics/com.sun.javafx.application=ALL-UNNAMED
+                    </argLine>
+                    <skipTests>${skipTests}</skipTests>
                 </configuration>
             </plugin>
         </plugins>

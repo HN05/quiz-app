@@ -5,7 +5,6 @@ import core.model.Quiz;
 import java.io.File;
 import java.io.IOException;
 import java.net.URL;
-import java.nio.file.FileSystems;
 import java.util.Arrays;
 import java.util.Optional;
 import java.util.ResourceBundle;
@@ -56,7 +55,6 @@ public class CreateQuizController implements Controller, Initializable {
 
   private CreateQuizViewHelper viewHelper;
   private QuizFactory session;
-  private final String fileSepartor = FileSystems.getDefault().getSeparator();
 
   /**
    * Initializes the controller after FXML injection. Sets default values, configures the view

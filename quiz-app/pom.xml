@@ -37,6 +37,12 @@
             <artifactId>junit-jupiter-params</artifactId>
             <scope>test</scope>
         </dependency>
+        <dependency>
+            <groupId>org.mockito</groupId>
+            <artifactId>mockito-core</artifactId>
+            <version>5.14.2</version>
+            <scope>test</scope>
+        </dependency>
     </dependencies>
 
     <dependencyManagement>
@@ -99,6 +105,11 @@
                 <artifactId>quiz-persistence</artifactId>
                 <version>${project.version}</version>
             </dependency>
+            <dependency>
+                <groupId>it1901</groupId>
+                <artifactId>quiz-ui</artifactId>
+                <version>${project.version}</version>
+            </dependency>
         </dependencies>
     </dependencyManagement>
 
@@ -141,6 +152,7 @@
                             </googleJavaFormat>
                         </java>
                     </configuration>
+
                     <executions>
                         <execution>
                             <id>spotless-check</id>
@@ -150,6 +162,7 @@
                             </goals>
                         </execution>
                     </executions>
+
                 </plugin>
                 <!-- End Chatgpt-5 -->
                 <!-- Run the checkstyle code quality tool -->
@@ -204,33 +217,17 @@
                         </execution>
                     </executions>
                 </plugin>
-                <!-- Configure jacoco code coverage -->
                 <plugin>
                     <groupId>org.jacoco</groupId>
                     <artifactId>jacoco-maven-plugin</artifactId>
                     <version>0.8.13</version>
                     <executions>
+
                         <!-- Agent + modulrapporter -->
+
                         <execution>
-                            <id>jacoco-prepare-agent</id>
                             <goals>
                                 <goal>prepare-agent</goal>
-                            </goals>
-                        </execution>
-                        <execution>
-                            <id>jacoco-report</id>
-                            <phase>verify</phase>
-                            <goals>
-                                <goal>report</goal>
-                            </goals>
-                        </execution>
-
-                        <!-- Aggregate report on root -->
-                        <execution>
-                            <id>jacoco-report-aggregate</id>
-                            <phase>verify</phase>
-                            <goals>
-                                <goal>report-aggregate</goal>
                             </goals>
                         </execution>
                     </executions>
@@ -276,5 +273,6 @@
         <module>core</module>
         <module>persistence</module>
         <module>ui</module>
+        <module>report-aggregate</module>
     </modules>
 </project>
