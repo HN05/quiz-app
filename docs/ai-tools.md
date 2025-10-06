@@ -39,3 +39,9 @@ Release 2:
 	2. 33f9f7379e513e4e9d3da7d6260f89dfe6ea6d34
 	We used AI to generate initial drafts for the files **workflow.md**, **work-practices.md**, and **tests.md**.  
   We carefully reviewed, modified, and expanded them based on how we actually worked, our team collaboration, and the specifics of our project.
+
+### Sivert has user GPT-5:
+Release 2:
+	1. b451ddbd60021c7d008d9ba69a807fa87a7ba293
+Used ai to help write tests using mockito framework. **FilePickerUtilTest.java**
+Reasoning was that the FilePickerUtil cant be easily tested by itself. Needed AI to help show how to use mockito to simulate an environment(dummy files, dummy window adn mocking methods that cant be executed without exceptions when not in regular javafx runtime enviornment). 
