@@ -1,4 +1,4 @@
-@startuml
+@startuml quiz-model-v2
 skinparam packageStyle rectangle
 skinparam classAttributeIconSize 0
 left to right direction
@@ -98,7 +98,6 @@ package "ui" {
     +start(stage: Stage)
     +loadHome()
     +setRoot(fxml: String)
-    +loadFxml(fxml: String)
     +main(args: String[])
   }
 
@@ -188,44 +187,47 @@ package "ui" {
   }
 }
 
-Main --|> Application
+Main --|> Application : extends
 
-Quiz ..|> Iterable
-Quiz "1" o-- "*" Question
-Question "1" o-- "1..4" Option
+Quiz ..|> Iterable : implements
+Quiz "1" o-- "*" Question : has questions
+Question "1" o-- "1..4" Option : lists options
 
-QuizFactory *-- Question
-QuizFactory ..> Option
-QuizFactory ..> Quiz
+QuizFactory *-- Question : builds
+QuizFactory ..> Option : creates
+QuizFactory ..> Quiz : produces
 
-QuizSession o-- Quiz
-QuizSession --> Question
-QuizSession ..> QuizIo
+QuizSession o-- Quiz : holds current
+QuizSession --> Question : exposes current
+QuizSession ..> QuizIo : loads via
+QuizSession -.-> Option : checks answers
 
-QuizPersistence ..|> QuizIo
+QuizPersistence ..|> QuizIo : implements
 
-Controller <|.. HomeController
-Controller <|.. QuizPlayerController
-Controller <|.. CreateQuizController
+Controller <|.. HomeController : implements
+Controller <|.. QuizPlayerController : implements
+Controller <|.. CreateQuizController : implements
 
-HomeController --> QuizSession
-HomeController ..> QuizPersistence
-HomeController ..> FilePickerUtil
-HomeController ..> Main
+HomeController --> QuizSession : loads into
+HomeController ..> QuizPersistence : uses
+HomeController ..> FilePickerUtil : prompts file
+HomeController ..> Main : navigates
 
-QuizPlayerController --> QuizSession
-QuizPlayerController *-- QuizPlayerViewHelper
-QuizPlayerController ..> Main
+FilePickerUtil ..> FileChooser : configures
 
-QuizPlayerViewHelper ..> Option
-QuizPlayerViewHelper ..> Question
+QuizPlayerController --> QuizSession : reads state
+QuizPlayerController *-- QuizPlayerViewHelper : delegates rendering
+QuizPlayerController ..> Main : navigates
 
-CreateQuizController *-- QuizFactory
-CreateQuizController *-- CreateQuizViewHelper
-CreateQuizController ..> FilePickerUtil
-CreateQuizController ..> QuizPersistence
-CreateQuizController ..> Main
+QuizPlayerViewHelper ..> Option : presents
+QuizPlayerViewHelper ..> Question : displays
 
-CreateQuizViewHelper ..> Question
-CreateQuizViewHelper ..> Option
+CreateQuizController *-- QuizFactory : manages session
+CreateQuizController *-- CreateQuizViewHelper : delegates UI logic
+CreateQuizController ..> FilePickerUtil : saves/loads path
+CreateQuizController ..> QuizPersistence : saves quiz
+CreateQuizController ..> Main : navigates
+
+CreateQuizViewHelper ..> Question : loads data
+CreateQuizViewHelper ..> Option : iterates options
 @enduml
