@@ -14,13 +14,39 @@
 - [readme](docs/release1/readme.md)
 - [AI-tools documentation](docs/release1/ai-tools.md)
 
-### Release 2
-- [readme](docs/release2/readme.md)
-- [AI-tools documentation](docs/release1/ai-tools.md)
-- [Teamwork](/docs/release2/teamwork.md)
-- [Code-quality](docs/release2/code-quality.md)
-- [Workflow](docs/release2/workflow.md)
-- [Workpractices](docs/release2/work-practices.md)
+#### Release 2
+[readme.md](docs/release2/readme.md)
+[AI-tools documentation](docs/ai-tools.md)
+[Teamwork](/docs/release2/teamwork.md)
+[Code-quality](docs/release2/code-quality.md)
+[Workflow](docs/release2/workflow.md)
+[Workpractices](docs/release2/work-practices.md)
+
+##### Tests
+For all tests do `cd quiz-app`
+* Run all tests with `mvn test`
+* Run quality checks with `mvn verify`
+* Run `mvn clean verify` to also remove earlier builds
+
+#### Specific tests
+Run `mvn checkstyle:check` for codeQualityControll
+Run `mvn spotbugs:check` for bug detection
+
+##### Test links
+
+###### Core
+[QuestionTest.java](quiz-app/core/src/test/java/core/model/QuestionTest.java)
+[QuizTest.java](quiz-app/core/src/test/java/core/model/QuizTest.java)
+[QuizSessionTest.java](quiz-app/core/src/test/java/core/QuizSessionTest.java)
+
+###### Persistence
+[QuizPersistenceTest.java](quiz-app/persistence/src/test/java/persistence/QuizPersistenceTest.java)
+
+###### Ui
+[QuizControllerTest.java](quiz-app/ui/src/test/java/ui/QuizControllerTest.java)
+
+###### Release test-coverage
+[tests.md](docs/release2/tests.md)
 
 ## How to run
 The app can be run with a shell script called `run.sh` on mac or linux or a bat file `run.bat` on windows.
