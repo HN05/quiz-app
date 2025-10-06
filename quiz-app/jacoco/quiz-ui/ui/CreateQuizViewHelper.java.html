@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="no"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../../jacoco-resources/report.gif" type="image/gif"/><title>CreateQuizViewHelper.java</title><link rel="stylesheet" href="../../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../../index.html" class="el_report">report-aggregate</a> &gt; <a href="../index.html" class="el_bundle">quiz-ui</a> &gt; <a href="index.source.html" class="el_package">ui</a> &gt; <span class="el_source">CreateQuizViewHelper.java</span></div><h1>CreateQuizViewHelper.java</h1><pre class="source lang-java linenums">package ui;
+
+import core.model.Option;
+import core.model.Question;
+import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
+import java.util.List;
+import java.util.UUID;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
+import javafx.scene.control.RadioButton;
+import javafx.scene.control.TextField;
+import javafx.scene.control.ToggleGroup;
+
+/**
+ * Utility class for managing the UI logic related to question options and correct answer selection
+ * in the quiz creation view. It handles interactions with text fields for options, radio buttons
+ * for selecting the correct answer, and provides methods for loading, clearing, and validating
+ * question data.
+ *
+ * &lt;p&gt;This class encapsulates JavaFX-specific behaviors, such as toggle groups for radio buttons and
+ * alert dialogs, to keep the main controller focused on higher-level orchestration. It is designed
+ * to be instantiated once per quiz creation session and shared with the controller.
+ *
+ * @author Your Name (or Team)
+ * @version 1.0
+ * @see CreateQuizController
+ * @see core.model.Question
+ * @see javafx.scene.control.ToggleGroup
+ */
+public class CreateQuizViewHelper {
+  private List&lt;TextField&gt; options;
+  private List&lt;RadioButton&gt; correctOptionButtons;
+  private ToggleGroup toggleGroup;
+  private Button removeButton;
+  private Button addQuestionButton;
+
+  /**
+   * Constructs a new view logic instance, initializing the toggle group for radio buttons and
+   * pre-selecting the first radio button as the default correct option.
+   *
+   * &lt;p&gt;Note: This constructor intentionally exposes and shares JavaFX controls for mutation, as
+   * required by the UI design. FindBugs suppression is applied for this pattern, because fxml data
+   * from the Controller cannot be shared with this class
+   *
+   * @param options the list of text fields for option inputs (expected size: 4)
+   * @param correctOptionButtons the list of radio buttons for correct answer selection (expected
+   *     size: 4)
+   * @param removeButton the button to show/hide for question removal
+   * @param addQuestionButton the button to update text for add/update modes
+   * @throws IllegalArgumentException is thrown when options or correctOptionButtons is not 4
+   */
+  @SuppressFBWarnings(
+      value = &quot;EI_EXPOSE_REP2&quot;,
+      justification = &quot;JavaFX controls are intentionally shared, renderer mutates them by design&quot;)
+  public CreateQuizViewHelper(
+      List&lt;TextField&gt; options,
+      List&lt;RadioButton&gt; correctOptionButtons,
+      Button removeButton,
+<span class="fc" id="L59">      Button addQuestionButton) {</span>
+
+<span class="pc bpc" id="L61" title="1 of 2 branches missed.">    if (options.size() != 4) {</span>
+<span class="nc" id="L62">      throw new IllegalArgumentException(&quot;options must be of length 4&quot;);</span>
+    }
+<span class="pc bpc" id="L64" title="1 of 2 branches missed.">    if (correctOptionButtons.size() != 4) {</span>
+<span class="nc" id="L65">      throw new IllegalArgumentException(&quot;correctOptionButtons must be of length 4&quot;);</span>
+    }
+
+<span class="fc" id="L68">    this.options = options;</span>
+<span class="fc" id="L69">    this.correctOptionButtons = correctOptionButtons;</span>
+<span class="fc" id="L70">    this.removeButton = removeButton;</span>
+<span class="fc" id="L71">    this.addQuestionButton = addQuestionButton;</span>
+<span class="fc" id="L72">    toggleGroup = new ToggleGroup();</span>
+
+<span class="fc bfc" id="L74" title="All 2 branches covered.">    for (var radioButton : correctOptionButtons) {</span>
+<span class="fc" id="L75">      radioButton.setToggleGroup(toggleGroup);</span>
+<span class="fc" id="L76">    }</span>
+<span class="fc" id="L77">    correctOptionButtons.get(0).setSelected(true);</span>
+<span class="fc" id="L78">  }</span>
+
+  /**
+   * Clears all option text fields and resets the correct answer selection to the first radio
+   * button.
+   */
+  public void clearFields() {
+<span class="fc bfc" id="L85" title="All 2 branches covered.">    for (var option : options) {</span>
+<span class="fc" id="L86">      option.clear();</span>
+<span class="fc" id="L87">    }</span>
+<span class="fc" id="L88">    toggleGroup.selectToggle(correctOptionButtons.get(0));</span>
+<span class="fc" id="L89">  }</span>
+
+  /**
+   * Retrieves the index of the currently selected correct option radio button.
+   *
+   * @return the zero-based index of the selected radio button
+   * @throws IllegalStateException if no radio button is selected or the selection is invalid
+   */
+  public int getCorrectIndex() {
+<span class="fc" id="L98">    RadioButton selectedRb = (RadioButton) toggleGroup.getSelectedToggle();</span>
+<span class="pc bpc" id="L99" title="1 of 2 branches missed.">    if (selectedRb == null) {</span>
+<span class="nc" id="L100">      throw new IllegalStateException(&quot;One radio button should always be selected&quot;);</span>
+    }
+<span class="pc bpc" id="L102" title="1 of 2 branches missed.">    for (int i = 0; i &lt; correctOptionButtons.size(); i++) {</span>
+<span class="fc bfc" id="L103" title="All 2 branches covered.">      if (selectedRb == correctOptionButtons.get(i)) {</span>
+<span class="fc" id="L104">        return i;</span>
+      }
+    }
+<span class="nc" id="L107">    throw new IllegalStateException(&quot;Could not find correct id&quot;);</span>
+  }
+
+  /**
+   * Retrieves the trimmed text from all option fields as a string array.
+   *
+   * @return an array of option texts (size matches the number of fields)
+   */
+  public String[] getOptionTexts() {
+<span class="fc" id="L116">    return options.stream().map(o -&gt; o.getText().trim()).toArray(String[]::new);</span>
+  }
+
+  /**
+   * Loads the given question's options into the text fields and selects the correct radio button.
+   * Assumes the question has exactly as many options as configured fields (typically 4).
+   *
+   * @param question the question to load (must not be null)
+   * @throws IllegalArgumentException if opts length is not 4
+   */
+  public void loadQuestion(Question question) {
+<span class="fc" id="L127">    Option[] opts = question.getOptions();</span>
+<span class="pc bpc" id="L128" title="1 of 2 branches missed.">    if (opts.length != 4) {</span>
+<span class="nc" id="L129">      throw new IllegalArgumentException(&quot;question does not have 4 options&quot;);</span>
+    }
+<span class="fc" id="L131">    UUID correctId = question.getCorrectOptionId();</span>
+<span class="fc bfc" id="L132" title="All 2 branches covered.">    for (int i = 0; i &lt; opts.length; i++) {</span>
+<span class="fc" id="L133">      Option opt = opts[i];</span>
+<span class="fc" id="L134">      var field = options.get(i);</span>
+<span class="fc" id="L135">      field.setText(opt.getOptionString());</span>
+
+<span class="fc bfc" id="L137" title="All 2 branches covered.">      if (opt.getId().equals(correctId)) {</span>
+<span class="fc" id="L138">        toggleGroup.selectToggle(correctOptionButtons.get(i));</span>
+      }
+    }
+<span class="fc" id="L141">  }</span>
+
+  /**
+   * Resets the UI to &quot;add new question&quot; mode by updating the add button text and hiding the remove
+   * button.
+   */
+  public void clearEditingMode() {
+<span class="fc" id="L148">    addQuestionButton.setText(&quot;Add Question&quot;);</span>
+<span class="fc" id="L149">    removeButton.setVisible(false);</span>
+<span class="fc" id="L150">  }</span>
+
+  /**
+   * Displays a modal alert dialog with the specified type, title, and content. The dialog waits for
+   * user acknowledgment before proceeding.
+   *
+   * @param type the alert type (e.g., INFORMATION, ERROR)
+   * @param title the dialog title
+   * @param content the main content text (no header is shown)
+   */
+  public void showAlert(Alert.AlertType type, String title, String content) {
+<span class="nc" id="L161">    Alert alert = new Alert(type);</span>
+<span class="nc" id="L162">    alert.setTitle(title);</span>
+<span class="nc" id="L163">    alert.setHeaderText(null);</span>
+<span class="nc" id="L164">    alert.setContentText(content);</span>
+<span class="nc" id="L165">    alert.showAndWait();</span>
+<span class="nc" id="L166">  }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

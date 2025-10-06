@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="no"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../../jacoco-resources/report.gif" type="image/gif"/><title>QuizPersistence.java</title><link rel="stylesheet" href="../../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../../index.html" class="el_report">report-aggregate</a> &gt; <a href="../index.html" class="el_bundle">quiz-persistence</a> &gt; <a href="index.source.html" class="el_package">persistence</a> &gt; <span class="el_source">QuizPersistence.java</span></div><h1>QuizPersistence.java</h1><pre class="source lang-java linenums">package persistence;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+import core.QuizIo;
+import core.model.Quiz;
+import java.io.File;
+import java.io.IOException;
+import java.io.InputStream;
+
+/** Handles loading and saving Quiz objects to/from JSON files. */
+<span class="fc" id="L11">public class QuizPersistence implements QuizIo {</span>
+<span class="fc" id="L12">  private final ObjectMapper mapper = new ObjectMapper();</span>
+
+  /**
+   * Saves a Quiz to a file with the specified filename.
+   *
+   * @param quiz the Quiz to save
+   * @param filename the name of the file to save to
+   * @throws IOException if an I/O error occurs
+   */
+  public void save(Quiz quiz, String filename) throws IOException {
+<span class="fc" id="L22">    mapper.writeValue(new File(filename), quiz);</span>
+<span class="fc" id="L23">  }</span>
+
+  /**
+   * Loads a Quiz from a file with the specified filename.
+   *
+   * @param filename the name of the file to load from
+   * @return the loaded Quiz
+   * @throws IOException if an I/O error occurs
+   */
+  public Quiz load(String filename) throws IOException {
+<span class="fc" id="L33">    return mapper.readValue(new File(filename), Quiz.class);</span>
+  }
+
+  /**
+   * Loads a Quiz from an InputStream.
+   *
+   * @param inputStream the InputStream to load from
+   * @return the loaded Quiz
+   * @throws IOException if an I/O error occurs
+   */
+  public Quiz load(InputStream inputStream) throws IOException {
+<span class="fc" id="L44">    return mapper.readValue(inputStream, Quiz.class);</span>
+  }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

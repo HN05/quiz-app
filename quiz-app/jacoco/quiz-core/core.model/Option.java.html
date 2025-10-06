@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="no"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../../jacoco-resources/report.gif" type="image/gif"/><title>Option.java</title><link rel="stylesheet" href="../../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../../index.html" class="el_report">report-aggregate</a> &gt; <a href="../index.html" class="el_bundle">quiz-core</a> &gt; <a href="index.source.html" class="el_package">core.model</a> &gt; <span class="el_source">Option.java</span></div><h1>Option.java</h1><pre class="source lang-java linenums">package core.model;
+
+import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import java.io.Serializable;
+import java.util.Objects;
+import java.util.UUID;
+
+/** Represents an option for a quiz question, with a text string and a unique identifier. */
+public class Option implements Serializable {
+  private final String optionString;
+  private final UUID id;
+
+  /**
+   * Constructs an Option with the specified text and ID.
+   *
+   * @param optionString the text of the option
+   * @param id the unique identifier for the option
+   */
+  @JsonCreator
+<span class="fc" id="L21">  public Option(@JsonProperty(&quot;optionString&quot;) String optionString, @JsonProperty(&quot;id&quot;) UUID id) {</span>
+<span class="fc" id="L22">    Objects.requireNonNull(id);</span>
+<span class="fc" id="L23">    Objects.requireNonNull(optionString);</span>
+<span class="fc" id="L24">    this.optionString = optionString;</span>
+<span class="fc" id="L25">    this.id = id;</span>
+<span class="fc" id="L26">  }</span>
+
+  /**
+   * Constructs an Option with the specified text and a random UUID.
+   *
+   * @param optionString the text of the option
+   */
+  public Option(String optionString) {
+<span class="fc" id="L34">    this(optionString, UUID.randomUUID());</span>
+<span class="fc" id="L35">  }</span>
+
+  /**
+   * Gets the text of the option.
+   *
+   * @return the option text
+   */
+  public String getOptionString() {
+<span class="fc" id="L43">    return optionString;</span>
+  }
+
+  /**
+   * Gets the unique identifier of the option.
+   *
+   * @return the option's UUID
+   */
+  public UUID getId() {
+<span class="fc" id="L52">    return id;</span>
+  }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>
