@@ -47,7 +47,7 @@ None
 - The reason for using AI for commit 6 is that Jonas needed to translate the teamwork.md from norwegian to english and he isn't really good at that.
 - The reason for using AI for commit 7 is that Jonas and Sivert needed help to get overview over hte project and translate from norwegian to english.  
 
-### Erlend and Jonathan ai commits (GPT-5):
+## Erlend and Jonathan ai commits (GPT-5):
 ### Release 2
 1. c999924b5f835c41e668e1c4855dbf875d74e866
 2. 33f9f7379e513e4e9d3da7d6260f89dfe6ea6d34
@@ -55,7 +55,7 @@ None
 - We used AI to generate initial drafts for the files **workflow.md**, **work-practices.md**, and **tests.md**.  
 - We carefully reviewed, modified, and expanded them based on how we actually worked, our team collaboration, and the specifics of our project.
 
-### Sivert ai commits (GPT-5):
+## Sivert ai commits (GPT-5):
 ### Release 2
 1. b451ddbd60021c7d008d9ba69a807fa87a7ba293
 ### Reasoning
