@@ -86,7 +86,9 @@ The project is structured into three main modules:
 │   │   ├── quiz-model.puml
 │   │   └── readme.md
 │   ├── release2
+│   │   ├── images
 │   │   ├── code-quality.md
+│   │   ├── persistence.md
 │   │   ├── quiz-model.puml
 │   │   ├── readme.md
 │   │   ├── teamwork.md
@@ -117,8 +119,6 @@ The project is structured into three main modules:
 │       ├── src
 │       └── target
 ├── quiz-archive
-│   ├── NewQuiz.json
-│   ├── quiz.json
 │   └── test.json
 ├── readme.md
 ├── run.bat
