@@ -8,6 +8,7 @@
 - [Workflow](workflow.md)
 - [Work practices](work-practices.md)
 - [Tests](tests.md)
+- [Persistence](persistence.md)
 
 ## Uml diagram
 ![quiz-model-v2](images/quiz-model-v2.png)
