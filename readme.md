@@ -2,24 +2,25 @@
 
 [Open repository in Eclipse Che](https://che.stud.ntnu.no/#https://git.ntnu.no/IT1901-2025-groups/gr2503)
 
-### Links
+> [!IMPORTANT]
+> This app requires sdkman to be installed
 
-#### General
-[Userstories](docs/userstories.md)
+## Links
 
-#### Release 1
-[readme.md](docs/release1/readme.md)
-[AI-tools documentation](docs/release1/ai-tools.md)
+### General
+- [Userstories](docs/userstories.md)
+
+### Release 1
+- [readme](docs/release1/readme.md)
+- [AI-tools documentation](docs/release1/ai-tools.md)
 
 #### Release 2
 [readme.md](docs/release2/readme.md)
-[AI-tools documentation](docs/release1/ai-tools.md)
+[AI-tools documentation](docs/ai-tools.md)
 [Teamwork](/docs/release2/teamwork.md)
 [Code-quality](docs/release2/code-quality.md)
 [Workflow](docs/release2/workflow.md)
 [Workpractices](docs/release2/work-practices.md)
-
-
 
 ##### Tests
 For all tests do `cd quiz-app`
@@ -47,112 +48,106 @@ Run `mvn spotbugs:check` for bug detection
 ###### Release test-coverage
 [tests.md](docs/release2/tests.md)
 
-
-### How to run
+## How to run
+The app can be run with a shell script called `run.sh` on mac or linux or a bat file `run.bat` on windows.
+So on mac/linux you can run `./run.sh` in the root folder, or `sh run.sh` if it does not have executable permission
+Alternatively you could do the build and run steps manually below
+### Manually run
 #### Activate env with sdkman
 Run this to install dependencies: `sdk env install`
-Run this if already installed `sdk env`
+Run this to activate environment `sdk env`
 #### Run mvn clean install
 ```sh
-./> cd quiz-app
-./quiz-app> mvn clean install  
+root/> cd quiz-app
+root/quiz-app> mvn clean install  
 ```
 #### Run the javafx
 ```sh
-./quiz-app> cd ui  
-./quiz-app/ui> mvn javafx:run
+root/quiz-app> cd ui  
+root/quiz-app/ui> mvn javafx:run
 ```
-#### Load quiz
-Click "load quiz" on starting page.
-Then select [quiz.json](quiz.json) in root folder (gr2503).
+## How to play
+Click 'load quiz' button on starting page to play a quiz.
+Then select the quiz you want to play from the list.
+It should already be populated with `test.json`
 
-### Repository Structure
+
+## Repository Structure
 This repository contains the source code and documentation for the **Quiz App** project.  
 The main coding project is located inside the [`quiz-app`](quiz-app) folder.
 
-The project is structured into two main modules:
+The project is structured into three main modules:
 - **core** – contains the domain logic of the application, including:
   - Data models for quizzes, questions and options.
   - Application model.
-  - Tests for core functionality.
-
+- **persistence** - contains the logic for how to store and load quiz files
 - **ui** – contains the user interface, including:
   - Controllers connecting the UI to the core logic.
+  - Other view helpers for controllers
   - FXML layouts for quiz screens.
 
 ### Project Tree
-```
+```sh
 ├── devfile.yaml
 ├── docs
-│   └── release1
-│       ├── quiz-model.png
-│       ├── quiz-model.puml
-│       └── userstories.md
+│   ├── release1
+│   │   ├── ai-tools.md
+│   │   ├── images
+│   │   ├── quiz-model.puml
+│   │   └── readme.md
+│   ├── release2
+│   │   ├── ai-tools.md
+│   │   ├── code-quality.md
+│   │   ├── quiz-model.puml
+│   │   ├── readme.md
+│   │   ├── teamwork.md
+│   │   ├── work-practices.md
+│   │   └── workflow.md
+│   └── userstories.md
+├── format.sh
 ├── quiz-app
-│   ├── config
-│   │   ├── checkstyle
-│   │   │   └── eclipse-java-google-style.xml
-│   │   └── spotbugs
-│   │       └── exclude.xml
-│   ├── core
-│   │   ├── pom.xml
-│   │   └── src
-│   │       ├── main
-│   │       │   └── java
-│   │       │       ├── core
-│   │       │       │   ├── model
-│   │       │       │   │   ├── Option.java
-│   │       │       │   │   ├── Question.java
-│   │       │       │   │   └── Quiz.java
-│   │       │       │   ├── QuizLoader.java
-│   │       │       │   └── QuizSession.java
-│   │       │       └── module-info.java
-│   │       └── test
-│   │           ├── java
-│   │           │   └── core
-│   │           │       ├── model
-│   │           │       │   ├── QuestionTest.java
-│   │           │       │   └── QuizTest.java
-│   │           │       └── QuizLoaderTest.java
-│   │           └── resources
-│   │               └── questions.json
-│   ├── pom.xml
-│   ├── readme.md
-│   └── ui
-│       ├── pom.xml
-│       └── src
-│           ├── main
-│           │   ├── java
-│           │   │   ├── module-info.java
-│           │   │   └── ui
-│           │   │       ├── Controller.java
-│           │   │       ├── GameViewRenderer.java
-│           │   │       ├── HomeController.java
-│           │   │       ├── Main.java
-│           │   │       └── PrimaryController.java
-│           │   └── resources
-│           │       ├── AppStyle.css
-│           │       ├── Home.fxml
-│           │       └── Primary.fxml
-│           └── test
-│               └── java
-│                   └── ui
-│                       ├── QuizControllerTest.java
-│                       └── README.md
-├── quiz.json
-└── readme.md
+│   ├── config
+│   │   ├── checkstyle
+│   │   └── spotbugs
+│   ├── core
+│   │   ├── pom.xml
+│   │   ├── src
+│   │   └── target
+│   ├── persistence
+│   │   ├── pom.xml
+│   │   ├── src
+│   │   └── target
+│   ├── pom.xml
+│   ├── target
+│   │   
+│   └── ui
+│       ├── pom.xml
+│       ├── src
+│       └── target
+├── quiz-archive
+│   └── test.json
+├── readme.md
+├── run.bat
+└── run.sh
 ```
 
 
-### Dependencies Versions  
-- maven = 3.9.11
-- java = 23.0.1-tem
-- junit-jupiter = 5.13.4
-- maven-compiler-plugin = 3.14.0
-- maven-surefire-plugin = 3.5.3
-- maven-checkstyle-plugin = 3.6.0
-- spotbugs-maven-plugin = 4.9.3.0
-- TestFX = 4.0.18
-- Hamcrest = 3.0
-- javafx-maven-plugin = 0.0.8
-- Checkstyle tool = 11.0.1
+## Dependencies Versions
+In same order as they are specified in [pom](quiz-app/pom.xml)
+| Dependency              | Version    |
+| ----------------------- | ---------- |
+| maven                   | 3.9.11     |
+| java                    | 23.0.1-tem |
+| spotbugs                | 4.9.3      |
+| junit-jupiter           | 5.13.4     |
+| jackson                 | 2.17.1     |
+| javfx                   | 23.0.1     |
+| testfx                  | 4.0.18     |
+| hamcrest                | 3.0        |
+| javafx-maven-plugin     | 0.0.8      |
+| maven-compiler-plugin   | 3.14.0     |
+| maven-surefire-plugin   | 3.5.3      |
+| spotless-maven-plugin   | 2.43.0     |
+| maven-checkstyle-plugin | 3.6.0      |
+| spotbugs-maven-plugin   | 4.9.3.0    |
+| jacoco-maven-plugin     | 0.8.13     |

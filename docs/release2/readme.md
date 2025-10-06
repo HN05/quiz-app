@@ -1,11 +1,11 @@
 # Quiz App
 
 # Links
-[AI-tools documentation](ai-tools.md)
-[Userstories](/docs/userstories.md)
-[Teamwork](teamwork.md)
-[Code-quality](code-quality.md)
-[Workflow](workflow.md)
+- [AI-tools documentation](ai-tools.md)
+- [Userstories](/docs/userstories.md)
+- [Teamwork](teamwork.md)
+- [Code-quality](code-quality.md)
+- [Workflow](workflow.md)
 
 ## Images/screenshots
 Below are screenshots of the quiz interface and a diagram of the quiz-model (work in progress):
