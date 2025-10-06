@@ -10,8 +10,10 @@ The reason for using AI for commit 1 is that Thobias and Henrik didnt want to sp
 ### Jonas has used chat gpt 5 for these commits:  
 	1. c93e89966a1f03bc58f000731375d6252c4cfc46
 	2. ca51ca8b82dd9fb476189e2175d2c61992ddf462
+	3. d27e687de1d50f5ec63bcc2535231595773fadb3
 The reason for using AI for commit 1 is that Jonas and Sivert needed help finding the right spot for spotless in pom.xml.
 The reason for using AI for commit 2 is that Jonas don't wanted to waste time writing @DisplayName for all tests, but instead check each after chat had written them. 
+The reason for using AI for commit 3 is that Jonas needed to translate the teamwork.md from norwegian to english and he isn't really good at that. 
 
 ### Erlend and Jonathan used GPT-5:
 	1. c999924b5f835c41e668e1c4855dbf875d74e866
