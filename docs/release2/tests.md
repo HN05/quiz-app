@@ -18,7 +18,7 @@ Persistence/UI: somewhat lower acceptable, but all critical control-flow branche
 * QuizFactory.java 94%
 * QuizSession.java 93%
 * Question.java 88%
-* Option.jav 100%
+* Option.java 100%
 * Quiz.java 100%
 
 ### Ui
