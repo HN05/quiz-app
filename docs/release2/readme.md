@@ -6,11 +6,11 @@
 - [Teamwork](teamwork.md)
 - [Code-quality](code-quality.md)
 - [Workflow](workflow.md)
+- [Work practices](work-practices.md)
+- [Tests](tests.md)
 
-## Images/screenshots
-Below are screenshots of the quiz interface and a diagram of the quiz-model (work in progress):
-
-
+## Uml diagram
+![quiz-model-v2](images/quiz-model-v2.png)
 
 ## Features (planned and implemented)
 - [x] Start a quiz  
@@ -19,6 +19,3 @@ Below are screenshots of the quiz interface and a diagram of the quiz-model (wor
 - [ ] Review results after finishing a quiz  
 - [ ] Create and edit your own quizzes  
 
-
-##### Tests
-To test core module "mvn -pl core test"

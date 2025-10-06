@@ -1,6 +1,5 @@
 @startuml quiz-model-v2
 skinparam packageStyle rectangle
-skinparam classAttributeIconSize 0
 left to right direction
 interface Iterable
 
@@ -42,7 +41,6 @@ package "core" {
     +setEditingIndex(newIndex: int)
     +getCurrentQuestion(): Optional<Question>
     +addQuestion(questionText: String, optionTexts: String[], correctIndex: int)
-    -addQuestion(newQuestion: Question)
     +resetEditing()
     +removeCurrentQuestion()
     +forEachQuestion(consumer: Consumer<Question>)
@@ -74,13 +72,11 @@ package "core" {
     +getTotalQuestions(): int
     +isFinished(): boolean
     +isCorrect(): boolean
-    -reset()
   }
 }
 
 package "persistence" {
   class QuizPersistence {
-    -ObjectMapper mapper
     +save(quiz: Quiz, filename: String)
     +load(filename: String): Quiz
     +load(input: InputStream): Quiz
@@ -91,8 +87,6 @@ package "ui" {
   interface Controller
 
   class Main {
-    -static Scene scene
-    -static Controller controller
     +getController(): Controller
     +getScene(): Scene
     +start(stage: Stage)
@@ -100,9 +94,11 @@ package "ui" {
     +setRoot(fxml: String)
     +main(args: String[])
   }
+  note right of Main
+    All controllers use Main's setRoot to navigate
+  end note
 
   class HomeController {
-    -Button loadButton
     -QuizSession context
     +handleLoadQuiz()
     +handleCreateQuiz()
@@ -117,13 +113,6 @@ package "ui" {
   }
 
   class QuizPlayerController {
-    -Label questionLabel
-    -Label feedbackLabel
-    -Button answer1
-    -Button answer2
-    -Button answer3
-    -Button answer4
-    -Button nextButton
     -QuizSession session
     -QuizPlayerViewHelper viewHelper
     -boolean answered
@@ -134,10 +123,6 @@ package "ui" {
   }
 
   class QuizPlayerViewHelper {
-    -List<Button> answerButtons
-    -Label questionLabel
-    -Label feedbackLabel
-    -Button nextButton
     +renderAnswerButtons(options: Option[], answered: boolean)
     +renderFeedbackLabel(answered: boolean, isCorrect: boolean)
     +renderQuestionLabel(question: Question)
@@ -146,20 +131,6 @@ package "ui" {
   }
 
   class CreateQuizController {
-    -TextField quizNameField
-    -TextArea questionTextArea
-    -TextField option1Field
-    -TextField option2Field
-    -TextField option3Field
-    -TextField option4Field
-    -RadioButton rb1
-    -RadioButton rb2
-    -RadioButton rb3
-    -RadioButton rb4
-    -ListView<String> questionsList
-    -Button addQuestionButton
-    -Button saveButton
-    -Button removeButton
     -QuizFactory session
     -CreateQuizViewHelper viewHelper
     +initialize(location: URL, resources: ResourceBundle)
@@ -173,11 +144,6 @@ package "ui" {
   }
 
   class CreateQuizViewHelper {
-    -List<TextField> options
-    -List<RadioButton> correctOptionButtons
-    -ToggleGroup toggleGroup
-    -Button removeButton
-    -Button addQuestionButton
     +clearFields()
     +getCorrectIndex(): int
     +getOptionTexts(): String[]
@@ -187,47 +153,33 @@ package "ui" {
   }
 }
 
-Main --|> Application : extends
+Quiz ..|> Iterable
+Quiz "1" o-- "*" Question
+Question "1" o-- "1..4" Option
 
-Quiz ..|> Iterable : implements
-Quiz "1" o-- "*" Question : has questions
-Question "1" o-- "1..4" Option : lists options
+QuizFactory "1" o-- "*" Question
 
-QuizFactory *-- Question : builds
-QuizFactory ..> Option : creates
-QuizFactory ..> Quiz : produces
+QuizSession "1" o-- "0..1" Quiz
+QuizSession ..> QuizIo
 
-QuizSession o-- Quiz : holds current
-QuizSession --> Question : exposes current
-QuizSession ..> QuizIo : loads via
-QuizSession -.-> Option : checks answers
+QuizPersistence ..|> QuizIo
 
-QuizPersistence ..|> QuizIo : implements
+Controller <|.. HomeController
+Controller <|.. QuizPlayerController
+Controller <|.. CreateQuizController
 
-Controller <|.. HomeController : implements
-Controller <|.. QuizPlayerController : implements
-Controller <|.. CreateQuizController : implements
+Main --|> Application
 
-HomeController --> QuizSession : loads into
-HomeController ..> QuizPersistence : uses
-HomeController ..> FilePickerUtil : prompts file
-HomeController ..> Main : navigates
+HomeController --> QuizSession
+HomeController ..> QuizPersistence
+FilePickerUtil <.. HomeController
 
-FilePickerUtil ..> FileChooser : configures
+QuizPlayerController --> QuizSession
+QuizPlayerViewHelper "1" --* "1" QuizPlayerController
 
-QuizPlayerController --> QuizSession : reads state
-QuizPlayerController *-- QuizPlayerViewHelper : delegates rendering
-QuizPlayerController ..> Main : navigates
+CreateQuizController "1" *-- "1" QuizFactory
+CreateQuizViewHelper "1" --* "1" CreateQuizController
+FilePickerUtil <.. CreateQuizController
+CreateQuizController ..> QuizPersistence
 
-QuizPlayerViewHelper ..> Option : presents
-QuizPlayerViewHelper ..> Question : displays
-
-CreateQuizController *-- QuizFactory : manages session
-CreateQuizController *-- CreateQuizViewHelper : delegates UI logic
-CreateQuizController ..> FilePickerUtil : saves/loads path
-CreateQuizController ..> QuizPersistence : saves quiz
-CreateQuizController ..> Main : navigates
-
-CreateQuizViewHelper ..> Question : loads data
-CreateQuizViewHelper ..> Option : iterates options
 @enduml
