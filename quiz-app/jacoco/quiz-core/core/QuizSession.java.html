@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="no"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../../jacoco-resources/report.gif" type="image/gif"/><title>QuizSession.java</title><link rel="stylesheet" href="../../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../../index.html" class="el_report">report-aggregate</a> &gt; <a href="../index.html" class="el_bundle">quiz-core</a> &gt; <a href="index.source.html" class="el_package">core</a> &gt; <span class="el_source">QuizSession.java</span></div><h1>QuizSession.java</h1><pre class="source lang-java linenums">package core;
+
+import core.model.Question;
+import core.model.Quiz;
+import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
+import java.io.IOException;
+import java.util.Iterator;
+import java.util.UUID;
+
+/**
+ * Singleton class that manages the state of the current quiz session. It handles loading a quiz,
+ * tracking the score, navigating through questions, submitting answers, and determining if the quiz
+ * is finished. This class provides a centralized context for the quiz application's state.
+ */
+public class QuizSession {
+  /**
+   * The singleton instance of QuizSession. Ensures only one instance exists throughout the
+   * application.
+   */
+<span class="fc" id="L20">  private static final QuizSession instance = new QuizSession();</span>
+
+  /** The currently loaded quiz. Null if no quiz is loaded. */
+  private Quiz currentQuiz;
+
+  /**
+   * The current question being presented to the user. Null if no quiz is loaded or quiz is
+   * finished.
+   */
+  private Question currentQuestion;
+
+  /** The user's current score. Incremented for each correct answer. */
+<span class="fc" id="L32">  private int score = 0;</span>
+
+  /** The total number of questions in the current quiz. */
+<span class="fc" id="L35">  private int totalQuestions = 0;</span>
+
+  /** Indicates whether the quiz has been completed. */
+<span class="fc" id="L38">  private boolean isFinished = false;</span>
+
+  /** Indicates whether the last submitted answer was correct. */
+<span class="fc" id="L41">  private boolean isCorrect = false;</span>
+
+  /**
+   * Iterator over the questions in the current quiz. Used for sequential navigation through
+   * questions.
+   */
+  private Iterator&lt;Question&gt; iterator;
+
+  /**
+   * Private constructor to prevent instantiation from outside the class. Enforces the singleton
+   * pattern.
+   */
+<span class="fc" id="L53">  private QuizSession() {}</span>
+
+  /**
+   * Returns the singleton instance of QuizSession.
+   *
+   * @return the single instance of QuizSession
+   */
+  @SuppressFBWarnings(
+      value = &quot;MS_EXPOSE_REP&quot;,
+      justification =
+          &quot;This class is a mutable singleton by design; tests use reset() to clear state.&quot;)
+  public static QuizSession getInstance() {
+<span class="fc" id="L65">    return instance;</span>
+  }
+
+  /**
+   * Returns the current score.
+   *
+   * @return the user's score
+   */
+  public int getScore() {
+<span class="fc" id="L74">    return score;</span>
+  }
+
+  /**
+   * Returns the total number of questions in the quiz.
+   *
+   * @return the total questions count
+   */
+  public int getTotalQuestions() {
+<span class="fc" id="L83">    return totalQuestions;</span>
+  }
+
+  /**
+   * Checks if the quiz is finished.
+   *
+   * @return true if all questions have been answered, false otherwise
+   */
+  public boolean isFinished() {
+<span class="fc" id="L92">    return isFinished;</span>
+  }
+
+  /**
+   * Checks if the last submitted answer was correct.
+   *
+   * @return true if the last answer was correct, false otherwise
+   */
+  public boolean isCorrect() {
+<span class="fc" id="L101">    return isCorrect;</span>
+  }
+
+  /**
+   * Returns the current question.
+   *
+   * @return the current Question, or null if no quiz is loaded or quiz is finished
+   */
+  public Question getCurrentQuestion() {
+<span class="fc" id="L110">    return currentQuestion;</span>
+  }
+
+  /**
+   * Advances to the next question in the quiz. Sets isFinished to true if no more questions are
+   * available.
+   *
+   * @return the next Question, or null if the quiz is finished
+   */
+  public Question nextQuestion() {
+<span class="fc bfc" id="L120" title="All 2 branches covered.">    if (!iterator.hasNext()) {</span>
+<span class="fc" id="L121">      isFinished = true;</span>
+<span class="fc" id="L122">      return null;</span>
+    }
+<span class="fc" id="L124">    currentQuestion = iterator.next();</span>
+<span class="fc" id="L125">    return currentQuestion;</span>
+  }
+
+  /**
+   * Submits the user's answer for the current question. Updates the score if the answer is correct
+   * and sets isCorrect accordingly.
+   *
+   * @param optionId the UUID of the selected option
+   */
+  public void sumbitAnswer(UUID optionId) {
+<span class="fc bfc" id="L135" title="All 2 branches covered.">    if (optionId.equals(currentQuestion.getCorrectOptionId())) {</span>
+<span class="fc" id="L136">      score++;</span>
+<span class="fc" id="L137">      isCorrect = true;</span>
+    } else {
+<span class="fc" id="L139">      isCorrect = false;</span>
+    }
+<span class="fc" id="L141">  }</span>
+
+  /**
+   * Loads a quiz from the specified file using the provided loader. Resets the session state
+   * (score, currentQuiz, etc.) and initializes the question iterator. Automatically advances to the
+   * first question.
+   *
+   * @param loader the QuizIo implementation to use for loading
+   * @param filename the path to the quiz file
+   * @throws IOException if an error occurs while loading the file
+   */
+  public void loadQuiz(QuizIo loader, String filename) throws IOException {
+<span class="nc" id="L153">    Quiz quiz = loader.load(filename);</span>
+<span class="nc" id="L154">    setQuiz(quiz);</span>
+<span class="nc" id="L155">  }</span>
+
+  /**
+   * Set quiz to current quiz in session.
+   *
+   * @param quiz The quiz to use from now on
+   */
+  public void setQuiz(Quiz quiz) {
+<span class="fc" id="L163">    reset();</span>
+<span class="fc" id="L164">    this.currentQuiz = quiz;</span>
+<span class="fc" id="L165">    this.iterator = currentQuiz.iterator();</span>
+<span class="fc" id="L166">    this.totalQuestions = currentQuiz.getQuestions().size();</span>
+<span class="fc" id="L167">    nextQuestion();</span>
+<span class="fc" id="L168">  }</span>
+
+  /** Resets state of QuizSession. */
+  private void reset() {
+<span class="fc" id="L172">    score = 0;</span>
+<span class="fc" id="L173">    currentQuestion = null;</span>
+<span class="fc" id="L174">    totalQuestions = 0;</span>
+<span class="fc" id="L175">    isFinished = false;</span>
+<span class="fc" id="L176">  }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>
