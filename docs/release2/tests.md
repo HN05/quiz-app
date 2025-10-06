@@ -15,15 +15,23 @@ We prioritize high coverage in **core** (goal ≥ 80% lines / high branch covera
 Persistence/UI: somewhat lower acceptable, but all critical control-flow branches and error cases must be covered.
 
 ### Core
-* QuizSession.java 69%
+* QuizFactory.java 94%
+* QuizSession.java 93%
 * Question.java 88%
-* Option.jav 88%
+* Option.jav 100%
 * Quiz.java 100%
 
 ### Ui
+* CreateQuizController.java 72%
+* HomeController.java 16%
+* CreateQuizViewHelper.java 79%
+* Main.java 67%
+* FilePickerUtil.java 78%
+* QuizPlayerViewHelper.java 94%
+* QuizPlayerController.java 96%
 
 ### Persistance
-* QuizPersistence.java 72% test-coverage
+* QuizPersistence.java 100% test-coverage
 
 ### Where Tests Are Located
 - All tests are under `src/test/java` in each module.
