@@ -11,8 +11,9 @@ import persistence.QuizPersistence;
 
 /**
  * Controller for the home view of the quiz application. Handles user interactions for loading
- * existing quizzes and creating new ones. This class is responsible for managing the file selection
- * dialog for loading quizzes and transitioning between views using the Main class's setRoot method.
+ * existing quizzes and going to screen to create new ones. This class is responsible for managing
+ * the file selection dialog for loading quizzes and transitioning between views using the Main
+ * class's setRoot method.
  */
 public class HomeController implements Controller {
 
@@ -30,8 +31,7 @@ public class HomeController implements Controller {
 
   /**
    * Handles the event when the user clicks the load quiz button. Opens a file dialog to select a
-   * JSON quiz file, loads it into the quiz session, and navigates to the quiz player view. Error
-   * handling for IO exceptions is minimal and prints stack traces for now.
+   * JSON quiz file, loads it into the quiz session, and navigates to the quiz player view.
    */
   @FXML
   public void handleLoadQuiz() {
