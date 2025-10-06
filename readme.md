@@ -22,6 +22,7 @@
 - [Workflow](docs/release2/workflow.md)
 - [Workpractices](docs/release2/work-practices.md)
 - [Test coverage](docs/release2/tests.md)
+- [Persistence](docs/release2/persistence.md)
 
 ## How to run
 The app can be run with a shell script called `run.sh` on mac or linux or a bat file `run.bat` on windows.
