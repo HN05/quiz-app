@@ -9,14 +9,14 @@
 
 ### General
 - [Userstories](docs/userstories.md)
+- [AI-tools documentation](docs/ai-tools.md)
+
 
 ### Release 1
 - [readme](docs/release1/readme.md)
-- [AI-tools documentation](docs/release1/ai-tools.md)
 
 ### Release 2
-- [readme.md](docs/release2/readme.md)
-- [AI-tools documentation](docs/ai-tools.md)
+- [readme](docs/release2/readme.md)
 - [Teamwork](/docs/release2/teamwork.md)
 - [Code-quality](docs/release2/code-quality.md)
 - [Workflow](docs/release2/workflow.md)
