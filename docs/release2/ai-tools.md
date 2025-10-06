@@ -11,4 +11,6 @@ The reasing for using AI for commit 2 is that Thobias wanted to save time writin
    
 ### Jonas has used chat gpt 5 for these commits:  
 	1. c93e89966a1f03bc58f000731375d6252c4cfc46
-The reason for using AI for this commit is that Jonas and Sivert needed help finding the right spot for spotless in pom.xml
+	2. ca51ca8b82dd9fb476189e2175d2c61992ddf462
+The reason for using AI for commit 1 is that Jonas and Sivert needed help finding the right spot for spotless in pom.xml.
+The reason for using AI for commit 2 is that Jonas don't wanted to waste time writing @DisplayName for all tests, but instead check each after chat had written them. 
