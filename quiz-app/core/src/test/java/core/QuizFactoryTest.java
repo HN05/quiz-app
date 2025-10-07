@@ -15,8 +15,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-// every @DisplayNames is written by Chatgpt-5
-
+/** Tests the QuizFactory class, every @DisplayNames is written by Chatgpt-5. */
 public class QuizFactoryTest {
 
   private QuizFactory factory;
