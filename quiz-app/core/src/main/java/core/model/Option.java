@@ -28,10 +28,10 @@ public class Option implements Serializable {
   /**
    * Constructs an Option with the specified text and a random UUID.
    *
-   * @param optionString the text of the option
+   * @param text the text of the option
    */
-  public Option(String optionString) {
-    this(optionString, UUID.randomUUID());
+  public Option(String text) {
+    this(text, UUID.randomUUID());
   }
 
   /**
