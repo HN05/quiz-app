@@ -38,10 +38,10 @@ public class HomeController implements Controller {
     }
 
     String filePath = selectedFile.get().getPath();
-    QuizStorage loader = new FileQuizStorage();
+    QuizStorage storage = new FileQuizStorage();
 
     try {
-      session.loadQuiz(loader, filePath);
+      session.loadQuiz(storage, filePath);
     } catch (IOException e) {
       throw new RuntimeException("Failed to load quiz from file: " + filePath, e);
     }

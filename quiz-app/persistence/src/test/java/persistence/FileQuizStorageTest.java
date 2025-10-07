@@ -16,7 +16,7 @@ import java.util.UUID;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
-/** Tests for the QuizLoader class. */
+/** Tests for the FileQuizStorage class. */
 public class FileQuizStorageTest {
   @TempDir Path tempDir; // is removed automatically
   private final String tempFile = "temp_test.json";
@@ -56,8 +56,8 @@ public class FileQuizStorageTest {
     InputStream is = FileQuizStorageTest.class.getClassLoader().getResourceAsStream(testFile);
     assertNotNull(is, "questions.json must be in src/main/resources or src/test/resources");
 
-    FileQuizStorage loader = new FileQuizStorage();
-    Quiz loadedQuiz = loader.load(is);
+    FileQuizStorage storage = new FileQuizStorage();
+    Quiz loadedQuiz = storage.load(is);
 
     // Asserts based on questions.json structure
     assertEquals("Math Quiz", loadedQuiz.getName());

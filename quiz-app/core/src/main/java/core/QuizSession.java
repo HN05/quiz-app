@@ -141,7 +141,7 @@ public class QuizSession {
   }
 
   /**
-   * Loads a quiz from the specified file using the provided loader. Resets the session state
+   * Loads a quiz from the specified file using the provided storage. Resets the session state
    * (score, currentQuiz, etc.) and initializes the question iterator. Automatically advances to the
    * first question.
    *
