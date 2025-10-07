@@ -14,21 +14,21 @@ package "core.model" {
   }
 
   class Question {
-    -String question
+    -String questionText
     -UUID correctOptionId
     -Option[] options
-    +getQuestion(): String
+    +getQuestionText(): String
     +getOptions(): Option[]
     +getCorrectOption(): Option
     +getCorrectOptionId(): UUID
   }
 
   class Option {
-    -String optionString
+    -String text
     -UUID id
-    +Option(optionString: String)
-    +Option(optionString: String, id: UUID)
-    +getOptionString(): String
+    +Option(text: String)
+    +Option(text: String, id: UUID)
+    +getText(): String
     +getId(): UUID
   }
 }
@@ -47,7 +47,7 @@ package "core" {
     +createQuiz(name: String): Optional<Quiz>
   }
 
-  interface QuizIo {
+  interface QuizStorage {
     +save(quiz: Quiz, filename: String)
     +load(filename: String): Quiz
     +load(inputStream: InputStream): Quiz
@@ -63,7 +63,7 @@ package "core" {
     -boolean isCorrect
     -Iterator<Question> iterator
     +getInstance(): QuizSession
-    +loadQuiz(loader: QuizIo, filename: String)
+    +loadQuiz(loader: QuizStorage, filename: String)
     +setQuiz(quiz: Quiz)
     +nextQuestion(): Question
     +sumbitAnswer(optionId: UUID)
@@ -76,7 +76,7 @@ package "core" {
 }
 
 package "persistence" {
-  class QuizPersistence {
+  class FileQuizStorage {
     +save(quiz: Quiz, filename: String)
     +load(filename: String): Quiz
     +load(input: InputStream): Quiz
@@ -99,7 +99,7 @@ package "ui" {
   end note
 
   class HomeController {
-    -QuizSession context
+    -QuizSession session
     +handleLoadQuiz()
     +handleCreateQuiz()
   }
@@ -131,7 +131,7 @@ package "ui" {
   }
 
   class CreateQuizController {
-    -QuizFactory session
+    -QuizFactory factory
     -CreateQuizViewHelper viewHelper
     +initialize(location: URL, resources: ResourceBundle)
     +handleAddQuestion(event: ActionEvent)
@@ -160,9 +160,9 @@ Question "1" o-- "1..4" Option
 QuizFactory "1" o-- "*" Question
 
 QuizSession "1" o-- "0..1" Quiz
-QuizSession ..> QuizIo
+QuizSession ..> QuizStorage
 
-QuizPersistence ..|> QuizIo
+FileQuizStorage ..|> QuizStorage
 
 Controller <|.. HomeController
 Controller <|.. QuizPlayerController
@@ -171,7 +171,7 @@ Controller <|.. CreateQuizController
 Main --|> Application
 
 HomeController --> QuizSession
-HomeController ..> QuizPersistence
+HomeController ..> FileQuizStorage
 FilePickerUtil <.. HomeController
 
 QuizPlayerController --> QuizSession
@@ -180,6 +180,6 @@ QuizPlayerViewHelper "1" --* "1" QuizPlayerController
 CreateQuizController "1" *-- "1" QuizFactory
 CreateQuizViewHelper "1" --* "1" CreateQuizController
 FilePickerUtil <.. CreateQuizController
-CreateQuizController ..> QuizPersistence
+CreateQuizController ..> FileQuizStorage
 
 @enduml
