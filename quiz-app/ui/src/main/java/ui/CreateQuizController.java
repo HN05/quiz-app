@@ -17,7 +17,7 @@ import javafx.scene.control.ListView;
 import javafx.scene.control.RadioButton;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
-import persistence.FileQuizStore;
+import persistence.FileQuizStorage;
 
 /**
  * Controller for the CreateQuiz.fxml view, responsible for handling user interactions during quiz
@@ -34,7 +34,7 @@ import persistence.FileQuizStore;
  * @version 1.0
  * @see CreateQuizModule
  * @see CreateQuizViewHelper
- * @see persistence.FileQuizStore
+ * @see persistence.FileQuizStorage
  */
 public class CreateQuizController implements Controller, Initializable {
 
@@ -161,7 +161,7 @@ public class CreateQuizController implements Controller, Initializable {
   /**
    * Handles the "Save Quiz" button click. Validates the quiz name and ensures at least one question
    * exists, then prompts for a file location and saves the quiz as JSON using {@link
-   * FileQuizStore}. Shows success or error alerts accordingly.
+   * FileQuizStorage}. Shows success or error alerts accordingly.
    *
    * @param event the action event from the button click
    * @throws IOException if saving fails (e.g., file write error)
@@ -185,7 +185,7 @@ public class CreateQuizController implements Controller, Initializable {
     }
 
     String filePath = selectedFile.get().getPath();
-    FileQuizStore saver = new FileQuizStore();
+    FileQuizStorage saver = new FileQuizStorage();
 
     try {
       saver.save(quiz.get(), filePath);

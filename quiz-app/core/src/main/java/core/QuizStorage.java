@@ -8,7 +8,7 @@ import java.io.InputStream;
  * Interface for quiz input/output operations. Defines methods for saving and loading Quiz objects
  * to/from files or streams.
  */
-public interface QuizStore {
+public interface QuizStorage {
   /**
    * Saves a Quiz to a file with the specified filename.
    *

@@ -1,13 +1,13 @@
 package ui;
 
 import core.QuizSession;
-import core.QuizStore;
+import core.QuizStorage;
 import java.io.File;
 import java.io.IOException;
 import java.util.Optional;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
-import persistence.FileQuizStore;
+import persistence.FileQuizStorage;
 
 /**
  * Controller for the home view of the quiz application. Handles user interactions for loading
@@ -23,11 +23,8 @@ public class HomeController implements Controller {
    */
   @FXML private Button loadButton;
 
-  /**
-   * The singleton instance of the quiz session. Provides access to the application's quiz state and
-   * context.
-   */
-  private final QuizSession context = QuizSession.getInstance();
+  /** The singleton instance of the quiz session. Provides access to the application's quiz state */
+  private final QuizSession session = QuizSession.getInstance();
 
   /**
    * Handles the event when the user clicks the load quiz button. Opens a file dialog to select a
@@ -41,10 +38,10 @@ public class HomeController implements Controller {
     }
 
     String filePath = selectedFile.get().getPath();
-    QuizStore loader = new FileQuizStore();
+    QuizStorage loader = new FileQuizStorage();
 
     try {
-      context.loadQuiz(loader, filePath);
+      session.loadQuiz(loader, filePath);
     } catch (IOException e) {
       throw new RuntimeException("Failed to load quiz from file: " + filePath, e);
     }

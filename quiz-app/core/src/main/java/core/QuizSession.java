@@ -145,12 +145,12 @@ public class QuizSession {
    * (score, currentQuiz, etc.) and initializes the question iterator. Automatically advances to the
    * first question.
    *
-   * @param loader the QuizStore implementation to use for loading
+   * @param storage the QuizStore implementation to use for loading
    * @param filename the path to the quiz file
    * @throws IOException if an error occurs while loading the file
    */
-  public void loadQuiz(QuizStore loader, String filename) throws IOException {
-    Quiz quiz = loader.load(filename);
+  public void loadQuiz(QuizStorage storage, String filename) throws IOException {
+    Quiz quiz = storage.load(filename);
     setQuiz(quiz);
   }
 
