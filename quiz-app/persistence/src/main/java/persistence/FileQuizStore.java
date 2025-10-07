@@ -6,7 +6,6 @@ import core.model.Quiz;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
-import java.util.UUID;
 
 /** Handles loading and saving Quiz objects to/from JSON files. */
 public class FileQuizStore implements QuizStore {
@@ -21,17 +20,6 @@ public class FileQuizStore implements QuizStore {
    */
   public void save(Quiz quiz, String filename) throws IOException {
     mapper.writeValue(new File(filename), quiz);
-  }
-
-  /**
-   * Saves a Quiz to the default file "quiz.json".
-   *
-   * @param quiz the Quiz to save
-   * @throws IOException if an I/O error occurs
-   */
-  public void save(Quiz quiz) throws IOException {
-    String id = new UUID(16, 0).toString();
-    save(quiz, "quiz-" + id + ".json");
   }
 
   /**

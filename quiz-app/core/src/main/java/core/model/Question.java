@@ -71,6 +71,7 @@ public class Question implements Serializable {
    * @return an array of options
    */
   public Option[] getOptions() {
+
     return Arrays.copyOf(options, options.length);
   }
 

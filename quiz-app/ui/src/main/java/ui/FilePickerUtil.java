@@ -11,8 +11,7 @@ import javafx.stage.Window;
  * quiz-archive} directory (located at {@code <project-root>/quiz-archive}). Uses JavaFX FileChooser
  * dialogs, defaulting to the quiz-archive folder.
  *
- * <p>Note: Assumes the quiz-archive directory exists relative to the project root. If not, the
- * chooser falls back to the user's default directory.
+ * <p>Note: Assumes the quiz-archive directory exists relative to the project root.
  */
 public class FilePickerUtil {
   private FilePickerUtil() {}
@@ -28,7 +27,8 @@ public class FilePickerUtil {
    */
   private static FileChooser createFileChooser() {
     FileChooser chooser = new FileChooser();
-    chooser.setInitialDirectory(SAVE_DIR);
+    chooser.setInitialDirectory(
+        SAVE_DIR); // TODO: Will throw exception if quiz-archive is moved? Fix next release.
     chooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("JSON Files", "*.json"));
     return chooser;
   }

@@ -1,118 +1,185 @@
-@startuml quiz-model
-interface Iterable {
-    +next():Object
-    +hasNext():bool
-}
-class Quiz{
-    -String name
+@startuml quiz-model-v2
+skinparam packageStyle rectangle
+left to right direction
+interface Iterable
+
+package "core.model" {
+  class Quiz {
     -List<Question> questions
-    +getName():String
-    +iterator():Iterator<Question>
-    +getQuestions():List<Question>
-}
-class Question{
+    -String name
+    +Quiz(questions: List<Question>, name: String)
+    +getName(): String
+    +iterator(): Iterator<Question>
+    +getQuestions(): List<Question>
+  }
+
+  class Question {
     -String question
     -UUID correctOptionId
     -Option[] options
-    + getCorrectOption():Option
-    + getOptions():Option[]
-    + getQuestion():String
-}
-class Option{
+    +getQuestion(): String
+    +getOptions(): Option[]
+    +getCorrectOption(): Option
+    +getCorrectOptionId(): UUID
+  }
+
+  class Option {
     -String optionString
     -UUID id
-    +getOptionString():String
-    +getId():UUID
+    +Option(optionString: String)
+    +Option(optionString: String, id: UUID)
+    +getOptionString(): String
+    +getId(): UUID
+  }
 }
-class QuizSession{
+
+package "core" {
+  class QuizFactory {
+    -List<Question> questions
+    -int editingIndex
+    +getEditingIndex(): int
+    +setEditingIndex(newIndex: int)
+    +getCurrentQuestion(): Optional<Question>
+    +addQuestion(questionText: String, optionTexts: String[], correctIndex: int)
+    +resetEditing()
+    +removeCurrentQuestion()
+    +forEachQuestion(consumer: Consumer<Question>)
+    +createQuiz(name: String): Optional<Quiz>
+  }
+
+  interface QuizIo {
+    +save(quiz: Quiz, filename: String)
+    +load(filename: String): Quiz
+    +load(inputStream: InputStream): Quiz
+  }
+
+  class QuizSession <<Singleton>> {
+    -static QuizSession instance
     -Quiz currentQuiz
-    -QuizSession()
-    +getInstance():QuizSession
-    +getCurrentQuestion():Question
+    -Question currentQuestion
+    -int score
+    -int totalQuestions
+    -boolean isFinished
+    -boolean isCorrect
+    -Iterator<Question> iterator
+    +getInstance(): QuizSession
+    +loadQuiz(loader: QuizIo, filename: String)
+    +setQuiz(quiz: Quiz)
+    +nextQuestion(): Question
+    +sumbitAnswer(optionId: UUID)
+    +getCurrentQuestion(): Question
+    +getScore(): int
+    +getTotalQuestions(): int
+    +isFinished(): boolean
+    +isCorrect(): boolean
+  }
 }
-interface QuizStore{}
-class FileQuizStore{
-    + save(Quiz quiz, String filename)
-    + save(Quiz quiz)
-    + load() : Quiz 
+
+package "persistence" {
+  class QuizPersistence {
+    +save(quiz: Quiz, filename: String)
+    +load(filename: String): Quiz
+    +load(input: InputStream): Quiz
+  }
 }
-interface Controller{}
-class HomeController{
-    -Button loadButton
-    -QuizSession context {readOnly}
-    -getFile():File
+
+package "ui" {
+  interface Controller
+
+  class Main {
+    +getController(): Controller
+    +getScene(): Scene
+    +start(stage: Stage)
+    +loadHome()
+    +setRoot(fxml: String)
+    +main(args: String[])
+  }
+  note right of Main
+    All controllers use Main's setRoot to navigate
+  end note
+
+  class HomeController {
+    -QuizSession context
     +handleLoadQuiz()
-    
-}
-class QuizPlayerController{
-    -Label questionLabel1
-    -Label feedBackLabel1
-    -Button answer1
-    -Button answer2
-    -Button answer3
-    -Button answer4
-    -Button nextButton
-    -QuizSession session : {readOnly}
-    -QuizPLa viewRenderer
+    +handleCreateQuiz()
+  }
+
+  class FilePickerUtil {
+    -static String USER_DIR
+    -static File SAVE_DIR
+    -static FileChooser createFileChooser()
+    +getQuizFile(window: Window): Optional<File>
+    +createQuizFile(window: Window): Optional<File>
+  }
+
+  class QuizPlayerController {
+    -QuizSession session
+    -QuizPlayerViewHelper viewHelper
     -boolean answered
-    +initialize(URL location, ResourceBundle resources)
-    +handleAnswer(ActionEvent event)
-    +handleNext(ActionEvent event)
+    +initialize(location: URL, resources: ResourceBundle)
+    +handleAnswer(event: ActionEvent)
+    +handleNext(event: ActionEvent)
     -render()
+  }
 
-}
-class QuizPLayerViewHelper{
-    -List<Button> answerButtons
-    -Label QuestionLabel
-    -Label feedBackLabel
-    -Button nextButton
-    +renderAnswerButtons(Option[] options, boolean answered)
-    +renderFinished(int score, int total)
-    +renderFeedbacklabel(boolean answered, boolean isCorrect)
-    +renderQuestionLabel(Question question)
-    +renderNextButton(boolean answered)
-}
-class QuizFactory{}
-class CreateQuizController{
+  class QuizPlayerViewHelper {
+    +renderAnswerButtons(options: Option[], answered: boolean)
+    +renderFeedbackLabel(answered: boolean, isCorrect: boolean)
+    +renderQuestionLabel(question: Question)
+    +renderNextButton(answered: boolean)
+    +renderFinished(score: int, total: int)
+  }
+
+  class CreateQuizController {
     -QuizFactory session
-    +initialize(URL location, ResorceBundle resources)
-    +addQuestion(ActionEvent event)
-    +handleRemoveQuestion(ActionEvent event)
-    +handleSaveQuiz(ActionEvent event)
-    +handleBack(ActionEvent event)
+    -CreateQuizViewHelper viewHelper
+    +initialize(location: URL, resources: ResourceBundle)
+    +handleAddQuestion(event: ActionEvent)
+    +handleRemoveQuestion(event: ActionEvent)
+    +handleSaveQuiz(event: ActionEvent)
+    +handleBack(event: ActionEvent)
+    -editingIndexChanged(noneSelected: boolean)
+    -clearEditingMode()
+    -updateListView()
+  }
+
+  class CreateQuizViewHelper {
+    +clearFields()
+    +getCorrectIndex(): int
+    +getOptionTexts(): String[]
+    +loadQuestion(question: Question)
+    +clearEditingMode()
+    +showAlert(type: AlertType, title: String, content: String)
+  }
 }
 
-' QuizSession o-- FileQuizStore : 1..1
+Quiz ..|> Iterable
+Quiz "1" o-- "*" Question
+Question "1" o-- "1..4" Option
+
+QuizFactory "1" o-- "*" Question
+
+QuizSession "1" o-- "0..1" Quiz
+QuizSession ..> QuizIo
+
+QuizPersistence ..|> QuizIo
+
 Controller <|.. HomeController
 Controller <|.. QuizPlayerController
 Controller <|.. CreateQuizController
-CreateQuizController o-- FileQuizStore : 0..1
-HomeController *-- QuizSession : 1..1
-QuizPlayerController *-- QuizSession : 1..1
-QuizPlayerController *-- QuizPLayerViewHelper : 1..1
-Quiz o-- Question : 1..*
-Iterable <|.. Quiz : Implements Iterable<Question>
-Option --o Question : 0..4
-QuizStore <|.. FileQuizStore : Implements QuizStore
-QuizSession o-- Quiz : 0..1
-QuizFactory --* CreateQuizController: 1..1
 
-package ui{
-    interface Controller
-    class QuizPlayerController
-    class HomeController
-    class CreateQuizController
-    class QuizPLayerViewHelper
-}
-package core{
-    interface QuizStore
-    class QuizSession
-    class QuizFactory
-    class Quiz
-    class Question
-    class Option
-}
-package persistence{
-    class FileQuizStore
-}
+Main --|> Application
+
+HomeController --> QuizSession
+HomeController ..> QuizPersistence
+FilePickerUtil <.. HomeController
+
+QuizPlayerController --> QuizSession
+QuizPlayerViewHelper "1" --* "1" QuizPlayerController
+
+CreateQuizController "1" *-- "1" QuizFactory
+CreateQuizViewHelper "1" --* "1" CreateQuizController
+FilePickerUtil <.. CreateQuizController
+CreateQuizController ..> QuizPersistence
+
 @enduml

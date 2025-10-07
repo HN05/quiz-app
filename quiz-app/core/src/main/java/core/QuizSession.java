@@ -150,15 +150,8 @@ public class QuizSession {
    * @throws IOException if an error occurs while loading the file
    */
   public void loadQuiz(QuizStore loader, String filename) throws IOException {
-    score = 0;
-    currentQuiz = null;
-    totalQuestions = 0;
-
-    currentQuiz = loader.load(filename);
-    isFinished = false;
-    totalQuestions = currentQuiz.getQuestions().size();
-    iterator = currentQuiz.iterator();
-    nextQuestion();
+    Quiz quiz = loader.load(filename);
+    setQuiz(quiz);
   }
 
   /**
@@ -167,8 +160,18 @@ public class QuizSession {
    * @param quiz The quiz to use from now on
    */
   public void setQuiz(Quiz quiz) {
+    reset();
     this.currentQuiz = quiz;
     this.iterator = currentQuiz.iterator();
     this.totalQuestions = currentQuiz.getQuestions().size();
+    nextQuestion();
+  }
+
+  /** Resets state of QuizSession. */
+  private void reset() {
+    score = 0;
+    currentQuestion = null;
+    totalQuestions = 0;
+    isFinished = false;
   }
 }

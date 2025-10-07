@@ -37,6 +37,12 @@
             <artifactId>junit-jupiter-params</artifactId>
             <scope>test</scope>
         </dependency>
+        <dependency>
+            <groupId>org.mockito</groupId>
+            <artifactId>mockito-core</artifactId>
+            <version>5.14.2</version>
+            <scope>test</scope>
+        </dependency>
     </dependencies>
 
     <dependencyManagement>
@@ -99,6 +105,11 @@
                 <artifactId>quiz-persistence</artifactId>
                 <version>${project.version}</version>
             </dependency>
+            <dependency>
+                <groupId>it1901</groupId>
+                <artifactId>quiz-ui</artifactId>
+                <version>${project.version}</version>
+            </dependency>
         </dependencies>
     </dependencyManagement>
 
@@ -128,6 +139,8 @@
                         <skipTests>${skipTests}</skipTests>
                     </configuration>
                 </plugin>
+
+                <!-- Used Chatgpt-5 for finding right spot for spotless plugin -->
                 <plugin>
                     <groupId>com.diffplug.spotless</groupId>
                     <artifactId>spotless-maven-plugin</artifactId>
@@ -139,16 +152,19 @@
                             </googleJavaFormat>
                         </java>
                     </configuration>
+
                     <executions>
                         <execution>
-                            <id>spotless-apply</id>
+                            <id>spotless-check</id>
                             <phase>validate</phase>
                             <goals>
-                                <goal>apply</goal>
+                                <goal>check</goal>
                             </goals>
                         </execution>
                     </executions>
+
                 </plugin>
+                <!-- End Chatgpt-5 -->
                 <!-- Run the checkstyle code quality tool -->
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
@@ -201,33 +217,17 @@
                         </execution>
                     </executions>
                 </plugin>
-                <!-- Configure jacoco code coverage -->
                 <plugin>
                     <groupId>org.jacoco</groupId>
                     <artifactId>jacoco-maven-plugin</artifactId>
                     <version>0.8.13</version>
                     <executions>
-                        <!-- Agent + modulrapporter (fra steg 1) -->
+
+                        <!-- Agent + modulrapporter -->
+
                         <execution>
-                            <id>jacoco-prepare-agent</id>
                             <goals>
                                 <goal>prepare-agent</goal>
-                            </goals>
-                        </execution>
-                        <execution>
-                            <id>jacoco-report</id>
-                            <phase>verify</phase>
-                            <goals>
-                                <goal>report</goal>
-                            </goals>
-                        </execution>
-
-                        <!-- Aggregate report on root -->
-                        <execution>
-                            <id>jacoco-report-aggregate</id>
-                            <phase>verify</phase>
-                            <goals>
-                                <goal>report-aggregate</goal>
                             </goals>
                         </execution>
                     </executions>
@@ -250,10 +250,14 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-checkstyle-plugin</artifactId>
             </plugin>
+
+            <!-- Used Chatgpt-5 for finding right spot for spotless plugin -->
             <plugin>
                 <groupId>com.diffplug.spotless</groupId>
                 <artifactId>spotless-maven-plugin</artifactId>
             </plugin>
+            <!-- End Chatgpt-5 -->
+             
             <plugin>
                 <groupId>com.github.spotbugs</groupId>
                 <artifactId>spotbugs-maven-plugin</artifactId>
@@ -269,5 +273,6 @@
         <module>core</module>
         <module>persistence</module>
         <module>ui</module>
+        <module>report-aggregate</module>
     </modules>
 </project>

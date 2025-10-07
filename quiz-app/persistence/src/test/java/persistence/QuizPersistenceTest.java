@@ -7,18 +7,20 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import core.model.Option;
 import core.model.Question;
 import core.model.Quiz;
-import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 /** Tests for the QuizLoader class. */
-public class FileQuizStoreTest {
-  private final String testFile = "test_quiz.json";
-  private final String questionsFile = "quiz.json";
+public class QuizPersistenceTest {
+  @TempDir Path tempDir; // is removed automatically
+  private final String tempFile = "temp_test.json";
+  private final String testFile = "test.json";
 
   @Test
   void saveAndLoadTest() throws IOException {
@@ -33,27 +35,25 @@ public class FileQuizStoreTest {
     Quiz originalQuiz = new Quiz(questions, "My Quiz");
 
     // Save
-    FileQuizStore loader = new FileQuizStore();
-    loader.save(originalQuiz, testFile);
+    QuizPersistence loader = new QuizPersistence();
+    String filePath = tempDir.resolve(tempFile).toString();
+    loader.save(originalQuiz, filePath);
 
     // Load
-    Quiz loadedQuiz = loader.load(testFile);
+    Quiz loadedQuiz = loader.load(filePath);
 
     // Assert equality
     assertEquals(originalQuiz.getName(), loadedQuiz.getName());
     assertEquals(1, loadedQuiz.getQuestions().size());
     Question loadedQ = loadedQuiz.getQuestions().get(0);
-    assertEquals("2 + 2 = ?", loadedQ.getQuestionText());
-    assertEquals("4", loadedQ.getCorrectOption().getText());
-
-    // Cleanup
-    new File(testFile).delete();
+    assertEquals("2 + 2 = ?", loadedQ.getQuestion());
+    assertEquals("4", loadedQ.getCorrectOption().getOptionString());
   }
 
   @Test
   void loadFromQuestionsFileTest() throws IOException {
     // Load from classpath resource
-    InputStream is = FileQuizStoreTest.class.getClassLoader().getResourceAsStream(questionsFile);
+    InputStream is = QuizPersistenceTest.class.getClassLoader().getResourceAsStream(testFile);
     assertNotNull(is, "questions.json must be in src/main/resources or src/test/resources");
 
     FileQuizStore loader = new FileQuizStore();

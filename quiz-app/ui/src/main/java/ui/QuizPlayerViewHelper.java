@@ -34,7 +34,7 @@ public class QuizPlayerViewHelper {
    */
   @SuppressFBWarnings(
       value = "EI_EXPOSE_REP2",
-      justification = "JavaFX controls are intentionally shared, renderer mutates them by design")
+      justification = "JavaFX controls are intentionally shared, viewhelper mutates them by design")
   public QuizPlayerViewHelper(
       List<Button> answerButtons, Label questionLabel, Label feedbackLabel, Button nextButton) {
     this.answerButtons = answerButtons;
