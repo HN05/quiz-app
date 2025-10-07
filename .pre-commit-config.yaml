@@ -1,0 +1,15 @@
+repos:
+-   repo: local
+    hooks:
+    -   id: autoformat
+        name: Auto format with spotless
+        entry: python format.py # Use python since it is cross platform
+        language: system
+-   repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    # Useful tools to prevent unnecessary diffs, blobs and such
+    hooks:
+    -   id: trailing-whitespace
+    -   id: end-of-file-fixer
+    -   id: check-added-large-files
+    -   id: no-commit-to-branch # Prevent committing to main
