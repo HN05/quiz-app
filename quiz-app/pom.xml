@@ -11,6 +11,7 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.compiler.release>23</maven.compiler.release>
         <skipTests>false</skipTests>
+        <mockito.version>5.14.2</mockito.version>
     </properties>
     <!-- For shared dependencies across modules -->
     <dependencies>
@@ -100,7 +101,7 @@
             <dependency>
                 <groupId>org.mockito</groupId>
                 <artifactId>mockito-core</artifactId>
-                <version>5.14.2</version>
+                <version>${mockito.version}</version>
             </dependency>
             <!-- Dynamically updates -->
             <dependency>
