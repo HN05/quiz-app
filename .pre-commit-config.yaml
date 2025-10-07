@@ -3,7 +3,7 @@ repos:
     hooks:
     -   id: autoformat
         name: Auto format with spotless
-        entry: python format.py # Use python since it is cross platform
+        entry: python autoformat.py # Use python since it is cross platform
         language: system
 -   repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
