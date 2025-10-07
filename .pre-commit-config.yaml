@@ -1,3 +1,4 @@
+default_install_hook_types: [pre-commit, pre-push]
 repos:
 -   repo: local
     hooks:
@@ -5,6 +6,12 @@ repos:
         name: Auto format with spotless
         entry: python autoformat.py # Use python since it is cross platform
         language: system
+    -   id: verify-code
+        name: Verify project formatting and tests
+        entry: python verify.py
+        language: system
+        stages: [pre-push]
+
 -   repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
     # Useful tools to prevent unnecessary diffs, blobs and such

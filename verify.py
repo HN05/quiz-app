@@ -20,3 +20,5 @@ if "[WARN]" in result.stdout:
         if line.startswith("[WARN]"):
             print(line)
     exit(1)
+
+subprocess.run(["mvn", "clean", "verify"], check=True)
