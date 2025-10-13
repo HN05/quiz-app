@@ -6,6 +6,7 @@ repos:
         name: Auto format with spotless
         entry: python autoformat.py # Use python since it is cross platform
         language: system
+        stages: [pre-commit]
     -   id: verify-code
         name: Verify project formatting and tests
         entry: python verify.py
