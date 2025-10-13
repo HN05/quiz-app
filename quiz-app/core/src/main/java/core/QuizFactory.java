@@ -62,14 +62,30 @@ public class QuizFactory {
    * options. Generates UUIDs for options automatically.
    *
    * @param questionText the text of the question
-   * @param optionTexts array of 4 option texts
+   * @param optionTexts array of 2-4 option texts
    * @param correctIndex the index (0-3) of the correct option
    */
   public void addQuestion(String questionText, String[] optionTexts, int correctIndex) {
+    Objects.requireNonNull(questionText);
+    Objects.requireNonNull(optionTexts);
+
+    if (questionText.isEmpty()) {
+      throw new IllegalArgumentException("Question text can't be empty");
+    }
+
+    if (correctIndex < 0 || correctIndex >= optionTexts.length) {
+      throw new IllegalArgumentException("correctIndex is out of range");
+    }
+
     // Create options with IDs
-    Option[] options = new Option[4];
-    for (int i = 0; i < 4; i++) {
-      options[i] = new Option(optionTexts[i]);
+    Option[] options = new Option[optionTexts.length];
+    for (int i = 0; i < optionTexts.length; i++) {
+      String optionText = optionTexts[i];
+      Objects.requireNonNull(optionText);
+      if (optionText.isEmpty()) {
+        throw new IllegalArgumentException("One option has an empty text");
+      }
+      options[i] = new Option(optionText);
     }
     UUID correctId = options[correctIndex].getId();
     addQuestion(new Question(questionText, correctId, options));
@@ -82,6 +98,7 @@ public class QuizFactory {
    * @param newQuestion the Question to add or update
    */
   private void addQuestion(Question newQuestion) {
+    Objects.requireNonNull(newQuestion);
     if (editingIndex >= 0) {
       questions.set(editingIndex, newQuestion);
     } else {
@@ -111,9 +128,8 @@ public class QuizFactory {
    * @param consumer the Consumer to apply to each Question
    */
   public void forEachQuestion(Consumer<Question> consumer) {
-    for (var question : questions) {
-      consumer.accept(question);
-    }
+    Objects.requireNonNull(consumer);
+    questions.stream().forEach(consumer);
   }
 
   /**
@@ -125,6 +141,9 @@ public class QuizFactory {
    */
   public Optional<Quiz> createQuiz(String name) {
     Objects.requireNonNull(name);
+    if (name.isEmpty()) {
+      throw new IllegalArgumentException("Quiz name can't be empty");
+    }
     if (questions.size() == 0) {
       return Optional.empty();
     } else {

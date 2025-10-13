@@ -21,8 +21,15 @@ public class Quiz implements Iterable<Question>, Serializable {
   @JsonCreator
   public Quiz(
       @JsonProperty("questions") List<Question> questions, @JsonProperty("name") String name) {
+
     Objects.requireNonNull(questions);
     Objects.requireNonNull(name);
+    questions.stream().forEach(Objects::requireNonNull);
+
+    if (name.isEmpty()) {
+      throw new IllegalArgumentException("Quiz name can't be empty");
+    }
+
     this.questions = List.copyOf(questions);
     this.name = name;
   }
