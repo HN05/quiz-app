@@ -56,6 +56,7 @@ public class HomeController implements Controller {
     }
   }
 
+  // <Grok 4>
   /**
    * Handles the event when the user clicks the create quiz button. Navigates to the create quiz
    * view. Error handling for IO exceptions prints stack traces for now.
@@ -68,4 +69,5 @@ public class HomeController implements Controller {
       throw new RuntimeException("Failed to navigate to create quiz view", e);
     }
   }
+  // <\Grok 4>
 }
