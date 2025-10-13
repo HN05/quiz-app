@@ -12,6 +12,7 @@ repos:
         entry: python verify.py
         language: system
         stages: [pre-push]
+        require_serial: true # Very important
 
 -   repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
