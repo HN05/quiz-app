@@ -14,6 +14,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 /** Test for the QuizSession class. */
@@ -100,5 +101,22 @@ public class QuizSessionTest {
     Question fourthQ = session.nextQuestion();
     assertNull(fourthQ);
     assertTrue(session.isFinished());
+  }
+
+  @Test
+  @DisplayName("TestCalculateScoreIncrement")
+  void TestCalculateScoreIncrement() {
+
+    var result = session.CalculateScoreIncrement(0L, 1000L);
+    assertEquals(result, 100);
+
+    result = session.CalculateScoreIncrement(0L, 10000L);
+    assertEquals(result, 100);
+
+    result = session.CalculateScoreIncrement(0L, 20000L);
+    assertEquals(result, 90);
+
+    result = session.CalculateScoreIncrement(5000L, 60000L);
+    assertEquals(result, 55);
   }
 }

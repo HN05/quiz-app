@@ -29,7 +29,7 @@ public class QuizSession {
   private Question currentQuestion;
 
   /** The user's current score. Incremented for each correct answer. */
-  private int score = 0;
+  private float score = 0;
 
   /** The total number of questions in the current quiz. */
   private int totalQuestions = 0;
@@ -39,6 +39,12 @@ public class QuizSession {
 
   /** Indicates whether the last submitted answer was correct. */
   private boolean isCorrect = false;
+
+  /** Points received per question */
+  private final int pointsPerQuestion = 100;
+
+  private long startTimeMillis;
+  private long endTimeMillis;
 
   /**
    * Iterator over the questions in the current quiz. Used for sequential navigation through
@@ -71,7 +77,7 @@ public class QuizSession {
    * @return the user's score
    */
   public int getScore() {
-    return score;
+    return (int) score;
   }
 
   /**
@@ -122,6 +128,7 @@ public class QuizSession {
       return null;
     }
     currentQuestion = iterator.next();
+    startTimeMillis = System.currentTimeMillis();
     return currentQuestion;
   }
 
@@ -133,7 +140,8 @@ public class QuizSession {
    */
   public void sumbitAnswer(UUID optionId) {
     if (optionId.equals(currentQuestion.getCorrectOptionId())) {
-      score++;
+      endTimeMillis = System.currentTimeMillis();
+      score += CalculateScoreIncrement(startTimeMillis, endTimeMillis);
       isCorrect = true;
     } else {
       isCorrect = false;
@@ -173,5 +181,23 @@ public class QuizSession {
     currentQuestion = null;
     totalQuestions = 0;
     isFinished = false;
+  }
+
+  protected float CalculateScoreIncrement(long start, long end) {
+    float durationSeconds = (end - start) / 1000f;
+    System.out.println(durationSeconds);
+    if (durationSeconds < 5) {
+      return pointsPerQuestion + 1000;
+    }
+    if (durationSeconds > 100) {
+      return 1;
+    }
+
+    return LinearFunc(durationSeconds);
+  }
+
+  private float LinearFunc(float x) {
+
+    return (long) Math.floor(-x + 110);
   }
 }

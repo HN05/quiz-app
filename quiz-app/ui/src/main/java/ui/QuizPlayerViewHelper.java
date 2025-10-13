@@ -77,8 +77,8 @@ public class QuizPlayerViewHelper {
    * @param score the user's score
    * @param total the total number of questions
    */
-  public void renderFinished(int score, int total) {
-    questionLabel.setText("Quiz completed! You got " + score + "/" + total);
+  public void renderFinished(float score, int total) {
+    questionLabel.setText("Quiz completed! You got " + (int) score + "/" + total * 100);
     for (var button : answerButtons) {
       button.setDisable(true);
     }
