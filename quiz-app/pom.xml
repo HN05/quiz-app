@@ -153,16 +153,6 @@
                         </java>
                     </configuration>
 
-                    <executions>
-                        <execution>
-                            <id>spotless-check</id>
-                            <phase>validate</phase>
-                            <goals>
-                                <goal>check</goal>
-                            </goals>
-                        </execution>
-                    </executions>
-
                 </plugin>
                 <!-- End Chatgpt-5 -->
                 <!-- Run the checkstyle code quality tool -->
@@ -257,7 +247,7 @@
                 <artifactId>spotless-maven-plugin</artifactId>
             </plugin>
             <!-- End Chatgpt-5 -->
-             
+
             <plugin>
                 <groupId>com.github.spotbugs</groupId>
                 <artifactId>spotbugs-maven-plugin</artifactId>

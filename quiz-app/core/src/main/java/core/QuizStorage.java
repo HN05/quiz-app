@@ -1,16 +1,14 @@
-package persistence;
+package core;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-import core.QuizIo;
 import core.model.Quiz;
-import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 
-/** Handles loading and saving Quiz objects to/from JSON files. */
-public class QuizPersistence implements QuizIo {
-  private final ObjectMapper mapper = new ObjectMapper();
-
+/**
+ * Interface for quiz input/output operations. Defines methods for saving and loading Quiz objects
+ * to/from files or streams.
+ */
+public interface QuizStorage {
   /**
    * Saves a Quiz to a file with the specified filename.
    *
@@ -18,9 +16,7 @@ public class QuizPersistence implements QuizIo {
    * @param filename the name of the file to save to
    * @throws IOException if an I/O error occurs
    */
-  public void save(Quiz quiz, String filename) throws IOException {
-    mapper.writeValue(new File(filename), quiz);
-  }
+  void save(Quiz quiz, String filename) throws IOException;
 
   /**
    * Loads a Quiz from a file with the specified filename.
@@ -29,9 +25,7 @@ public class QuizPersistence implements QuizIo {
    * @return the loaded Quiz
    * @throws IOException if an I/O error occurs
    */
-  public Quiz load(String filename) throws IOException {
-    return mapper.readValue(new File(filename), Quiz.class);
-  }
+  Quiz load(String filename) throws IOException;
 
   /**
    * Loads a Quiz from an InputStream.
@@ -40,7 +34,5 @@ public class QuizPersistence implements QuizIo {
    * @return the loaded Quiz
    * @throws IOException if an I/O error occurs
    */
-  public Quiz load(InputStream inputStream) throws IOException {
-    return mapper.readValue(inputStream, Quiz.class);
-  }
+  Quiz load(InputStream inputStream) throws IOException;
 }

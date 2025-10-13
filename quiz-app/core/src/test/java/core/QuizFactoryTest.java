@@ -32,7 +32,7 @@ public class QuizFactoryTest {
 
     factory.setEditingIndex(1);
     Question current = factory.getCurrentQuestion().orElseThrow();
-    assertEquals("What letter is second in alphabet?", current.getQuestion());
+    assertEquals("What letter is second in alphabet?", current.getQuestionText());
   }
 
   @Test
@@ -47,8 +47,8 @@ public class QuizFactoryTest {
     assertEquals(3, questions.size());
 
     Question current = questions.get(1);
-    assertEquals("What letter is second in alphabet?", current.getQuestion());
-    assertEquals("B", current.getCorrectOption().getOptionString());
+    assertEquals("What letter is second in alphabet?", current.getQuestionText());
+    assertEquals("B", current.getCorrectOption().getText());
   }
 
   @Test
@@ -93,7 +93,7 @@ public class QuizFactoryTest {
     factory.forEachQuestion(visited::add);
 
     assertEquals(2, visited.size());
-    assertEquals("First", visited.get(0).getQuestion());
-    assertEquals("Second", visited.get(1).getQuestion());
+    assertEquals("First", visited.get(0).getQuestionText());
+    assertEquals("Second", visited.get(1).getQuestionText());
   }
 }

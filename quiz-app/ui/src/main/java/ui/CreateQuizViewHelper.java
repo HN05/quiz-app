@@ -132,7 +132,7 @@ public class CreateQuizViewHelper {
     for (int i = 0; i < opts.length; i++) {
       Option opt = opts[i];
       var field = options.get(i);
-      field.setText(opt.getOptionString());
+      field.setText(opt.getText());
 
       if (opt.getId().equals(correctId)) {
         toggleGroup.selectToggle(correctOptionButtons.get(i));
