@@ -2,7 +2,8 @@
 
 ## Planning & Coordination
 
-During the period leading up to Deliverable 2, we planned our work with a longer session every Monday. This gave us a shared direction for the week and clarified dependencies. Along the way, we worked almost always together (co-working as a group), which enabled quick clarifications and fewer misunderstandings. We used issues and the issue board actively to break tasks down, distribute responsibility, and make progress visible. Slack was our main channel for ongoing coordination, and we gradually became better at commenting on each other’s pull requests — which improved both quality and shared understanding.
+During the period leading up to Deliverable 2, we planned our work with a longer session every Monday. This gave us a shared direction for the week and clarified dependencies. Along the way, we worked almost always together (co-working as a group), which enabled quick clarifications and fewer misunderstandings. Since not everyone could always attend the scheduled meetings, some development tasks were completed individually from home rather than through pair programming.
+We used issues and the issue board actively to break tasks down, distribute responsibility, and make progress visible. Slack was our main channel for ongoing coordination, and we gradually became better at commenting on each other’s pull requests — which improved both quality and shared understanding.
 
 ## What Worked — and What Didn’t
 
