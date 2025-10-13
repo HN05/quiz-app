@@ -20,6 +20,7 @@ import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import persistence.QuizPersistence;
 
+// <Grok 4>
 /**
  * Controller for the CreateQuiz.fxml view, responsible for handling user interactions during quiz
  * creation. It manages the addition, editing, removal, and saving of questions within a quiz,
@@ -37,6 +38,7 @@ import persistence.QuizPersistence;
  * @see CreateQuizViewHelper
  * @see persistence.QuizPersistence
  */
+// <\Grok 4>
 public class CreateQuizController implements Controller, Initializable {
 
   @FXML private TextField quizNameField;
@@ -57,6 +59,7 @@ public class CreateQuizController implements Controller, Initializable {
   private CreateQuizViewHelper viewHelper;
   private QuizFactory session;
 
+  // <Grok 4>
   /**
    * Initializes the controller after FXML injection. Sets default values, configures the view
    * logic, creates a new session, and adds a listener for list selection changes to toggle editing
@@ -65,6 +68,7 @@ public class CreateQuizController implements Controller, Initializable {
    * @param location (unused) the location used to resolve relative paths for the root object
    * @param resources (unused) the resources used to localize the root object
    */
+  // <\Grok 4>
   @Override
   public void initialize(URL location, ResourceBundle resources) {
     quizNameField.setText("Untitled Quiz");
@@ -81,6 +85,7 @@ public class CreateQuizController implements Controller, Initializable {
         .addListener((unused1, unused2, newValue) -> editingIndexChanged(newValue == null));
   }
 
+  // <Grok 4>
   /**
    * Handles changes in the selected question in the list view. Clears editing mode if no item is
    * selected; otherwise, loads the selected question into the UI fields and enables update/remove
@@ -88,6 +93,7 @@ public class CreateQuizController implements Controller, Initializable {
    *
    * @param noneSelected true if no question is selected, false otherwise
    */
+  // <\Grok 4>
   private void editingIndexChanged(boolean noneSelected) {
     if (noneSelected) {
       clearEditingMode();
@@ -106,6 +112,7 @@ public class CreateQuizController implements Controller, Initializable {
     removeButton.setVisible(true);
   }
 
+  // <Grok 4>
   /**
    * Handles the "Add Question" or "Update Question" button click. Validates the question text and
    * options (at least two non-empty), determines the correct answer, adds or updates the question
@@ -113,6 +120,7 @@ public class CreateQuizController implements Controller, Initializable {
    *
    * @param event the action event from the button click
    */
+  // <\Grok 4>
   @FXML
   public void handleAddQuestion(ActionEvent event) {
     String questionText = questionTextArea.getText().trim();
@@ -145,12 +153,14 @@ public class CreateQuizController implements Controller, Initializable {
     questionsList.getSelectionModel().clearSelection();
   }
 
+  // <Grok 4>
   /**
    * Handles the "Remove Question" button click. Removes the currently selected question from the
    * session, refreshes the list, and clears the editing mode.
    *
    * @param event the action event from the button click
    */
+  // <Grok 4>
   @FXML
   public void handleRemoveQuestion(ActionEvent event) {
     session.removeCurrentQuestion();
@@ -159,6 +169,7 @@ public class CreateQuizController implements Controller, Initializable {
     questionsList.getSelectionModel().clearSelection();
   }
 
+  // <Grok 4>
   /**
    * Handles the "Save Quiz" button click. Validates the quiz name and ensures at least one question
    * exists, then prompts for a file location and saves the quiz as JSON using {@link
@@ -167,6 +178,7 @@ public class CreateQuizController implements Controller, Initializable {
    * @param event the action event from the button click
    * @throws IOException if saving fails (e.g., file write error)
    */
+  // <\Grok 4>
   @FXML
   public void handleSaveQuiz(ActionEvent event) {
 
@@ -200,6 +212,7 @@ public class CreateQuizController implements Controller, Initializable {
     handleBack(null);
   }
 
+  // <Grok 4>
   /**
    * Handles the "Back" button click (or programmatic navigation). Loads the Home.fxml view,
    * replacing the current root.
@@ -207,6 +220,7 @@ public class CreateQuizController implements Controller, Initializable {
    * @param event the action event from the button click (nullable for programmatic calls)
    * @throws IOException if loading the FXML fails
    */
+  // <\Grok 4>
   @FXML
   public void handleBack(ActionEvent event) {
     try {
@@ -216,10 +230,12 @@ public class CreateQuizController implements Controller, Initializable {
     }
   }
 
+  // <Grok 4>
   /**
    * Clears the editing mode by resetting the session, clearing UI fields, and resetting the add
    * button text.
    */
+  // <\Grok 4>
   private void clearEditingMode() {
     session.resetEditing();
     viewHelper.clearEditingMode();
@@ -227,10 +243,12 @@ public class CreateQuizController implements Controller, Initializable {
     viewHelper.clearFields();
   }
 
+  // <Grok 4>
   /**
    * Updates the questions list view by clearing it and repopulating with current questions from the
    * session.
    */
+  // <\Grok 4>
   private void updateListView() {
     questionsList.getItems().clear();
     session.forEachQuestion(

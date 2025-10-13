@@ -8,25 +8,30 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
+// <Grok 4>
 /** JavaFX App. */
+// <\Grok 4>
 public class Main extends Application {
   private static Scene scene = null;
   private static Controller controller = null;
 
+  // <Grok 4>
   /**
    * Current controller.
    *
    * @return currently loaded controller
    */
+  // <\Grok 4>
   public static Controller getController() {
     return controller;
   }
-
+  // <Grok 4>
   /**
    * Current scene.
    *
    * @return currently selected scene
    */
+  // <\Grok 4>
   @SuppressFBWarnings("MS_EXPOSE_REP")
   public static Scene getScene() {
     return scene;
@@ -59,11 +64,13 @@ public class Main extends Application {
     return root;
   }
 
+  // <Grok 4>
   /**
    * Main method.
    *
    * @param args program arguments
    */
+  // <\Grok 4>
   public static void main(String[] args) {
     launch(args);
   }

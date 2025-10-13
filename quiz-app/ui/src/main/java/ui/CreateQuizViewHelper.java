@@ -11,6 +11,7 @@ import javafx.scene.control.RadioButton;
 import javafx.scene.control.TextField;
 import javafx.scene.control.ToggleGroup;
 
+// <Grok 4>
 /**
  * Utility class for managing the UI logic related to question options and correct answer selection
  * in the quiz creation view. It handles interactions with text fields for options, radio buttons
@@ -27,6 +28,7 @@ import javafx.scene.control.ToggleGroup;
  * @see core.model.Question
  * @see javafx.scene.control.ToggleGroup
  */
+// <\Grok 4>
 public class CreateQuizViewHelper {
   private List<TextField> options;
   private List<RadioButton> correctOptionButtons;
@@ -34,6 +36,7 @@ public class CreateQuizViewHelper {
   private Button removeButton;
   private Button addQuestionButton;
 
+  // <Grok 4>
   /**
    * Constructs a new view logic instance, initializing the toggle group for radio buttons and
    * pre-selecting the first radio button as the default correct option.
@@ -49,6 +52,7 @@ public class CreateQuizViewHelper {
    * @param addQuestionButton the button to update text for add/update modes
    * @throws IllegalArgumentException is thrown when options or correctOptionButtons is not 4
    */
+  // <\Grok 4>
   @SuppressFBWarnings(
       value = "EI_EXPOSE_REP2",
       justification = "JavaFX controls are intentionally shared, renderer mutates them by design")
@@ -77,10 +81,12 @@ public class CreateQuizViewHelper {
     correctOptionButtons.get(0).setSelected(true);
   }
 
+  // <Grok 4>
   /**
    * Clears all option text fields and resets the correct answer selection to the first radio
    * button.
    */
+  // <\Grok 4>
   public void clearFields() {
     for (var option : options) {
       option.clear();
@@ -88,12 +94,14 @@ public class CreateQuizViewHelper {
     toggleGroup.selectToggle(correctOptionButtons.get(0));
   }
 
+  // <Grok 4>
   /**
    * Retrieves the index of the currently selected correct option radio button.
    *
    * @return the zero-based index of the selected radio button
    * @throws IllegalStateException if no radio button is selected or the selection is invalid
    */
+  // <\Grok 4>
   public int getCorrectIndex() {
     RadioButton selectedRb = (RadioButton) toggleGroup.getSelectedToggle();
     if (selectedRb == null) {
@@ -107,15 +115,18 @@ public class CreateQuizViewHelper {
     throw new IllegalStateException("Could not find correct id");
   }
 
+  // <Grok 4>
   /**
    * Retrieves the trimmed text from all option fields as a string array.
    *
    * @return an array of option texts (size matches the number of fields)
    */
+  // <\Grok 4>
   public String[] getOptionTexts() {
     return options.stream().map(o -> o.getText().trim()).toArray(String[]::new);
   }
 
+  // <Grok 4>
   /**
    * Loads the given question's options into the text fields and selects the correct radio button.
    * Assumes the question has exactly as many options as configured fields (typically 4).
@@ -123,6 +134,7 @@ public class CreateQuizViewHelper {
    * @param question the question to load (must not be null)
    * @throws IllegalArgumentException if opts length is not 4
    */
+  // <\Grok 4>
   public void loadQuestion(Question question) {
     Option[] opts = question.getOptions();
     if (opts.length != 4) {
@@ -140,15 +152,18 @@ public class CreateQuizViewHelper {
     }
   }
 
+  // <Grok 4>
   /**
    * Resets the UI to "add new question" mode by updating the add button text and hiding the remove
    * button.
    */
+  // <\Grok 4>
   public void clearEditingMode() {
     addQuestionButton.setText("Add Question");
     removeButton.setVisible(false);
   }
 
+  // <Grok 4>
   /**
    * Displays a modal alert dialog with the specified type, title, and content. The dialog waits for
    * user acknowledgment before proceeding.
@@ -157,6 +172,7 @@ public class CreateQuizViewHelper {
    * @param title the dialog title
    * @param content the main content text (no header is shown)
    */
+  // <\Grok 4>
   public void showAlert(Alert.AlertType type, String title, String content) {
     Alert alert = new Alert(type);
     alert.setTitle(title);
