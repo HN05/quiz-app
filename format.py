@@ -4,13 +4,14 @@ import subprocess
 os.chdir("quiz-app") # cd to correct dir
 
 # Run spotless silently
-subprocess.run(["mvn", "spotless:apply"], stdout=subprocess.DEVNULL)
+subprocess.run("mvn spotless:apply", shell=True, stdout=subprocess.DEVNULL)
 
 # Get remaining warnings from checkstyle
 result = subprocess.run(
-    ["mvn", "checkstyle:check"],
+    "mvn checkstyle:check",
     capture_output=True,
-    text=True
+    text=True,
+    shell=True
 )
 
 print("Ran autformat, you might have to add and commit again.")

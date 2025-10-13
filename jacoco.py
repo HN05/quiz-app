@@ -7,7 +7,7 @@ import webbrowser
 # Run Maven build
 os.chdir("quiz-app")
 # check=True means it will exit if verify fails
-subprocess.run(["mvn", "clean", "verify"], check=True)
+subprocess.run("mvn clean verify", shell=True,check=True)
 
 # Open JaCoCo report
 report_path = os.path.abspath("jacoco/index.html") # Get abs path

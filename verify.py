@@ -9,8 +9,9 @@ RESET = '\033[0m'
 
 # Get warnings from checkstyle
 result = subprocess.run(
-    ["mvn", "checkstyle:check"],
+    "mvn checkstyle:check",
     capture_output=True,
+    shell = True,
     text=True
 )
 
@@ -21,4 +22,4 @@ if "[WARN]" in result.stdout:
             print(line)
     exit(1)
 
-subprocess.run(["mvn", "clean", "verify"], check=True)
+subprocess.run("mvn clean verify", shell=True,check=True)
