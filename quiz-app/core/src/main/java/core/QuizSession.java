@@ -40,8 +40,8 @@ public class QuizSession {
   /** Indicates whether the last submitted answer was correct. */
   private boolean isCorrect = false;
 
-  /** Points received per question */
-  private final int pointsPerQuestion = 100;
+  /** Points received per question. */
+  public static final int pointsPerQuestion = 100;
 
   private long startTimeMillis;
   private long endTimeMillis;
@@ -141,7 +141,7 @@ public class QuizSession {
   public void sumbitAnswer(UUID optionId) {
     if (optionId.equals(currentQuestion.getCorrectOptionId())) {
       endTimeMillis = System.currentTimeMillis();
-      score += CalculateScoreIncrement(startTimeMillis, endTimeMillis);
+      score += calculateScoreIncrement(startTimeMillis, endTimeMillis);
       isCorrect = true;
     } else {
       isCorrect = false;
@@ -183,21 +183,23 @@ public class QuizSession {
     isFinished = false;
   }
 
-  protected float CalculateScoreIncrement(long start, long end) {
+  /** Calcualtes what to increment the score by based on given start and end times. */
+  protected float calculateScoreIncrement(long start, long end) {
     float durationSeconds = (end - start) / 1000f;
     System.out.println(durationSeconds);
-    if (durationSeconds < 5) {
-      return pointsPerQuestion + 1000;
+    if (durationSeconds <= 5) {
+      return pointsPerQuestion;
     }
     if (durationSeconds > 100) {
       return 1;
     }
 
-    return LinearFunc(durationSeconds);
+    return linearFunc(durationSeconds);
   }
 
-  private float LinearFunc(float x) {
+  /** A linear function. */
+  private float linearFunc(float x) {
 
-    return (long) Math.floor(-x + 110);
+    return (long) Math.floor(-x + 105);
   }
 }

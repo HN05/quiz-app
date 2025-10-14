@@ -105,18 +105,18 @@ public class QuizSessionTest {
 
   @Test
   @DisplayName("TestCalculateScoreIncrement")
-  void TestCalculateScoreIncrement() {
+  void testCalculateScoreIncrement() {
 
-    var result = session.CalculateScoreIncrement(0L, 1000L);
-    assertEquals(result, 100);
+    var result = session.calculateScoreIncrement(0L, 1000L);
+    assertEquals(100, result);
 
-    result = session.CalculateScoreIncrement(0L, 10000L);
-    assertEquals(result, 100);
+    result = session.calculateScoreIncrement(0L, 5000L);
+    assertEquals(100, result);
 
-    result = session.CalculateScoreIncrement(0L, 20000L);
-    assertEquals(result, 90);
+    result = session.calculateScoreIncrement(0L, 20000L);
+    assertEquals(85, result);
 
-    result = session.CalculateScoreIncrement(5000L, 60000L);
-    assertEquals(result, 55);
+    result = session.calculateScoreIncrement(5000L, 60000L);
+    assertEquals(50, result);
   }
 }
