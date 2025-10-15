@@ -58,7 +58,7 @@ public class QuizFactory {
   }
 
   /**
-   * Adds or updates a question with the given text, options, and correct index. Assumes exactly 4
+   * Adds or updates a question with the given text, options, and correct index. Assumes 2-4
    * options. Generates UUIDs for options automatically.
    *
    * @param questionText the text of the question
@@ -127,8 +127,7 @@ public class QuizFactory {
     Objects.requireNonNull(name);
     if (questions.size() == 0) {
       return Optional.empty();
-    } else {
-      return Optional.of(new Quiz(questions, name));
-    }
+    } 
+    return Optional.of(new Quiz(questions, name));
   }
 }
