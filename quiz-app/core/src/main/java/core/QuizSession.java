@@ -186,7 +186,6 @@ public class QuizSession {
   /** Calcualtes what to increment the score by based on given start and end times. */
   protected int calculateScoreIncrement(long start, long end) {
     float durationSeconds = (end - start) / 1000f;
-    System.out.println(durationSeconds);
     if (durationSeconds <= 5) {
       return pointsPerQuestion;
     }
