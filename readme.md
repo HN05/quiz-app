@@ -5,6 +5,9 @@
 > [!IMPORTANT]
 > This app requires sdkman to be installed
 
+## Content description
+This is a quiz application that lets the user make and answer quizzes. We have three main moduels: core, ui and persistence. Core contains the quiz logic, Ui provides the JavaFX interface and Persistence loads and stores quizzes as JSON files. 
+
 ## Links
 
 ### General
