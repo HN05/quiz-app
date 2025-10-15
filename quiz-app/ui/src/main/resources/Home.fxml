@@ -1,5 +1,5 @@
+<!-- Grok 4 -->
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Start of Grok 4 -->
 
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
@@ -21,11 +21,9 @@
          <Region VBox.vgrow="ALWAYS" />
          <Button fx:id="loadButton" text="Load Quiz" onAction="#handleLoadQuiz"
                  styleClass="answer-button" />
-        <!-- Grok 4 -->
          <Button fx:id="createButton" text="Create Quiz" onAction="#handleCreateQuiz"
                  styleClass="answer-button" />
-        <!-- \Grok 4 -->
       </VBox>
    </children>
 </AnchorPane>
-<!-- End of Grok 4 -->
+<!-- /Grok 4 -->

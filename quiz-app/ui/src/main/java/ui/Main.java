@@ -25,6 +25,7 @@ public class Main extends Application {
   public static Controller getController() {
     return controller;
   }
+
   // <Grok 4>
   /**
    * Current scene.
@@ -32,6 +33,7 @@ public class Main extends Application {
    * @return currently selected scene
    */
   // <\Grok 4>
+  
   @SuppressFBWarnings("MS_EXPOSE_REP")
   public static Scene getScene() {
     return scene;

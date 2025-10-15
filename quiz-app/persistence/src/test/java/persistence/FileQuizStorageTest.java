@@ -16,8 +16,8 @@ import java.util.UUID;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
-/** Tests for the QuizLoader class. */
-public class QuizPersistenceTest {
+/** Tests for the FileQuizStorage class. */
+public class FileQuizStorageTest {
   @TempDir Path tempDir; // is removed automatically
   private final String tempFile = "temp_test.json";
   private final String testFile = "test.json";
@@ -35,41 +35,41 @@ public class QuizPersistenceTest {
     Quiz originalQuiz = new Quiz(questions, "My Quiz");
 
     // Save
-    QuizPersistence loader = new QuizPersistence();
+    FileQuizStorage storage = new FileQuizStorage();
     String filePath = tempDir.resolve(tempFile).toString();
-    loader.save(originalQuiz, filePath);
+    storage.save(originalQuiz, filePath);
 
     // Load
-    Quiz loadedQuiz = loader.load(filePath);
+    Quiz loadedQuiz = storage.load(filePath);
 
     // Assert equality
     assertEquals(originalQuiz.getName(), loadedQuiz.getName());
     assertEquals(1, loadedQuiz.getQuestions().size());
     Question loadedQ = loadedQuiz.getQuestions().get(0);
-    assertEquals("2 + 2 = ?", loadedQ.getQuestion());
-    assertEquals("4", loadedQ.getCorrectOption().getOptionString());
+    assertEquals("2 + 2 = ?", loadedQ.getQuestionText());
+    assertEquals("4", loadedQ.getCorrectOption().getText());
   }
 
   @Test
   void loadFromQuestionsFileTest() throws IOException {
     // Load from classpath resource
-    InputStream is = QuizPersistenceTest.class.getClassLoader().getResourceAsStream(testFile);
+    InputStream is = FileQuizStorageTest.class.getClassLoader().getResourceAsStream(testFile);
     assertNotNull(is, "questions.json must be in src/main/resources or src/test/resources");
 
-    QuizPersistence loader = new QuizPersistence();
-    Quiz loadedQuiz = loader.load(is);
+    FileQuizStorage storage = new FileQuizStorage();
+    Quiz loadedQuiz = storage.load(is);
 
     // Asserts based on questions.json structure
     assertEquals("Math Quiz", loadedQuiz.getName());
     assertEquals(5, loadedQuiz.getQuestions().size());
     Question loadedQ = loadedQuiz.getQuestions().get(0);
-    assertEquals("2 + 2 = ?", loadedQ.getQuestion());
-    assertEquals("4", loadedQ.getCorrectOption().getOptionString());
+    assertEquals("2 + 2 = ?", loadedQ.getQuestionText());
+    assertEquals("4", loadedQ.getCorrectOption().getText());
   }
 
   @Test
   void loadNonExistentFileThrows() {
-    QuizPersistence loader = new QuizPersistence();
+    FileQuizStorage loader = new FileQuizStorage();
     assertThrows(IOException.class, () -> loader.load("nonexistent.json"));
   }
 }

@@ -8,13 +8,14 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import core.model.Question;
 import core.model.Quiz;
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
+import java.util.Optional;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-// every @DisplayNames is written by Chatgpt-5
-
+/** Tests the QuizFactory class, every @DisplayNames is written by Chatgpt-5. */
 public class QuizFactoryTest {
 
   private QuizFactory factory;
@@ -32,7 +33,7 @@ public class QuizFactoryTest {
 
     factory.setEditingIndex(1);
     Question current = factory.getCurrentQuestion().orElseThrow();
-    assertEquals("What letter is second in alphabet?", current.getQuestion());
+    assertEquals("What letter is second in alphabet?", current.getQuestionText());
   }
 
   @Test
@@ -47,8 +48,8 @@ public class QuizFactoryTest {
     assertEquals(3, questions.size());
 
     Question current = questions.get(1);
-    assertEquals("What letter is second in alphabet?", current.getQuestion());
-    assertEquals("B", current.getCorrectOption().getOptionString());
+    assertEquals("What letter is second in alphabet?", current.getQuestionText());
+    assertEquals("B", current.getCorrectOption().getText());
   }
 
   @Test
@@ -75,12 +76,12 @@ public class QuizFactoryTest {
     factory.addQuestion("What letter is first in alphabet?", new String[] {"A", "B", "C", "D"}, 0);
     factory.addQuestion("What letter is second in alphabet?", new String[] {"A", "B", "C", "D"}, 1);
     factory.addQuestion("What letter is third in alphabet?", new String[] {"A", "B", "C", "D"}, 2);
-    var a = factory.createQuiz("test");
-    var I = a.get().iterator();
-    assertNotNull(I.next());
-    assertNotNull(I.next());
-    assertNotNull(I.next());
-    assertFalse(I.hasNext());
+    Optional<Quiz> quiz = factory.createQuiz("test");
+    Iterator<Question> iterator = quiz.get().iterator();
+    assertNotNull(iterator.next());
+    assertNotNull(iterator.next());
+    assertNotNull(iterator.next());
+    assertFalse(iterator.hasNext());
   }
 
   @Test
@@ -93,7 +94,7 @@ public class QuizFactoryTest {
     factory.forEachQuestion(visited::add);
 
     assertEquals(2, visited.size());
-    assertEquals("First", visited.get(0).getQuestion());
-    assertEquals("Second", visited.get(1).getQuestion());
+    assertEquals("First", visited.get(0).getQuestionText());
+    assertEquals("Second", visited.get(1).getQuestionText());
   }
 }

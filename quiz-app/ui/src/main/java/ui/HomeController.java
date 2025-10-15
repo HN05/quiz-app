@@ -1,13 +1,13 @@
 package ui;
 
-import core.QuizIo;
 import core.QuizSession;
+import core.QuizStorage;
 import java.io.File;
 import java.io.IOException;
 import java.util.Optional;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
-import persistence.QuizPersistence;
+import persistence.FileQuizStorage;
 
 // <Grok 4>
 /**
@@ -28,10 +28,7 @@ public class HomeController implements Controller {
   @FXML private Button loadButton;
 
   // <Grok 4>
-  /**
-   * The singleton instance of the quiz session. Provides access to the application's quiz state and
-   * context.
-   */
+  /** The singleton instance of the quiz session. Provides access to the application's quiz state */
   // <\Grok 4>
   private final QuizSession session = QuizSession.getInstance();
 
@@ -49,10 +46,10 @@ public class HomeController implements Controller {
     }
 
     String filePath = selectedFile.get().getPath();
-    QuizIo loader = new QuizPersistence();
+    QuizStorage storage = new FileQuizStorage();
 
     try {
-      context.loadQuiz(loader, filePath);
+      session.loadQuiz(storage, filePath);
     } catch (IOException e) {
       throw new RuntimeException("Failed to load quiz from file: " + filePath, e);
     }
@@ -64,7 +61,7 @@ public class HomeController implements Controller {
     }
   }
 
-  /** <Grok 4> */
+  // <Grok 4>
   /**
    * Handles the event when the user clicks the create quiz button. Navigates to the create quiz
    * view. Error handling for IO exceptions prints stack traces for now.

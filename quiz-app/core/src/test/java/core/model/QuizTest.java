@@ -13,6 +13,7 @@ import org.junit.jupiter.api.Test;
 /** Tests for the Quiz class. */
 public class QuizTest {
 
+  // <Grok 4>
   @Test
   void testQuizCreationAndName() {
     Question q1 = new Question("Q1?", UUID.randomUUID(), new Option[] {new Option("A")});
@@ -44,4 +45,5 @@ public class QuizTest {
     original.add(new Question("Extra", UUID.randomUUID(), new Option[] {new Option("B")}));
     assertEquals(1, quiz.getQuestions().size());
   }
+  // </Grok 4>
 }

@@ -22,6 +22,10 @@ import org.junit.jupiter.api.Test;
 import org.mockito.MockedConstruction;
 import org.testfx.framework.junit5.ApplicationTest;
 
+/**
+ * Test the FilePickerUtil class with mockito. The class is impractical to test with testfx since
+ * the ui is os provided.
+ */
 public class FilePickerUtilTest extends ApplicationTest {
 
   @Override

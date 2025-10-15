@@ -71,7 +71,7 @@ public class QuizPlayerViewHelper {
       if (i < options.length) {
         // fill out option info
         Option option = options[i];
-        button.setText(option.getOptionString());
+        button.setText(option.getText());
         button.setUserData(option.getId());
         button.setDisable(answered);
       } else {
@@ -137,7 +137,7 @@ public class QuizPlayerViewHelper {
    */
   // <\Grok 4>
   public void renderQuestionLabel(Question question) {
-    questionLabel.setText(question.getQuestion());
+    questionLabel.setText(question.getQuestionText());
   }
 
   // <Grok 4>

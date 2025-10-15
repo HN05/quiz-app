@@ -1,4 +1,5 @@
 // <Grok 4>
+
 package ui;
 
 import core.QuizFactory;
@@ -18,7 +19,7 @@ import javafx.scene.control.ListView;
 import javafx.scene.control.RadioButton;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
-import persistence.QuizPersistence;
+import persistence.FileQuizStorage;
 
 // <Grok 4>
 /**
@@ -36,7 +37,7 @@ import persistence.QuizPersistence;
  * @version 1.0
  * @see CreateQuizModule
  * @see CreateQuizViewHelper
- * @see persistence.QuizPersistence
+ * @see persistence.FileQuizStorage
  */
 // <\Grok 4>
 public class CreateQuizController implements Controller, Initializable {
@@ -57,12 +58,12 @@ public class CreateQuizController implements Controller, Initializable {
   @FXML private Button removeButton;
 
   private CreateQuizViewHelper viewHelper;
-  private QuizFactory session;
+  private QuizFactory factory;
 
   // <Grok 4>
   /**
    * Initializes the controller after FXML injection. Sets default values, configures the view
-   * logic, creates a new session, and adds a listener for list selection changes to toggle editing
+   * logic, creates a new factory, and adds a listener for list selection changes to toggle editing
    * mode.
    *
    * @param location (unused) the location used to resolve relative paths for the root object
@@ -78,7 +79,7 @@ public class CreateQuizController implements Controller, Initializable {
     var radioButtons = Arrays.asList(rb1, rb2, rb3, rb4);
 
     viewHelper = new CreateQuizViewHelper(options, radioButtons, removeButton, addQuestionButton);
-    session = new QuizFactory();
+    factory = new QuizFactory();
     var selection = questionsList.getSelectionModel();
     selection
         .selectedItemProperty()
@@ -100,12 +101,12 @@ public class CreateQuizController implements Controller, Initializable {
       return;
     }
     int newIndex = questionsList.getSelectionModel().getSelectedIndex();
-    session.setEditingIndex(newIndex);
-    session
+    factory.setEditingIndex(newIndex);
+    factory
         .getCurrentQuestion()
         .ifPresent(
             q -> {
-              questionTextArea.setText(q.getQuestion());
+              questionTextArea.setText(q.getQuestionText());
               viewHelper.loadQuestion(q);
             });
     addQuestionButton.setText("Update Question");
@@ -116,7 +117,7 @@ public class CreateQuizController implements Controller, Initializable {
   /**
    * Handles the "Add Question" or "Update Question" button click. Validates the question text and
    * options (at least two non-empty), determines the correct answer, adds or updates the question
-   * in the session, refreshes the list, and clears the form.
+   * in the factory, refreshes the list, and clears the form.
    *
    * @param event the action event from the button click
    */
@@ -150,7 +151,7 @@ public class CreateQuizController implements Controller, Initializable {
     // Determine correct option ID based on radio button
     int correctIndex = viewHelper.getCorrectIndex();
 
-    session.addQuestion(questionText, optionTexts, correctIndex);
+    factory.addQuestion(questionText, optionTexts, correctIndex);
 
     updateListView();
     clearEditingMode();
@@ -160,14 +161,14 @@ public class CreateQuizController implements Controller, Initializable {
   // <Grok 4>
   /**
    * Handles the "Remove Question" button click. Removes the currently selected question from the
-   * session, refreshes the list, and clears the editing mode.
+   * factory, refreshes the list, and clears the editing mode.
    *
    * @param event the action event from the button click
    */
   // <Grok 4>
   @FXML
   public void handleRemoveQuestion(ActionEvent event) {
-    session.removeCurrentQuestion();
+    factory.removeCurrentQuestion();
     // <Grok 4>
     updateListView();
     clearEditingMode();
@@ -179,7 +180,7 @@ public class CreateQuizController implements Controller, Initializable {
   /**
    * Handles the "Save Quiz" button click. Validates the quiz name and ensures at least one question
    * exists, then prompts for a file location and saves the quiz as JSON using {@link
-   * QuizPersistence}. Shows success or error alerts accordingly.
+   * FileQuizStorage}. Shows success or error alerts accordingly.
    *
    * @param event the action event from the button click
    * @throws IOException if saving fails (e.g., file write error)
@@ -192,7 +193,7 @@ public class CreateQuizController implements Controller, Initializable {
     if (name.isEmpty()) {
       name = "Untitled Quiz";
     }
-    Optional<Quiz> quiz = session.createQuiz(name);
+    Optional<Quiz> quiz = factory.createQuiz(name);
     if (quiz.isEmpty()) {
       viewHelper.showAlert(Alert.AlertType.ERROR, "Error", "No questions added.");
       return;
@@ -204,7 +205,7 @@ public class CreateQuizController implements Controller, Initializable {
     }
 
     String filePath = selectedFile.get().getPath();
-    QuizPersistence saver = new QuizPersistence();
+    FileQuizStorage saver = new FileQuizStorage();
 
     try {
       saver.save(quiz.get(), filePath);
@@ -238,30 +239,30 @@ public class CreateQuizController implements Controller, Initializable {
 
   // <Grok 4>
   /**
-   * Clears the editing mode by resetting the session, clearing UI fields, and resetting the add
+   * Clears the editing mode by resetting the factory, clearing UI fields, and resetting the add
    * button text.
    */
   // <\Grok 4>
   private void clearEditingMode() {
-    session.resetEditing();
+    factory.resetEditing();
     viewHelper.clearEditingMode();
     questionTextArea.clear();
     viewHelper.clearFields();
   }
 
   // <Grok 4>
-  // <Grok 4>
   /**
    * Updates the questions list view by clearing it and repopulating with current questions from the
-   * session.
+   * factory.
    */
   // <\Grok 4>
+  // <Grok 4>
   private void updateListView() {
     questionsList.getItems().clear();
-  // <\Grok 4>
-    session.forEachQuestion(
+    // <\Grok 4>
+    factory.forEachQuestion(
         q -> {
-          questionsList.getItems().add(q.getQuestion());
+          questionsList.getItems().add(q.getQuestionText());
         });
   }
 }

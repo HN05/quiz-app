@@ -178,14 +178,15 @@ public class QuizSession {
 
   // <Grok 4>
   /**
-   * Loads a quiz from the specified file using the provided loader. Resets the session state
+   * Loads a quiz from the specified file using the provided storage. Resets the session state
    * (score, currentQuiz, etc.) and initializes the question iterator. Automatically advances to the
    * first question.
    *
-   * @param loader the QuizIo implementation to use for loading
+   * @param storage the QuizStore implementation to use for loading
    * @param filename the path to the quiz file
    * @throws IOException if an error occurs while loading the file
    */
+  
   // <\Grok 4>
   public void loadQuiz(QuizStorage storage, String filename) throws IOException {
     Quiz quiz = storage.load(filename);
