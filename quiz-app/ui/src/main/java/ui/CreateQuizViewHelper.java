@@ -157,15 +157,11 @@ public class CreateQuizViewHelper {
    * Resets the UI to "add new question" mode by updating the add button text and hiding the remove
    * button.
    */
-  // <\Grok 4>
-  // <Grok 4>
   public void clearEditingMode() {
     addQuestionButton.setText("Add Question");
     removeButton.setVisible(false);
   }
-  // <\Grok 4>
 
-  // <Grok 4>
   /**
    * Displays a modal alert dialog with the specified type, title, and content. The dialog waits for
    * user acknowledgment before proceeding.
@@ -174,8 +170,6 @@ public class CreateQuizViewHelper {
    * @param title the dialog title
    * @param content the main content text (no header is shown)
    */
-  // <\Grok 4>
-  // <Grok 4>
   public void showAlert(Alert.AlertType type, String title, String content) {
     Alert alert = new Alert(type);
     alert.setTitle(title);

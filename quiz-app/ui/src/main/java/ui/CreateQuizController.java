@@ -118,8 +118,6 @@ public class CreateQuizController implements Controller, Initializable {
    *
    * @param event the action event from the button click
    */
-  // <\Grok 4>
-  // <Grok 4>
   @FXML
   public void handleAddQuestion(ActionEvent event) {
     String questionText = questionTextArea.getText().trim();
@@ -150,19 +148,20 @@ public class CreateQuizController implements Controller, Initializable {
 
     factory.addQuestion(questionText, optionTexts, correctIndex);
 
+    // <Grok 4>
     updateListView();
     clearEditingMode();
     questionsList.getSelectionModel().clearSelection();
   }
   
-  // <Grok 4>
+  
   /**
    * Handles the "Remove Question" button click. Removes the currently selected question from the
    * factory, refreshes the list, and clears the editing mode.
    *
    * @param event the action event from the button click
    */
-  // <Grok 4>
+  // </Grok 4>
   @FXML
   public void handleRemoveQuestion(ActionEvent event) {
     factory.removeCurrentQuestion();
@@ -171,9 +170,7 @@ public class CreateQuizController implements Controller, Initializable {
     clearEditingMode();
     questionsList.getSelectionModel().clearSelection();
   }
-  // <Grok 4>
 
-  // <Grok 4>
   /**
    * Handles the "Save Quiz" button click. Validates the quiz name and ensures at least one question
    * exists, then prompts for a file location and saves the quiz as JSON using {@link
@@ -224,7 +221,6 @@ public class CreateQuizController implements Controller, Initializable {
    * @param event the action event from the button click (nullable for programmatic calls)
    * @throws IOException if loading the FXML fails
    */
-  // <\Grok 4>
   @FXML
   public void handleBack(ActionEvent event) {
     try {
@@ -233,8 +229,7 @@ public class CreateQuizController implements Controller, Initializable {
       e.printStackTrace();
     }
   }
-
-  // <Grok 4>
+  
   /**
    * Clears the editing mode by resetting the factory, clearing UI fields, and resetting the add
    * button text.
