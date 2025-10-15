@@ -60,7 +60,22 @@
         <artifactId>javafx-maven-plugin</artifactId>
         <configuration>
           <mainClass>quiz.ui/ui.Main</mainClass>
+          <!-- Fetched from here: https://github.com/openjfx/javafx-maven-plugin-->
+          <stripDebug>true</stripDebug>
+          <noHeaderFiles>true</noHeaderFiles>
+          <noManPages>true</noManPages>
+          <launcher>quiz-ui</launcher>
+          <jlinkImageName>quiz-ui</jlinkImageName>
+          <jlinkZipName>quiz-ui</jlinkZipName>
         </configuration>
+        <executions>
+          <execution>
+            <phase>install</phase>
+            <goals>
+              <goal>jlink</goal>
+            </goals>
+          </execution>
+        </executions>
       </plugin>
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
