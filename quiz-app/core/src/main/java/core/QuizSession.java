@@ -186,14 +186,9 @@ public class QuizSession {
    * @param filename the path to the quiz file
    * @throws IOException if an error occurs while loading the file
    */
-<<<<<<< Updated upstream
-  public void loadQuiz(QuizIo loader, String filename) throws IOException {
-    Quiz quiz = loader.load(filename);
-=======
   // <\Grok 4>
   public void loadQuiz(QuizStorage storage, String filename) throws IOException {
     Quiz quiz = storage.load(filename);
->>>>>>> Stashed changes
     setQuiz(quiz);
   }
 

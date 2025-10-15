@@ -121,6 +121,7 @@ public class CreateQuizController implements Controller, Initializable {
    * @param event the action event from the button click
    */
   // <\Grok 4>
+  // <Grok 4>
   @FXML
   public void handleAddQuestion(ActionEvent event) {
     String questionText = questionTextArea.getText().trim();
@@ -128,9 +129,11 @@ public class CreateQuizController implements Controller, Initializable {
       viewHelper.showAlert(Alert.AlertType.ERROR, "Error", "Question text cannot be empty.");
       return;
     }
+    // </Grok 4>
 
     String[] optionTexts = viewHelper.getOptionTexts();
 
+    // <Grok 4>
     // Check at least 2 options have text
     int nonEmptyOptions = 0;
     for (String option : optionTexts) {
@@ -142,6 +145,7 @@ public class CreateQuizController implements Controller, Initializable {
       viewHelper.showAlert(Alert.AlertType.ERROR, "Error", "At least 2 options must have text.");
       return;
     }
+    // </Grok 4>
 
     // Determine correct option ID based on radio button
     int correctIndex = viewHelper.getCorrectIndex();
@@ -152,7 +156,7 @@ public class CreateQuizController implements Controller, Initializable {
     clearEditingMode();
     questionsList.getSelectionModel().clearSelection();
   }
-
+  
   // <Grok 4>
   /**
    * Handles the "Remove Question" button click. Removes the currently selected question from the
@@ -164,10 +168,12 @@ public class CreateQuizController implements Controller, Initializable {
   @FXML
   public void handleRemoveQuestion(ActionEvent event) {
     session.removeCurrentQuestion();
+    // <Grok 4>
     updateListView();
     clearEditingMode();
     questionsList.getSelectionModel().clearSelection();
   }
+  // <Grok 4>
 
   // <Grok 4>
   /**
@@ -244,6 +250,7 @@ public class CreateQuizController implements Controller, Initializable {
   }
 
   // <Grok 4>
+  // <Grok 4>
   /**
    * Updates the questions list view by clearing it and repopulating with current questions from the
    * session.
@@ -251,6 +258,7 @@ public class CreateQuizController implements Controller, Initializable {
   // <\Grok 4>
   private void updateListView() {
     questionsList.getItems().clear();
+  // <\Grok 4>
     session.forEachQuestion(
         q -> {
           questionsList.getItems().add(q.getQuestion());

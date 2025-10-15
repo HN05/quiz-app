@@ -158,10 +158,12 @@ public class CreateQuizViewHelper {
    * button.
    */
   // <\Grok 4>
+  // <Grok 4>
   public void clearEditingMode() {
     addQuestionButton.setText("Add Question");
     removeButton.setVisible(false);
   }
+  // <\Grok 4>
 
   // <Grok 4>
   /**
@@ -173,6 +175,7 @@ public class CreateQuizViewHelper {
    * @param content the main content text (no header is shown)
    */
   // <\Grok 4>
+  // <Grok 4>
   public void showAlert(Alert.AlertType type, String title, String content) {
     Alert alert = new Alert(type);
     alert.setTitle(title);
@@ -180,4 +183,5 @@ public class CreateQuizViewHelper {
     alert.setContentText(content);
     alert.showAndWait();
   }
+  // <\Grok 4>
 }
