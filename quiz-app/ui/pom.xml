@@ -76,6 +76,11 @@
       <artifactId>hamcrest</artifactId>
       <scope>test</scope>
     </dependency>
+    <dependency>
+      <groupId>org.testfx</groupId>
+      <artifactId>openjfx-monocle</artifactId>
+      <scope>test</scope>
+    </dependency>
 
 
   </dependencies>
@@ -140,8 +145,17 @@
             ${jacocoArgLine}
             <!-- from here: https://github.com/TestFX/TestFX/issues/638 -->
             --add-opens=javafx.graphics/com.sun.javafx.application=ALL-UNNAMED
+            --add-opens=javafx.graphics/com.sun.glass.ui=ALL-UNNAMED
+            --add-opens=javafx.graphics/com.sun.javafx.util=ALL-UNNAMED
+            --add-opens=javafx.base/com.sun.javafx.logging=ALL-UNNAMED
             <!-- from here: https://stackoverflow.com/questions/79278490/ -->
             -javaagent:${settings.localRepository}/org/mockito/mockito-core/${mockito.version}/mockito-core-${mockito.version}.jar
+            <!-- from here: https://stackoverflow.com/questions/27403410/headless-testing-with-javafx-and-testfx -->
+            -Dglass.platform=Monocle
+            -Dmonocle.platform=Headless
+            -Djava.awt.headless=true
+            -Dtestfx.headless=true
+            -Dprism.order=sw
             </argLine>
           <skipTests>${skipTests}</skipTests>
         </configuration>

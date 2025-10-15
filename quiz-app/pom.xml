@@ -59,6 +59,12 @@
         <artifactId>testfx-junit5</artifactId>
         <version>4.0.18</version>
       </dependency>
+      <!-- Fetched from: https://github.com/TestFX/Monocle-->
+      <dependency>
+        <groupId>org.testfx</groupId>
+        <artifactId>openjfx-monocle</artifactId>
+        <version>21.0.2</version>
+      </dependency>
       <dependency>
         <groupId>org.hamcrest</groupId>
         <artifactId>hamcrest</artifactId>
