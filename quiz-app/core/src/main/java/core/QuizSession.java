@@ -40,6 +40,12 @@ public class QuizSession {
   /** Indicates whether the last submitted answer was correct. */
   private boolean isCorrect = false;
 
+  /** Points received per question. */
+  public static final int pointsPerQuestion = 100;
+
+  private long startTimeMillis;
+  private long endTimeMillis;
+
   /**
    * Iterator over the questions in the current quiz. Used for sequential navigation through
    * questions.
@@ -122,6 +128,7 @@ public class QuizSession {
       return null;
     }
     currentQuestion = iterator.next();
+    startTimeMillis = System.currentTimeMillis();
     return currentQuestion;
   }
 
@@ -133,7 +140,8 @@ public class QuizSession {
    */
   public void sumbitAnswer(UUID optionId) {
     if (optionId.equals(currentQuestion.getCorrectOptionId())) {
-      score++;
+      endTimeMillis = System.currentTimeMillis();
+      score += calculateScoreIncrement(startTimeMillis, endTimeMillis);
       isCorrect = true;
     } else {
       isCorrect = false;
@@ -173,5 +181,24 @@ public class QuizSession {
     currentQuestion = null;
     totalQuestions = 0;
     isFinished = false;
+  }
+
+  /** Calcualtes what to increment the score by based on given start and end times. */
+  protected int calculateScoreIncrement(long start, long end) {
+    float durationSeconds = (end - start) / 1000f;
+    if (durationSeconds <= 5) {
+      return pointsPerQuestion;
+    }
+    if (durationSeconds > 100) {
+      return 1;
+    }
+
+    return linearFunc(durationSeconds);
+  }
+
+  /** A linear function. */
+  private int linearFunc(float x) {
+
+    return (int) Math.floor(-x + 105);
   }
 }

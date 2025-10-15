@@ -1,5 +1,6 @@
 package ui;
 
+import core.QuizSession;
 import core.model.Option;
 import core.model.Question;
 import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
@@ -12,6 +13,7 @@ import javafx.scene.control.Label;
  * helper manages the display of questions, answer options, feedback, and navigation buttons.
  */
 public class QuizPlayerViewHelper {
+
   /** The list of buttons representing answer options in the quiz. */
   private final List<Button> answerButtons;
 
@@ -78,7 +80,8 @@ public class QuizPlayerViewHelper {
    * @param total the total number of questions
    */
   public void renderFinished(int score, int total) {
-    questionLabel.setText("Quiz completed! You got " + score + "/" + total);
+    questionLabel.setText(
+        "Quiz completed! You got " + score + "/" + total * QuizSession.pointsPerQuestion);
     for (var button : answerButtons) {
       button.setDisable(true);
     }
