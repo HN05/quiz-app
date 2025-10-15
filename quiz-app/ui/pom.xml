@@ -70,7 +70,10 @@
         </configuration>
         <executions>
           <execution>
-            <phase>install</phase>
+            <phase>package</phase>
+            <configuration>
+              <skip>${skipPackage}</skip>
+            </configuration>
             <goals>
               <goal>jlink</goal>
             </goals>
