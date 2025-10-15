@@ -65,7 +65,7 @@ public class QuizPlayerTest extends ApplicationTest {
     clickOn("#nextButton");
 
     Label finalAnswer = lookup("#questionHeader").query();
-    boolean correct = finalAnswer.getText().contains("1/4");
+    boolean correct = finalAnswer.getText().contains("100/400");
     assertTrue(correct);
     clickOn("#nextButton");
 

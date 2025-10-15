@@ -1,5 +1,6 @@
 package ui;
 
+import core.QuizSession;
 import core.model.Option;
 import core.model.Question;
 import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
@@ -14,6 +15,7 @@ import javafx.scene.control.Label;
  */
 // <\Grok 4>
 public class QuizPlayerViewHelper {
+  
   // <Grok 4>
   /** The list of buttons representing answer options in the quiz. */
   // <\Grok 4>
@@ -94,7 +96,8 @@ public class QuizPlayerViewHelper {
    */
   // <\Grok 4>
   public void renderFinished(int score, int total) {
-    questionLabel.setText("Quiz completed! You got " + score + "/" + total);
+    questionLabel.setText(
+        "Quiz completed! You got " + score + "/" + total * QuizSession.pointsPerQuestion);
     for (var button : answerButtons) {
       button.setDisable(true);
     }
