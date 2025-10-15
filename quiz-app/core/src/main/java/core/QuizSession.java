@@ -29,7 +29,7 @@ public class QuizSession {
   private Question currentQuestion;
 
   /** The user's current score. Incremented for each correct answer. */
-  private float score = 0;
+  private int score = 0;
 
   /** The total number of questions in the current quiz. */
   private int totalQuestions = 0;
@@ -77,7 +77,7 @@ public class QuizSession {
    * @return the user's score
    */
   public int getScore() {
-    return (int) score;
+    return score;
   }
 
   /**
@@ -184,7 +184,7 @@ public class QuizSession {
   }
 
   /** Calcualtes what to increment the score by based on given start and end times. */
-  protected float calculateScoreIncrement(long start, long end) {
+  protected int calculateScoreIncrement(long start, long end) {
     float durationSeconds = (end - start) / 1000f;
     System.out.println(durationSeconds);
     if (durationSeconds <= 5) {
@@ -198,8 +198,8 @@ public class QuizSession {
   }
 
   /** A linear function. */
-  private float linearFunc(float x) {
+  private int linearFunc(float x) {
 
-    return (long) Math.floor(-x + 105);
+    return (int) Math.floor(-x + 105);
   }
 }
