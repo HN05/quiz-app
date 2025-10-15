@@ -21,6 +21,9 @@ public class Option implements Serializable {
   public Option(@JsonProperty("text") String text, @JsonProperty("id") UUID id) {
     Objects.requireNonNull(id);
     Objects.requireNonNull(text);
+    if (text.isEmpty()) {
+      throw new IllegalArgumentException("Option text can't be empty");
+    }
     this.text = text;
     this.id = id;
   }
