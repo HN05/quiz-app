@@ -21,7 +21,6 @@ import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import persistence.FileQuizStorage;
 
-// <Grok 4>
 /**
  * Controller for the CreateQuiz.fxml view, responsible for handling user interactions during quiz
  * creation. It manages the addition, editing, removal, and saving of questions within a quiz,
@@ -39,7 +38,6 @@ import persistence.FileQuizStorage;
  * @see CreateQuizViewHelper
  * @see persistence.FileQuizStorage
  */
-// <\Grok 4>
 public class CreateQuizController implements Controller, Initializable {
 
   @FXML private TextField quizNameField;
@@ -60,7 +58,6 @@ public class CreateQuizController implements Controller, Initializable {
   private CreateQuizViewHelper viewHelper;
   private QuizFactory factory;
 
-  // <Grok 4>
   /**
    * Initializes the controller after FXML injection. Sets default values, configures the view
    * logic, creates a new factory, and adds a listener for list selection changes to toggle editing
