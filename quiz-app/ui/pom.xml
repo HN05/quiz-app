@@ -10,6 +10,9 @@
     <version>0.0.1-SNAPSHOT</version>
     <relativePath>..</relativePath>
   </parent>
+  <properties>
+    <forkCount>1C</forkCount>
+  </properties>
 
   <dependencies>
     <!-- For supressing spotbugs errors -->
@@ -81,9 +84,34 @@
       <artifactId>openjfx-monocle</artifactId>
       <scope>test</scope>
     </dependency>
-
-
   </dependencies>
+
+  <profiles>
+    <profile>
+      <id>isHeadless</id>
+      <activation>
+        <property>
+          <name>headlessTest</name>
+          <value>true</value>
+        </property>
+      </activation>
+      <properties>
+        <monoclePlatform>Headless</monoclePlatform>
+      </properties>
+    </profile>
+    <profile>
+      <id>notHeadless</id>
+      <activation>
+        <property>
+          <name>headlessTest</name>
+          <value>false</value>
+        </property>
+      </activation>
+      <properties>
+        <forkCount>1</forkCount>
+      </properties>
+    </profile>
+  </profiles>
 
   <build>
     <plugins>
@@ -141,6 +169,7 @@
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-surefire-plugin</artifactId>
         <configuration>
+          <forkCount>${forkCount}</forkCount>
           <argLine>
             ${jacocoArgLine}
             <!-- from here: https://github.com/TestFX/TestFX/issues/638 -->
@@ -151,11 +180,9 @@
             <!-- from here: https://stackoverflow.com/questions/79278490/ -->
             -javaagent:${settings.localRepository}/org/mockito/mockito-core/${mockito.version}/mockito-core-${mockito.version}.jar
             <!-- from here: https://stackoverflow.com/questions/27403410/headless-testing-with-javafx-and-testfx -->
-            -Dglass.platform=Monocle
-            -Dmonocle.platform=Headless
-            -Djava.awt.headless=true
-            -Dtestfx.headless=true
-            -Dprism.order=sw
+            -Dmonocle.platform=${monoclePlatform}
+            -Djava.awt.headless=${headlessTest}
+            -Dtestfx.headless=${headlessTest}
             </argLine>
           <skipTests>${skipTests}</skipTests>
         </configuration>
