@@ -6,48 +6,58 @@ import java.io.Serializable;
 import java.util.Objects;
 import java.util.UUID;
 
+// <Grok 4>
 /** Represents an option for a quiz question, with a text string and a unique identifier. */
 public class Option implements Serializable {
-  private final String optionString;
+  private final String text;
   private final UUID id;
+  // </Grok 4>
 
+  // <Grok 4>
   /**
    * Constructs an Option with the specified text and ID.
    *
-   * @param optionString the text of the option
+   * @param text the text of the option
    * @param id the unique identifier for the option
    */
   @JsonCreator
-  public Option(@JsonProperty("optionString") String optionString, @JsonProperty("id") UUID id) {
+  public Option(@JsonProperty("text") String text, @JsonProperty("id") UUID id) {
+    // </Grok 4>
     Objects.requireNonNull(id);
-    Objects.requireNonNull(optionString);
-    this.optionString = optionString;
+    Objects.requireNonNull(text);
+    this.text = text;
     this.id = id;
   }
 
+  // <Grok 4>
   /**
    * Constructs an Option with the specified text and a random UUID.
    *
-   * @param optionString the text of the option
+   * @param text the text of the option
    */
-  public Option(String optionString) {
-    this(optionString, UUID.randomUUID());
+  // </Grok 4>
+  public Option(String text) {
+    this(text, UUID.randomUUID());
   }
 
+  // <Grok 4>
   /**
    * Gets the text of the option.
    *
    * @return the option text
    */
-  public String getOptionString() {
-    return optionString;
+  // </Grok 4>
+  public String getText() {
+    return text;
   }
 
+  // <Grok 4>
   /**
    * Gets the unique identifier of the option.
    *
    * @return the option's UUID
    */
+  // </Grok 4>
   public UUID getId() {
     return id;
   }

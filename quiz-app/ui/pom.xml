@@ -48,6 +48,7 @@
             <artifactId>hamcrest</artifactId>
             <scope>test</scope>
         </dependency>
+        
 
     </dependencies>
 
@@ -68,6 +69,8 @@
                         ${jacocoArgLine}
                         <!-- Fetched from here: https://github.com/TestFX/TestFX/issues/638 -->
                         --add-opens=javafx.graphics/com.sun.javafx.application=ALL-UNNAMED
+                        <!-- Fetched from here: https://stackoverflow.com/questions/79278490/mockito-is-currently-self-attaching-to-enable-the-inline-mock-maker-this-will-n -->
+						-javaagent:${settings.localRepository}/org/mockito/mockito-core/${mockito.version}/mockito-core-${mockito.version}.jar
                     </argLine>
                     <skipTests>${skipTests}</skipTests>
                 </configuration>

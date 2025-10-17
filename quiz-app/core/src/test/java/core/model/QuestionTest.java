@@ -11,12 +11,13 @@ import org.junit.jupiter.api.Test;
 /** Tests for the Question class. */
 public class QuestionTest {
 
+  // <Grok 4>
   @Test
   void testQuestionCreationAndGetters() {
     UUID correctId = UUID.randomUUID();
     Option[] options = {new Option("Wrong", UUID.randomUUID()), new Option("Right", correctId)};
     Question q = new Question("What is 2+2?", correctId, options);
-    assertEquals("What is 2+2?", q.getQuestion());
+    assertEquals("What is 2+2?", q.getQuestionText());
     assertEquals(2, q.getOptions().length);
     assertArrayEquals(options, q.getOptions());
   }
@@ -43,4 +44,5 @@ public class QuestionTest {
   void basicTest() {
     assertTrue(true);
   }
+  // </Grok 4>
 }
