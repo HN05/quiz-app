@@ -12,7 +12,6 @@ import java.nio.file.Files;
 import java.nio.file.StandardCopyOption;
 import javafx.scene.control.Label;
 import javafx.stage.Stage;
-import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.testfx.framework.junit5.ApplicationTest;
@@ -76,6 +75,8 @@ public class QuizPlayerTest extends ApplicationTest {
     clickOn("#nextButton");
     Label finalAnswer = lookup("#questionHeader").query();
     boolean correct = finalAnswer.getText().contains("100/400");
+    System.out.println(finalAnswer);
+    sleep(5000);
     assertTrue(correct);
     clickOn("#nextButton");
     assertInstanceOf(HomeController.class, Main.getController());
