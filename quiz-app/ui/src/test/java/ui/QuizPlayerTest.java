@@ -9,7 +9,6 @@ import core.QuizSession;
 import core.QuizStorage;
 import core.model.Quiz;
 import java.io.IOException;
-import java.io.InputStream;
 import javafx.scene.control.Label;
 import javafx.stage.Stage;
 import org.junit.jupiter.api.DisplayName;
@@ -24,11 +23,9 @@ public class QuizPlayerTest extends ApplicationTest {
   @Override
   public void start(Stage stage) throws IOException {
     Main.loadHome();
-    /* InputStream filePath = QuizPlayerTest.class.getClassLoader().getResourceAsStream("quiz.json"); */
     String path = getClass().getClassLoader().getResource("quiz.json").getPath();
     QuizStorage storage = new FileQuizStorage();
     Quiz quiz = storage.load(path);
-    /* Quiz quiz = storage.load(filePath); */
     QuizSession session = QuizSession.getInstance();
     session.setQuiz(quiz);
     Main.setRoot("QuizPlayer");
