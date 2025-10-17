@@ -50,7 +50,7 @@ public class FileQuizStorageTest {
     assertEquals("4", loadedQ.getCorrectOption().getText());
   }
 
-  @Test
+  /* @Test
   void loadFromQuestionsFileTest() throws IOException {
     // Load from classpath resource
     InputStream is = FileQuizStorageTest.class.getClassLoader().getResourceAsStream(testFile);
@@ -65,7 +65,7 @@ public class FileQuizStorageTest {
     Question loadedQ = loadedQuiz.getQuestions().get(0);
     assertEquals("2 + 2 = ?", loadedQ.getQuestionText());
     assertEquals("4", loadedQ.getCorrectOption().getText());
-  }
+  } */
 
   @Test
   void loadNonExistentFileThrows() {

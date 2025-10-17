@@ -25,7 +25,7 @@ public class QuizSessionTest {
   void setUp() throws URISyntaxException {
     session = QuizSession.getInstance();
 
-    // Nullstiller private felter
+    // reset state of singleton between tests
     setPrivate(session, "score", 0);
     setPrivate(session, "isFinished", false);
     setPrivate(session, "isCorrect", false);
@@ -43,7 +43,7 @@ public class QuizSessionTest {
   }
 
   private static Question makeQuestion(String text, UUID correctId) {
-    Option o1 = new Option("Riktig", correctId); // matcher correctId
+    Option o1 = new Option("Riktig", correctId); 
     Option o2 = new Option("Feil 1", UUID.randomUUID());
     Option o3 = new Option("Feil 2", UUID.randomUUID());
     Option o4 = new Option("Feil 3", UUID.randomUUID());

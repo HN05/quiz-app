@@ -27,6 +27,9 @@ public interface QuizStorage {
    */
   Quiz load(String filename) throws IOException;
 
+
+
+
   /**
    * Loads a Quiz from an InputStream.
    *
@@ -34,5 +37,7 @@ public interface QuizStorage {
    * @return the loaded Quiz
    * @throws IOException if an I/O error occurs
    */
-  Quiz load(InputStream inputStream) throws IOException;
+ /*  Quiz load(InputStream inputStream) throws IOException; */
+
+  
 }
