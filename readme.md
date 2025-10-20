@@ -1,4 +1,4 @@
-# Quiz app 
+# Quiz app
 
 [Open repository in Eclipse Che](https://che.stud.ntnu.no/#https://git.ntnu.no/IT1901-2025-groups/gr2503)
 
@@ -6,7 +6,7 @@
 > This app requires sdkman to be installed
 
 ## Content description
-This is a quiz application that lets the user make and answer quizzes. We have three main moduels: core, ui and persistence. Core contains the quiz logic, Ui provides the JavaFX interface and Persistence loads and stores quizzes as JSON files. 
+This is a quiz application that lets the user make and answer quizzes. We have three main moduels: core, ui and persistence. Core contains the quiz logic, Ui provides the JavaFX interface and Persistence loads and stores quizzes as JSON files.
 
 ## Links
 
@@ -38,11 +38,11 @@ Run this to activate environment `sdk env`
 #### Run mvn clean install
 ```sh
 root/> cd quiz-app
-root/quiz-app> mvn clean install  
+root/quiz-app> mvn clean install
 ```
 #### Run the javafx
 ```sh
-root/quiz-app> cd ui  
+root/quiz-app> cd ui
 root/quiz-app/ui> mvn javafx:run
 ```
 ## How to play
@@ -67,7 +67,7 @@ The `report-aggregate` module is responsible for aggregating all the jacoco repo
 
 
 ## Repository Structure
-This repository contains the source code and documentation for the **Quiz App** project.  
+This repository contains the source code and documentation for the **Quiz App** project.
 The main coding project is located inside the [`quiz-app`](quiz-app) folder.
 
 The project is structured into three main modules:
