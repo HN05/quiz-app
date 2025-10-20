@@ -5,6 +5,7 @@ import core.model.Quiz;
 import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import java.io.IOException;
 import java.util.Iterator;
+import java.util.Objects;
 import java.util.UUID;
 
 /**
@@ -18,9 +19,6 @@ public class QuizSession {
    * application.
    */
   private static final QuizSession instance = new QuizSession();
-
-  /** The currently loaded quiz. Null if no quiz is loaded. */
-  private Quiz currentQuiz;
 
   /**
    * The current question being presented to the user. Null if no quiz is loaded or quiz is
@@ -139,6 +137,11 @@ public class QuizSession {
    * @param optionId the UUID of the selected option
    */
   public void sumbitAnswer(UUID optionId) {
+    Objects.requireNonNull(optionId);
+    if (!currentQuestion.containsOptionId(optionId)) {
+      throw new IllegalArgumentException("None of the options have the given option id");
+    }
+
     if (optionId.equals(currentQuestion.getCorrectOptionId())) {
       endTimeMillis = System.currentTimeMillis();
       score += calculateScoreIncrement(startTimeMillis, endTimeMillis);
@@ -158,6 +161,12 @@ public class QuizSession {
    * @throws IOException if an error occurs while loading the file
    */
   public void loadQuiz(QuizStorage storage, String filename) throws IOException {
+    Objects.requireNonNull(storage);
+    Objects.requireNonNull(filename);
+    if (filename.isEmpty()) {
+      throw new IllegalArgumentException("Filename can't be empty");
+    }
+
     Quiz quiz = storage.load(filename);
     setQuiz(quiz);
   }
@@ -168,10 +177,10 @@ public class QuizSession {
    * @param quiz The quiz to use from now on
    */
   public void setQuiz(Quiz quiz) {
+    Objects.requireNonNull(quiz);
     reset();
-    this.currentQuiz = quiz;
-    this.iterator = currentQuiz.iterator();
-    this.totalQuestions = currentQuiz.getQuestions().size();
+    this.iterator = quiz.iterator();
+    this.totalQuestions = quiz.getQuestions().size();
     nextQuestion();
   }
 

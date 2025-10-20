@@ -65,7 +65,7 @@ public class QuizSessionTest {
     assertTrue(session.isCorrect(), "isCorrect should be true if the answer is correct");
 
     // If wrong anser
-    session.sumbitAnswer(UUID.randomUUID());
+    session.sumbitAnswer(q.getOptions()[2].getId());
     assertEquals(1, session.getScore());
     assertFalse(session.isCorrect(), "isCorrect should be false if the answer is wrong");
   }
@@ -77,9 +77,9 @@ public class QuizSessionTest {
     // Creating a hardcoded quiz
     Option o1 = new Option("3", UUID.randomUUID());
     Option[] options = new Option[] {o1};
-    Question q1 = new Question("Hva er 2 + 3?", UUID.randomUUID(), options);
-    Question q2 = new Question("Hva er 3 + 4?", UUID.randomUUID(), options);
-    Question q3 = new Question("Hva er 4 + 5?", UUID.randomUUID(), options);
+    Question q1 = makeQuestion("question 1", UUID.randomUUID());
+    Question q2 = makeQuestion("question 2", UUID.randomUUID());
+    Question q3 = makeQuestion("question 3", UUID.randomUUID());
     ArrayList<Question> question = new ArrayList<Question>(List.of(q1, q2, q3));
     Quiz testQuiz = new Quiz(question, "testquiz");
 
