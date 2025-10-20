@@ -1,3 +1,5 @@
+// <Grok 4>
+
 package ui;
 
 import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
@@ -202,3 +204,5 @@ public class FilePickerController implements Initializable {
     alert.showAndWait();
   }
 }
+
+// </Grok 4>

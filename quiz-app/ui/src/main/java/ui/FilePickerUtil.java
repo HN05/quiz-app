@@ -72,8 +72,7 @@ public class FilePickerUtil {
     stage.showAndWait();
     return controller;
   }
-
-  // <Grok 4>
+  
   /**
    * Opens a file chooser dialog to select an existing JSON quiz file from the quiz-archive
    * directory. If no file is selected or the dialog is canceled, returns an empty Optional.
