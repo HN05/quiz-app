@@ -5,6 +5,7 @@ import core.model.Quiz;
 import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import java.io.IOException;
 import java.util.Iterator;
+import java.util.Objects;
 import java.util.UUID;
 
 // <Grok 4>
@@ -23,12 +24,6 @@ public class QuizSession {
   // <\Grok 4>
   private static final QuizSession instance = new QuizSession();
 
-  // <Grok 4>
-  /** The currently loaded quiz. Null if no quiz is loaded. */
-  // <\Grok 4>
-  private Quiz currentQuiz;
-
-  // <Grok 4>
   /**
    * The current question being presented to the user. Null if no quiz is loaded or quiz is
    * finished.
@@ -175,6 +170,11 @@ public class QuizSession {
    */
   // <\Grok 4>
   public void sumbitAnswer(UUID optionId) {
+    Objects.requireNonNull(optionId);
+    if (!currentQuestion.containsOptionId(optionId)) {
+      throw new IllegalArgumentException("None of the options have the given option id");
+    }
+
     if (optionId.equals(currentQuestion.getCorrectOptionId())) {
       endTimeMillis = System.currentTimeMillis();
       score += calculateScoreIncrement(startTimeMillis, endTimeMillis);
@@ -197,6 +197,12 @@ public class QuizSession {
   
   // <\Grok 4>
   public void loadQuiz(QuizStorage storage, String filename) throws IOException {
+    Objects.requireNonNull(storage);
+    Objects.requireNonNull(filename);
+    if (filename.isEmpty()) {
+      throw new IllegalArgumentException("Filename can't be empty");
+    }
+
     Quiz quiz = storage.load(filename);
     setQuiz(quiz);
   }
@@ -209,10 +215,10 @@ public class QuizSession {
    */
   // <\Grok 4>
   public void setQuiz(Quiz quiz) {
+    Objects.requireNonNull(quiz);
     reset();
-    this.currentQuiz = quiz;
-    this.iterator = currentQuiz.iterator();
-    this.totalQuestions = currentQuiz.getQuestions().size();
+    this.iterator = quiz.iterator();
+    this.totalQuestions = quiz.getQuestions().size();
     nextQuestion();
   }
 

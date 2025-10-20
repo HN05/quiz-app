@@ -25,6 +25,9 @@ public class Option implements Serializable {
     // </Grok 4>
     Objects.requireNonNull(id);
     Objects.requireNonNull(text);
+    if (text.isEmpty()) {
+      throw new IllegalArgumentException("Option text can't be empty");
+    }
     this.text = text;
     this.id = id;
   }
