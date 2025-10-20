@@ -9,7 +9,7 @@ import java.util.UUID;
 import org.junit.jupiter.api.Test;
 
 /** Tests for the Question class. */
-public class QuestionTest {
+class QuestionTest {
 
   @Test
   void testQuestionCreationAndGetters() {

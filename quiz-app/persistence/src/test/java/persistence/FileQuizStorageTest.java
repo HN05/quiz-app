@@ -17,7 +17,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 /** Tests for the FileQuizStorage class. */
-public class FileQuizStorageTest {
+class FileQuizStorageTest {
   @TempDir Path tempDir; // is removed automatically
   private final String tempFile = "temp_test.json";
   private final String testFile = "test.json";

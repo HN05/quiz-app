@@ -11,7 +11,7 @@ import java.util.UUID;
 import org.junit.jupiter.api.Test;
 
 /** Tests for the Quiz class. */
-public class QuizTest {
+class QuizTest {
   private UUID testCorrectId = UUID.randomUUID();
   private Question testQuestion =
       new Question(

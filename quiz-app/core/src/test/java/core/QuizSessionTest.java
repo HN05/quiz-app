@@ -18,7 +18,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 /** Test for the QuizSession class. */
-public class QuizSessionTest {
+class QuizSessionTest {
   private QuizSession session;
 
   @BeforeEach
