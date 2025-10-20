@@ -69,15 +69,22 @@ public class QuizPlayerTest extends ApplicationTest {
     clickOn("#answer4");
     assertEquals(wrongString, feedbackLabel.getText());
     clickOn("#nextButton");
+
     // Wrong
     clickOn("#answer3");
     assertEquals(wrongString, feedbackLabel.getText());
     clickOn("#nextButton");
+
+    // Wrong
+    clickOn("#answer3");
+    assertEquals(wrongString, feedbackLabel.getText());
+
+    clickOn("#nextButton");
     Label finalAnswer = lookup("#questionHeader").query();
-    boolean correct = finalAnswer.getText().contains("100/400");
     System.out.println(finalAnswer);
-    sleep(5000);
+    boolean correct = finalAnswer.getText().contains("100/500");
     assertTrue(correct);
+
     clickOn("#nextButton");
     assertInstanceOf(HomeController.class, Main.getController());
   }
