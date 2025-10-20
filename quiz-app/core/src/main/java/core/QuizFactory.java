@@ -146,7 +146,7 @@ public class QuizFactory {
     }
     if (questions.size() == 0) {
       return Optional.empty();
-    } 
+    }
     return Optional.of(new Quiz(questions, name));
   }
 }

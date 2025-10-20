@@ -43,7 +43,7 @@ public class QuizSessionTest {
   }
 
   private static Question makeQuestion(String text, UUID correctId) {
-    Option o1 = new Option("Riktig", correctId); 
+    Option o1 = new Option("Riktig", correctId);
     Option o2 = new Option("Feil 1", UUID.randomUUID());
     Option o3 = new Option("Feil 2", UUID.randomUUID());
     Option o4 = new Option("Feil 3", UUID.randomUUID());

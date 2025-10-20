@@ -121,7 +121,7 @@ public class CreateQuizController implements Controller, Initializable {
     }
 
     String[] optionTexts = viewHelper.getOptionTexts();
-    
+
     // Check at least 2 options have text
     int nonEmptyOptions = 0;
     for (String option : optionTexts) {
