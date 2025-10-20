@@ -1,9 +1,7 @@
-type(scope): <short title>
+type(scope): <short title> (#num)
 
 <longer desc of changes>
 
-# Choose either works on or closes, see num in branch below for issue num
-Works on / Closes #Issuenum
 # Optionally if coauthored use line below
 #Co-authored-by: name <name@stud.ntnu.no>
 #
