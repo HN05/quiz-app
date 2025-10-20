@@ -5,6 +5,8 @@ quiz-archive/*
 # ignore jacoco folder
 quiz-app/jacoco
 
+quiz-app/package
+
 # ignore maven build folder
 target/
 ui/target/
