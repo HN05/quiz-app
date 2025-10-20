@@ -121,7 +121,7 @@ public class CreateQuizController implements Controller, Initializable {
     }
 
     String[] optionTexts = viewHelper.getOptionTexts();
-
+    
     // Check at least 2 options have text
     int nonEmptyOptions = 0;
     for (String option : optionTexts) {
@@ -134,10 +134,18 @@ public class CreateQuizController implements Controller, Initializable {
       return;
     }
 
+    String[] cleanedOptions = new String[nonEmptyOptions];
+    int index = 0;
+    for (String option : optionTexts) {
+      if (!option.isEmpty()) {
+        cleanedOptions[index] = option;
+        index++;
+      }
+    }
     // Determine correct option ID based on radio button
     int correctIndex = viewHelper.getCorrectIndex();
 
-    factory.addQuestion(questionText, optionTexts, correctIndex);
+    factory.addQuestion(questionText, cleanedOptions, correctIndex);
 
     updateListView();
     clearEditingMode();
