@@ -118,16 +118,13 @@ public class CreateQuizViewHelper {
 
   /**
    * Loads the given question's options into the text fields and selects the correct radio button.
-   * Assumes the question has exactly as many options as configured fields (typically 4).
+   * Assumes the question has exactly as many options as configured fields.
    *
    * @param question the question to load (must not be null)
    * @throws IllegalArgumentException if opts length is not 4
    */
   public void loadQuestion(Question question) {
     Option[] opts = question.getOptions();
-    if (opts.length != 4) {
-      throw new IllegalArgumentException("question does not have 4 options");
-    }
     UUID correctId = question.getCorrectOptionId();
     for (int i = 0; i < opts.length; i++) {
       Option opt = opts[i];

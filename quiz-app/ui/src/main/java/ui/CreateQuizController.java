@@ -30,8 +30,6 @@ import persistence.FileQuizStorage;
  * ensures validation (e.g., non-empty questions and at least two options) before processing
  * actions.
  *
- * @author Thobias Knudsen and Henrik Nordvik
- * @version 1.0
  * @see CreateQuizModule
  * @see CreateQuizViewHelper
  * @see persistence.FileQuizStorage
@@ -159,7 +157,7 @@ public class CreateQuizController implements Controller, Initializable {
    * @param event the action event from the button click
    */
   @FXML
-  public void handleRemoveQuestion(ActionEvent event) {
+  public void handleRemoveQuestion() {
     factory.removeCurrentQuestion();
     updateListView();
     clearEditingMode();
@@ -175,7 +173,7 @@ public class CreateQuizController implements Controller, Initializable {
    * @throws IOException if saving fails (e.g., file write error)
    */
   @FXML
-  public void handleSaveQuiz(ActionEvent event) {
+  public void handleSaveQuiz() {
 
     String name = quizNameField.getText().trim();
     if (name.isEmpty()) {
@@ -204,7 +202,7 @@ public class CreateQuizController implements Controller, Initializable {
       return;
     }
     viewHelper.showAlert(Alert.AlertType.INFORMATION, "Success", "Quiz saved successfully!");
-    handleBack(null);
+    handleBack();
   }
 
   /**
@@ -215,7 +213,7 @@ public class CreateQuizController implements Controller, Initializable {
    * @throws IOException if loading the FXML fails
    */
   @FXML
-  public void handleBack(ActionEvent event) {
+  public void handleBack() {
     try {
       Main.setRoot("Home");
     } catch (IOException e) {
