@@ -24,6 +24,10 @@
       <groupId>it1901</groupId>
       <artifactId>quiz-ui</artifactId>
     </dependency>
+    <dependency>
+      <groupId>it1901</groupId>
+      <artifactId>quiz-rest</artifactId>
+    </dependency>
   </dependencies>
   <build>
     <plugins>
