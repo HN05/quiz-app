@@ -124,7 +124,8 @@
               ${jacocoArgLine}
             </argLine>
             <skipTests>${skipTests}</skipTests>
-            <!-- from here https://maven.apache.org/surefire/maven-surefire-plugin/examples/fork-options-and-parallel-execution.html -->
+            <!-- from here
+            https://maven.apache.org/surefire/maven-surefire-plugin/examples/fork-options-and-parallel-execution.html -->
             <forkCount>1C</forkCount>
           </configuration>
         </plugin>
@@ -229,5 +230,6 @@
     <module>ui</module>
     <module>report-aggregate</module>
     <module>make-package</module>
+    <module>rest</module>
   </modules>
 </project>
