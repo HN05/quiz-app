@@ -35,9 +35,8 @@ public class QuestionTest {
   @Test
   void testGetCorrectOptionThrowsIfNotFound() {
     UUID fakeId = UUID.randomUUID();
-    Option[] options = {new Option("A", UUID.randomUUID())};
-    Question q = new Question("Test?", fakeId, options);
-    assertThrows(IllegalStateException.class, () -> q.getCorrectOption());
+    Option[] options = {new Option("A"), new Option("B")};
+    assertThrows(IllegalArgumentException.class, () -> new Question("Test?", fakeId, options));
   }
 
   @Test

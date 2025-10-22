@@ -5,7 +5,9 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import java.io.Serializable;
 import java.util.Arrays;
+import java.util.HashSet;
 import java.util.Objects;
+import java.util.Set;
 import java.util.UUID;
 
 
@@ -28,16 +30,37 @@ public class Question implements Serializable {
       @JsonProperty("questionText") String questionText,
       @JsonProperty("correctOptionId") UUID correctOptionId,
       @JsonProperty("options") Option[] options) {
+
     Objects.requireNonNull(questionText);
     Objects.requireNonNull(correctOptionId);
     Objects.requireNonNull(options);
     // <\Grok 4>
+  
     if (options.length > 4) {
       throw new IllegalArgumentException("Length of options can't be greater than 4");
     }
-    if (options.length == 0) {
-      throw new IllegalArgumentException("Options can't be empty");
+    if (options.length < 2) {
+      throw new IllegalArgumentException("Options must be at least 2");
     }
+
+    Set<String> optionTexts = new HashSet<>();
+    Set<UUID> optionIds = new HashSet<>();
+    for (var option : options) {
+      Objects.requireNonNull(option);
+      if (optionTexts.contains(option.getText())) {
+        throw new IllegalArgumentException("Two options can't have the same text in question");
+      }
+      if (optionIds.contains(option.getId())) {
+        throw new IllegalArgumentException("Two options can't have the same id in question");
+      }
+      optionTexts.add(option.getText());
+      optionIds.add(option.getId());
+    }
+
+    if (!optionIds.contains(correctOptionId)) {
+      throw new IllegalArgumentException("None of the options have the correct option id");
+    }
+
     this.questionText = questionText;
     this.correctOptionId = correctOptionId;
     this.options = Arrays.copyOf(options, options.length);
@@ -94,5 +117,16 @@ public class Question implements Serializable {
   // <\Grok 4>
   public String getQuestionText() {
     return questionText;
+  }
+
+  /**
+   * Checks if option array contains the given id.
+   *
+   * @param id the id to check
+   * @return true if option array contains the id
+   */
+  public boolean containsOptionId(UUID id) {
+    var stream = Arrays.stream(options);
+    return stream.map(opt -> opt.getId()).anyMatch(optId -> optId.equals(id));
   }
 }

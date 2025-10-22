@@ -1,9 +1,12 @@
-# Quiz app 
+# Quiz app
 
 [Open repository in Eclipse Che](https://che.stud.ntnu.no/#https://git.ntnu.no/IT1901-2025-groups/gr2503)
 
 > [!IMPORTANT]
-> This app requires sdkman to be installed
+> This app requires sdkman to be installed and activated, run `sdk man install`
+
+## Content description
+This is a quiz application that lets the user make and answer quizzes. We have three main moduels: core, ui and persistence. Core contains the quiz logic, Ui provides the JavaFX interface and Persistence loads and stores quizzes as JSON files.
 
 ## Links
 
@@ -25,8 +28,7 @@
 - [Persistence](docs/release2/persistence.md)
 
 ## How to run
-The app can be run with a shell script called `run.sh` on mac or linux or a bat file `run.bat` on windows.
-So on mac/linux you can run `./run.sh` in the root folder, or `sh run.sh` if it does not have executable permission
+The app can be run by running this cmd `python3 run.py`
 Alternatively you could do the build and run steps manually below
 ### Manually run
 #### Activate env with sdkman
@@ -35,11 +37,11 @@ Run this to activate environment `sdk env`
 #### Run mvn clean install
 ```sh
 root/> cd quiz-app
-root/quiz-app> mvn clean install  
+root/quiz-app> mvn clean install
 ```
 #### Run the javafx
 ```sh
-root/quiz-app> cd ui  
+root/quiz-app> cd ui
 root/quiz-app/ui> mvn javafx:run
 ```
 ## How to play
@@ -47,6 +49,19 @@ Click 'load quiz' button on starting page to play a quiz.
 Then select the quiz you want to play from the list.
 It should already be populated with `test.json`
 To create a quiz create the 'creat quiz' button, which will take you to a screen to create a quiz.
+
+## Scripts
+There are a variety of python scripts at the root to help automate some cmds, to run them simply type `python3 script.py`
+> [!NOTE]
+> sdkman needs to be activated
+
+### Script list
+- `run.py`: Compiles and runs the app as fast as possible, no checks like spotbugs or checkstyle
+- `verify.py`: Runs all checks like spotbugs, checkstyle and tests
+- `jacoco.py`: Runs all tests and opens the jacoco html file in the browser
+- `format.py`: Runs autoformatting and spits out remaining formatting errors
+- `autoformat.py`: Only runs autoformatting (used by pre-commit)
+- `build.py`: Builds the project package and puts it in `quiz-app/package`
 
 ## Tests
 For all tests do `cd quiz-app`
@@ -64,7 +79,7 @@ The `report-aggregate` module is responsible for aggregating all the jacoco repo
 
 
 ## Repository Structure
-This repository contains the source code and documentation for the **Quiz App** project.  
+This repository contains the source code and documentation for the **Quiz App** project.
 The main coding project is located inside the [`quiz-app`](quiz-app) folder.
 
 The project is structured into three main modules:
