@@ -95,12 +95,12 @@ public class CreateQuizViewHelper {
    * @throws IllegalStateException if no radio button is selected or the selection is invalid
    */
   public int getCorrectIndex() {
-    RadioButton selectedRb = (RadioButton) toggleGroup.getSelectedToggle();
-    if (selectedRb == null) {
+    RadioButton selectedRadioButton = (RadioButton) toggleGroup.getSelectedToggle();
+    if (selectedRadioButton == null) {
       throw new IllegalStateException("One radio button should always be selected");
     }
     for (int i = 0; i < correctOptionButtons.size(); i++) {
-      if (selectedRb == correctOptionButtons.get(i)) {
+      if (selectedRadioButton == correctOptionButtons.get(i)) {
         return i;
       }
     }
@@ -124,14 +124,14 @@ public class CreateQuizViewHelper {
    * @throws IllegalArgumentException if opts length is not 4
    */
   public void loadQuestion(Question question) {
-    Option[] opts = question.getOptions();
+    Option[] options = question.getOptions();
     UUID correctId = question.getCorrectOptionId();
-    for (int i = 0; i < opts.length; i++) {
-      Option opt = opts[i];
-      var field = options.get(i);
-      field.setText(opt.getText());
+    for (int i = 0; i < options.length; i++) {
+      Option option = options[i];
+      TextField field = this.options.get(i);
+      field.setText(option.getText());
 
-      if (opt.getId().equals(correctId)) {
+      if (option.getId().equals(correctId)) {
         toggleGroup.selectToggle(correctOptionButtons.get(i));
       }
     }
