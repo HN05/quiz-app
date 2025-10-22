@@ -7,12 +7,14 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.UUID;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 /** Tests for the Question class. */
 class QuestionTest {
 
   @Test
+  @DisplayName("Tests Question constructor and getters")
   void testQuestionCreationAndGetters() {
     for (int length = 2; length <= 4; length++) {
       Option[] options = DummyQuizData.getDummyOptionArray(length);
@@ -26,6 +28,7 @@ class QuestionTest {
   }
 
   @Test
+  @DisplayName("Tests invalid args to constructor")
   void testInvalidInit() {
     Option[] options = DummyQuizData.getDummyOptionArray(4);
 
