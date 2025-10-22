@@ -13,6 +13,7 @@ import org.junit.jupiter.api.Test;
 /** Tests for the Question class. */
 class QuestionTest {
 
+  // <Grok 4>
   @Test
   @DisplayName("Tests Question constructor and getters")
   void testQuestionCreationAndGetters() {
@@ -69,4 +70,5 @@ class QuestionTest {
     assertThrows(
         NullPointerException.class, () -> new Question("Test?", nullOpt[0].getId(), nullOpt));
   }
+  // </Grok 4>
 }

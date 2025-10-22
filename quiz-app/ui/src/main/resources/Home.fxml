@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Start of Grok 4 -->
+<!-- Grok 4 -->
 
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
@@ -26,4 +26,4 @@
       </VBox>
    </children>
 </AnchorPane>
-<!-- End of Grok 4 -->
+<!-- /Grok 4 -->
