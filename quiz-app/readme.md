@@ -3,7 +3,6 @@ A learning-based quiz application that lets users create their own quizzes or ta
 
 ## Links
 - [Userstories](/../gr2503/docs/userstories.md)
-- [readme-release1](/../gr2503/docs/release1/readme.md)
 - [RootReadme](/../gr2503/readme.md)
 - [readme-release1](/../gr2503/docs/release1/readme.md)
 - [readme-release2](/../gr2503/docs/release2/readme.md)
