@@ -10,7 +10,6 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
 
-
 // <Grok 4>
 /** Represents a quiz question with a text, a correct option ID, and an array of options. */
 public class Question implements Serializable {
@@ -35,7 +34,7 @@ public class Question implements Serializable {
     Objects.requireNonNull(correctOptionId);
     Objects.requireNonNull(options);
     // <\Grok 4>
-  
+
     if (options.length > 4) {
       throw new IllegalArgumentException("Length of options can't be greater than 4");
     }

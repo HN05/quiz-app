@@ -15,7 +15,7 @@ import javafx.scene.control.Label;
  */
 // <\Grok 4>
 public class QuizPlayerViewHelper {
-  
+
   // <Grok 4>
   /** The list of buttons representing answer options in the quiz. */
   // <\Grok 4>

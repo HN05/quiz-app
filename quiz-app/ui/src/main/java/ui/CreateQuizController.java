@@ -153,8 +153,7 @@ public class CreateQuizController implements Controller, Initializable {
     clearEditingMode();
     questionsList.getSelectionModel().clearSelection();
   }
-  
-  
+
   /**
    * Handles the "Remove Question" button click. Removes the currently selected question from the
    * factory, refreshes the list, and clears the editing mode.
@@ -229,7 +228,7 @@ public class CreateQuizController implements Controller, Initializable {
       e.printStackTrace();
     }
   }
-  
+
   /**
    * Clears the editing mode by resetting the factory, clearing UI fields, and resetting the add
    * button text.

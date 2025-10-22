@@ -71,7 +71,7 @@ public class HomeController implements Controller {
     try {
       Main.setRoot("CreateQuiz");
     } catch (IOException e) {
-      // <\Grok 4>  
+      // <\Grok 4>
       throw new RuntimeException("Failed to navigate to create quiz view", e);
     }
   }
