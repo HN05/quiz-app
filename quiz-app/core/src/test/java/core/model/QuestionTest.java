@@ -11,6 +11,7 @@ import org.junit.jupiter.api.Test;
 /** Tests for the Question class. */
 public class QuestionTest {
 
+  // <Grok 4>
   @Test
   void testQuestionCreationAndGetters() {
     UUID correctId = UUID.randomUUID();
@@ -34,13 +35,13 @@ public class QuestionTest {
   @Test
   void testGetCorrectOptionThrowsIfNotFound() {
     UUID fakeId = UUID.randomUUID();
-    Option[] options = {new Option("A", UUID.randomUUID())};
-    Question q = new Question("Test?", fakeId, options);
-    assertThrows(IllegalStateException.class, () -> q.getCorrectOption());
+    Option[] options = {new Option("A"), new Option("B")};
+    assertThrows(IllegalArgumentException.class, () -> new Question("Test?", fakeId, options));
   }
 
   @Test
   void basicTest() {
     assertTrue(true);
   }
+  // </Grok 4>
 }

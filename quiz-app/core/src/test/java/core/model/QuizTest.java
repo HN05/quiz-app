@@ -12,11 +12,18 @@ import org.junit.jupiter.api.Test;
 
 /** Tests for the Quiz class. */
 public class QuizTest {
+  private UUID testCorrectId = UUID.randomUUID();
+  private Question testQuestion =
+      new Question(
+          "Q1?", testCorrectId, new Option[] {new Option("A", testCorrectId), new Option("B")});
+  private Question testQuestion2 =
+      new Question(
+          "Q2?", testCorrectId, new Option[] {new Option("B", testCorrectId), new Option("A")});
 
+  // <Grok 4>
   @Test
   void testQuizCreationAndName() {
-    Question q1 = new Question("Q1?", UUID.randomUUID(), new Option[] {new Option("A")});
-    List<Question> questions = List.of(q1);
+    List<Question> questions = List.of(testQuestion);
     Quiz quiz = new Quiz(questions, "Math Quiz");
     assertEquals("Math Quiz", quiz.getName());
     assertEquals(1, quiz.getQuestions().size());
@@ -24,24 +31,22 @@ public class QuizTest {
 
   @Test
   void testQuizIteration() {
-    Question q1 = new Question("Q1?", UUID.randomUUID(), new Option[] {new Option("A")});
-    Question q2 = new Question("Q2?", UUID.randomUUID(), new Option[] {new Option("B")});
-    List<Question> questions = List.of(q1, q2);
+    List<Question> questions = List.of(testQuestion, testQuestion2);
     Quiz quiz = new Quiz(questions, "Test Quiz");
     Iterator<Question> it = quiz.iterator();
     assertTrue(it.hasNext());
-    assertEquals(q1, it.next());
+    assertEquals(testQuestion, it.next());
     assertTrue(it.hasNext());
-    assertEquals(q2, it.next());
+    assertEquals(testQuestion2, it.next());
     assertFalse(it.hasNext());
   }
 
   @Test
   void testImmutableQuestionsList() {
-    Question q = new Question("Q?", UUID.randomUUID(), new Option[] {new Option("A")});
-    List<Question> original = new ArrayList<>(List.of(q));
+    List<Question> original = new ArrayList<>(List.of(testQuestion));
     Quiz quiz = new Quiz(original, "Quiz");
-    original.add(new Question("Extra", UUID.randomUUID(), new Option[] {new Option("B")}));
+    original.add(testQuestion2);
     assertEquals(1, quiz.getQuestions().size());
   }
+  // </Grok 4>
 }

@@ -14,6 +14,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 /** Test for the QuizSession class. */
@@ -64,7 +65,7 @@ public class QuizSessionTest {
     assertTrue(session.isCorrect(), "isCorrect should be true if the answer is correct");
 
     // If wrong anser
-    session.sumbitAnswer(UUID.randomUUID());
+    session.sumbitAnswer(q.getOptions()[2].getId());
     assertEquals(1, session.getScore());
     assertFalse(session.isCorrect(), "isCorrect should be false if the answer is wrong");
   }
@@ -76,9 +77,9 @@ public class QuizSessionTest {
     // Creating a hardcoded quiz
     Option o1 = new Option("3", UUID.randomUUID());
     Option[] options = new Option[] {o1};
-    Question q1 = new Question("Hva er 2 + 3?", UUID.randomUUID(), options);
-    Question q2 = new Question("Hva er 3 + 4?", UUID.randomUUID(), options);
-    Question q3 = new Question("Hva er 4 + 5?", UUID.randomUUID(), options);
+    Question q1 = makeQuestion("question 1", UUID.randomUUID());
+    Question q2 = makeQuestion("question 2", UUID.randomUUID());
+    Question q3 = makeQuestion("question 3", UUID.randomUUID());
     ArrayList<Question> question = new ArrayList<Question>(List.of(q1, q2, q3));
     Quiz testQuiz = new Quiz(question, "testquiz");
 
@@ -100,5 +101,22 @@ public class QuizSessionTest {
     Question fourthQ = session.nextQuestion();
     assertNull(fourthQ);
     assertTrue(session.isFinished());
+  }
+
+  @Test
+  @DisplayName("TestCalculateScoreIncrement")
+  void testCalculateScoreIncrement() {
+
+    var result = session.calculateScoreIncrement(0L, 1000L);
+    assertEquals(100, result);
+
+    result = session.calculateScoreIncrement(0L, 5000L);
+    assertEquals(100, result);
+
+    result = session.calculateScoreIncrement(0L, 20000L);
+    assertEquals(85, result);
+
+    result = session.calculateScoreIncrement(5000L, 60000L);
+    assertEquals(50, result);
   }
 }

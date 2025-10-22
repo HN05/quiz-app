@@ -3,9 +3,4 @@
 	<Match>
 		<Bug pattern="CT_CONSTRUCTOR_THROW" />
 	</Match>
-    <!-- Testability -->
-    <Match>
-        <Bug pattern="EI_EXPOSE_REP" />
-        <Class name="ui.AppController" />
-    </Match>
 </FindBugsFilter>
