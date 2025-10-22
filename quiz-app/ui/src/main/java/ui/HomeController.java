@@ -1,7 +1,6 @@
 package ui;
 
 import core.QuizSession;
-import core.QuizStorage;
 import core.model.Quiz;
 import java.io.File;
 import java.io.IOException;
@@ -9,6 +8,7 @@ import java.util.Optional;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import persistence.FileQuizStorage;
+import persistence.QuizStorage;
 
 // <Grok 4>
 /**

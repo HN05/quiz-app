@@ -1,4 +1,4 @@
-package core;
+package persistence;
 
 import core.model.Quiz;
 import java.io.IOException;

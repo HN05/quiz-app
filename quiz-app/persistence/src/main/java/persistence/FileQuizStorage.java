@@ -1,7 +1,6 @@
 package persistence;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import core.QuizStorage;
 import core.model.Quiz;
 import java.io.File;
 import java.io.IOException;
