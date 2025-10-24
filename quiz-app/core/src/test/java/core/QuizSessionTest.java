@@ -30,6 +30,7 @@ class QuizSessionTest {
   @BeforeEach
   void setUp() {
     session = QuizSession.getInstance();
+
     quiz = DummyQuizData.getDummyQuiz();
     session.setQuiz(quiz);
   }
@@ -43,7 +44,7 @@ class QuizSessionTest {
         () -> session.sumbitAnswer(null),
         () -> session.loadQuiz(null, "hello.png"));
   }
-
+  
   @Test
   @DisplayName("Test throw if passing illegal args")
   void testIllegalArgs() {

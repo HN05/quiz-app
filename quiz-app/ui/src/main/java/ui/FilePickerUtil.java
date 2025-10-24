@@ -24,15 +24,15 @@ public class FilePickerUtil {
 
   // <Grok 4>
   /**
-   * Creates and configures a FileChooser for JSON quiz files.
+   * Creates and configures a FileChooser for JSON quiz files. If Quiz-Archive folder is not
+   * present, defaults to home folder.
    *
    * @return a new FileChooser instance with JSON filter and initial directory set to quiz-archive
    */
   // <\Grok 4>
   private static FileChooser createFileChooser() {
     FileChooser chooser = new FileChooser();
-    chooser.setInitialDirectory(
-        SAVE_DIR); // TODO: Will throw exception if quiz-archive is moved? Fix next release.
+    chooser.setInitialDirectory(SAVE_DIR);
     chooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("JSON Files", "*.json"));
     return chooser;
   }
@@ -52,7 +52,15 @@ public class FilePickerUtil {
     }
     FileChooser chooser = createFileChooser();
     chooser.setTitle("Load Quiz");
-    return Optional.ofNullable(chooser.showOpenDialog(window));
+
+    try {
+      var fc = Optional.ofNullable(chooser.showOpenDialog(window));
+      return fc;
+    } catch (IllegalArgumentException e) {
+      chooser.setInitialDirectory(new File(System.getProperty("user.home")));
+      var fc = Optional.ofNullable(chooser.showOpenDialog(window));
+      return fc;
+    }
   }
 
   // <Grok 4>

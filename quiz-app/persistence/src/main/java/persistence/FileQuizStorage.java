@@ -53,7 +53,6 @@ public class FileQuizStorage implements QuizStorage {
    * @throws IOException if an I/O error occurs
    */
   public Quiz load(InputStream inputStream) throws IOException {
-    Objects.requireNonNull(inputStream);
     return mapper.readValue(inputStream, Quiz.class);
   }
 }

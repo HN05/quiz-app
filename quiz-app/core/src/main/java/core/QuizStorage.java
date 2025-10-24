@@ -2,7 +2,6 @@ package core;
 
 import core.model.Quiz;
 import java.io.IOException;
-import java.io.InputStream;
 
 // <Grok 4>
 /**
@@ -32,15 +31,4 @@ public interface QuizStorage {
    */
   // <\Grok 4>
   Quiz load(String filename) throws IOException;
-
-  // <Grok 4>
-  /**
-   * Loads a Quiz from an InputStream.
-   *
-   * @param inputStream the InputStream to load from
-   * @return the loaded Quiz
-   * @throws IOException if an I/O error occurs
-   */
-  // <\Grok 4>
-  Quiz load(InputStream inputStream) throws IOException;
 }

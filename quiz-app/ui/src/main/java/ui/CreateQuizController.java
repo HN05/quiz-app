@@ -32,8 +32,6 @@ import persistence.FileQuizStorage;
  * ensures validation (e.g., non-empty questions and at least two options) before processing
  * actions.
  *
- * @author Thobias Knudsen and Henrik Nordvik
- * @version 1.0
  * @see CreateQuizModule
  * @see CreateQuizViewHelper
  * @see persistence.FileQuizStorage
@@ -143,10 +141,18 @@ public class CreateQuizController implements Controller, Initializable {
     }
     // </Grok 4>
 
+    String[] cleanedOptions = new String[nonEmptyOptions];
+    int index = 0;
+    for (String option : optionTexts) {
+      if (!option.isEmpty()) {
+        cleanedOptions[index] = option;
+        index++;
+      }
+    }
     // Determine correct option ID based on radio button
     int correctIndex = viewHelper.getCorrectIndex();
 
-    factory.addQuestion(questionText, optionTexts, correctIndex);
+    factory.addQuestion(questionText, cleanedOptions, correctIndex);
 
     // <Grok 4>
     updateListView();
@@ -157,12 +163,10 @@ public class CreateQuizController implements Controller, Initializable {
   /**
    * Handles the "Remove Question" button click. Removes the currently selected question from the
    * factory, refreshes the list, and clears the editing mode.
-   *
-   * @param event the action event from the button click
    */
   // </Grok 4>
   @FXML
-  public void handleRemoveQuestion(ActionEvent event) {
+  public void handleRemoveQuestion() {
     factory.removeCurrentQuestion();
     // <Grok 4>
     updateListView();
@@ -175,12 +179,11 @@ public class CreateQuizController implements Controller, Initializable {
    * exists, then prompts for a file location and saves the quiz as JSON using {@link
    * FileQuizStorage}. Shows success or error alerts accordingly.
    *
-   * @param event the action event from the button click
    * @throws IOException if saving fails (e.g., file write error)
    */
   // <\Grok 4>
   @FXML
-  public void handleSaveQuiz(ActionEvent event) {
+  public void handleSaveQuiz() {
 
     String name = quizNameField.getText().trim();
     if (name.isEmpty()) {
@@ -209,7 +212,7 @@ public class CreateQuizController implements Controller, Initializable {
       return;
     }
     viewHelper.showAlert(Alert.AlertType.INFORMATION, "Success", "Quiz saved successfully!");
-    handleBack(null);
+    handleBack();
   }
 
   // <Grok 4>
@@ -217,11 +220,10 @@ public class CreateQuizController implements Controller, Initializable {
    * Handles the "Back" button click (or programmatic navigation). Loads the Home.fxml view,
    * replacing the current root.
    *
-   * @param event the action event from the button click (nullable for programmatic calls)
    * @throws IOException if loading the FXML fails
    */
   @FXML
-  public void handleBack(ActionEvent event) {
+  public void handleBack() {
     try {
       Main.setRoot("Home");
     } catch (IOException e) {
