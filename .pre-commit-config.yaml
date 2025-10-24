@@ -5,11 +5,11 @@ repos:
     hooks:
     -   id: autoformat
         name: Auto format with spotless
-        entry: python autoformat.py # Use python since it is cross platform
+        entry: python3 format.py --skip-checkstyle
         language: system
     -   id: verify-code
         name: Verify project formatting and tests
-        entry: python verify.py
+        entry: python3 verify.py
         language: system
         stages: [pre-push]
         require_serial: true # Very important
