@@ -19,7 +19,7 @@ import persistence.FileQuizStorage;
 
 /** Tests the QuizPlayer.fxml + QuizPlayerController.java + QuizPlayerViewHelper.java. */
 @DisplayName("QuizPlay Test")
-public class QuizPlayerTest extends ApplicationTest {
+class QuizPlayerTest extends ApplicationTest {
 
   @Override
   public void start(Stage stage) throws IOException {
@@ -37,7 +37,7 @@ public class QuizPlayerTest extends ApplicationTest {
   }
 
   @Test
-  public void monotest() {
+  void monotest() {
     Label feedbackLabel = lookup("#feedback").query();
     String correctString = "Correct!";
     String wrongString = "Wrong!";

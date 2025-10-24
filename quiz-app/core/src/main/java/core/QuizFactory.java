@@ -19,16 +19,12 @@ import java.util.function.Consumer;
 // </Grok 4>
 public class QuizFactory {
   // <Grok 4>
-  /**
-   * List of questions in the quiz being built. 
-   */
+  /** List of questions in the quiz being built. */
   // </Grok 4>
   private List<Question> questions = new ArrayList<>();
 
   // <Grok 4>
-  /** 
-   * Index of the question currently being edited. -1 indicates a new question is being added. 
-   */
+  /** Index of the question currently being edited. -1 indicates a new question is being added. */
   // </Grok 4>
   private int editingIndex = -1; // -1 when adding question
 
@@ -72,7 +68,7 @@ public class QuizFactory {
       return Optional.of(questions.get(editingIndex));
     }
   }
- 
+
   // <Grok 4>
   /**
    * Adds or updates a question with the given text, options, and correct index. Assumes exactly 4
@@ -127,9 +123,7 @@ public class QuizFactory {
   }
 
   // <Grok 4>
-  /** 
-   * Resets the editing state to adding a new question. 
-   **/
+  /** Resets the editing state to adding a new question. */
   // </Grok 4>
   public void resetEditing() {
     editingIndex = -1;

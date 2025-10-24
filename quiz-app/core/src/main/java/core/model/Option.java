@@ -11,6 +11,7 @@ import java.util.UUID;
 public class Option implements Serializable {
   private final String text;
   private final UUID id;
+
   // </Grok 4>
 
   // <Grok 4>

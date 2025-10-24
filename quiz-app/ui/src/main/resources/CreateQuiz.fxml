@@ -21,7 +21,7 @@
          <!-- Question input -->
          <Label text="Question:" />
          <TextArea fx:id="questionTextArea" prefRowCount="3" wrapText="true" VBox.vgrow="NEVER" />
-         
+
          <!-- Options -->
          <Label text="Options (mark correct one):" />
          <VBox spacing="5">
@@ -42,16 +42,16 @@
                <TextField fx:id="option4Field" prefWidth="400" HBox.hgrow="ALWAYS" />
             </HBox>
          </VBox>
-         
+
          <Button fx:id="addQuestionButton" text="Add Question" onAction="#handleAddQuestion"
                  styleClass="answer-button" maxWidth="Infinity" />
-         
+
          <!-- List of questions -->
          <Label text="Added Questions:" />
          <ListView fx:id="questionsList" prefHeight="150" />
-         
+
          <Region VBox.vgrow="ALWAYS" />
-         
+
          <HBox spacing="20" alignment="CENTER">
             <Button fx:id="removeButton" text="Remove Question" onAction="#handleRemoveQuestion"
                     styleClass="answer-button" HBox.hgrow="NEVER" visible="false" />

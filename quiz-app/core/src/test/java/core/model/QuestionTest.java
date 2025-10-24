@@ -2,46 +2,71 @@ package core.model;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.UUID;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 /** Tests for the Question class. */
-public class QuestionTest {
+class QuestionTest {
 
-  // <Grok 4>
   @Test
+  @DisplayName("Tests Question constructor and getters")
   void testQuestionCreationAndGetters() {
-    UUID correctId = UUID.randomUUID();
-    Option[] options = {new Option("Wrong", UUID.randomUUID()), new Option("Right", correctId)};
-    Question q = new Question("What is 2+2?", correctId, options);
-    assertEquals("What is 2+2?", q.getQuestionText());
-    assertEquals(2, q.getOptions().length);
-    assertArrayEquals(options, q.getOptions());
+    for (int length = 2; length <= 4; length++) {
+      Option[] options = DummyQuizData.getDummyOptionArray(length);
+      Question question = new Question("Dummy question", options[length - 1].getId(), options);
+      assertEquals("Dummy question", question.getQuestionText());
+      assertArrayEquals(options, question.getOptions());
+      assertEquals(options[length - 1], question.getCorrectOption());
+      assertTrue(question.containsOptionId(options[0].getId()));
+      assertFalse(question.containsOptionId(UUID.randomUUID()));
+    }
   }
 
   @Test
-  void testGetCorrectOption() {
-    UUID correctId = new UUID(0, 0);
-    Option correct = new Option("4", correctId);
-    Option wrong = new Option("5", UUID.randomUUID());
-    Option[] options = {wrong, correct};
-    Question q = new Question("2 + 2 = ?", correctId, options);
-    assertEquals(correct, q.getCorrectOption());
-  }
+  @DisplayName("Tests invalid args to constructor")
+  void testInvalidInit() {
+    Option[] options = DummyQuizData.getDummyOptionArray(4);
 
-  @Test
-  void testGetCorrectOptionThrowsIfNotFound() {
-    UUID fakeId = UUID.randomUUID();
-    Option[] options = {new Option("A"), new Option("B")};
-    assertThrows(IllegalArgumentException.class, () -> new Question("Test?", fakeId, options));
-  }
+    // Test name
+    assertThrows(NullPointerException.class, () -> new Question(null, options[3].getId(), options));
+    assertThrows(
+        IllegalArgumentException.class, () -> new Question("", options[3].getId(), options));
 
-  @Test
-  void basicTest() {
-    assertTrue(true);
+    // Test id
+    UUID dummyId = UUID.randomUUID();
+    assertThrows(NullPointerException.class, () -> new Question("Test?", null, options));
+    assertThrows(IllegalArgumentException.class, () -> new Question("Test?", dummyId, options));
+
+    // Test options
+    assertThrows(NullPointerException.class, () -> new Question("Test?", options[3].getId(), null));
+
+    Option[] shortOption = DummyQuizData.getDummyOptionArray(1);
+    assertThrows(
+        IllegalArgumentException.class,
+        () -> new Question("Test?", shortOption[0].getId(), shortOption));
+
+    Option[] longOption = DummyQuizData.getDummyOptionArray(5);
+    assertThrows(
+        IllegalArgumentException.class,
+        () -> new Question("Test?", longOption[0].getId(), longOption));
+
+    Option[] equalName = {new Option("equal?"), new Option("equal?")};
+    assertThrows(
+        IllegalArgumentException.class,
+        () -> new Question("Test?", longOption[0].getId(), equalName));
+
+    Option[] equalId = {new Option("1", dummyId), new Option("2?", dummyId)};
+    assertThrows(
+        IllegalArgumentException.class,
+        () -> new Question("Test?", longOption[0].getId(), equalId));
+
+    Option[] nullOpt = {new Option("opt1"), new Option("opt2"), null};
+    assertThrows(
+        NullPointerException.class, () -> new Question("Test?", nullOpt[0].getId(), nullOpt));
   }
-  // </Grok 4>
 }
