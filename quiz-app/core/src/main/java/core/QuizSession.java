@@ -56,7 +56,7 @@ public class QuizSession {
 
   private long startTimeMillis;
   private long endTimeMillis;
-  
+
   // <Grok 4>
   /**
    * Iterator over the questions in the current quiz. Used for sequential navigation through
@@ -194,7 +194,7 @@ public class QuizSession {
    * @param filename the path to the quiz file
    * @throws IOException if an error occurs while loading the file
    */
-  
+
   // <\Grok 4>
   public void loadQuiz(QuizStorage storage, String filename) throws IOException {
     Objects.requireNonNull(storage);

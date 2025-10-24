@@ -1,106 +1,104 @@
 package core;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import core.model.Option;
+import core.model.DummyQuizData;
 import core.model.Question;
 import core.model.Quiz;
-import java.lang.reflect.Field;
-import java.net.URISyntaxException;
-import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 import java.util.UUID;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.function.Executable;
 
 /** Test for the QuizSession class. */
-public class QuizSessionTest {
+class QuizSessionTest {
   private QuizSession session;
+  private Quiz quiz;
+  private Random rand = new Random();
 
-  @BeforeEach
-  void setUp() throws URISyntaxException {
-    session = QuizSession.getInstance();
-
-    // reset state of singleton between tests
-    setPrivate(session, "score", 0);
-    setPrivate(session, "isFinished", false);
-    setPrivate(session, "isCorrect", false);
-    setPrivate(session, "currentQuestion", null);
-  }
-
-  private static void setPrivate(Object target, String fileName, Object value) {
-    try {
-      Field f = target.getClass().getDeclaredField(fileName);
-      f.setAccessible(true);
-      f.set(target, value);
-    } catch (ReflectiveOperationException e) {
-      throw new RuntimeException(e);
+  private <T extends Throwable> void batchAssertThrow(Class<T> exception, Executable... actions) {
+    for (Executable action : actions) {
+      assertThrows(exception, action);
     }
   }
 
-  private static Question makeQuestion(String text, UUID correctId) {
-    Option o1 = new Option("Riktig", correctId);
-    Option o2 = new Option("Feil 1", UUID.randomUUID());
-    Option o3 = new Option("Feil 2", UUID.randomUUID());
-    Option o4 = new Option("Feil 3", UUID.randomUUID());
-    Option[] options = new Option[] {o1, o2, o3, o4};
-    return new Question(text, correctId, options);
+  @BeforeEach
+  void setUp() {
+    session = QuizSession.getInstance();
+
+    quiz = DummyQuizData.getDummyQuiz();
+    session.setQuiz(quiz);
   }
 
-  /** Checks if increasing score for Quiz Session works. */
   @Test
-  void increaseScoreByCorrectAnswer() {
-    UUID correctId = UUID.randomUUID();
-    Question q = makeQuestion("Hva er 1 + 1?", correctId);
-    setPrivate(session, "currentQuestion", q);
-    setPrivate(session, "score", 0);
-
-    // If correct answer
-    session.sumbitAnswer(correctId);
-    assertEquals(1, session.getScore());
-    assertTrue(session.isCorrect(), "isCorrect should be true if the answer is correct");
-
-    // If wrong anser
-    session.sumbitAnswer(q.getOptions()[2].getId());
-    assertEquals(1, session.getScore());
-    assertFalse(session.isCorrect(), "isCorrect should be false if the answer is wrong");
+  @DisplayName("Test throw if passing null value")
+  void testThrowIfNull() {
+    batchAssertThrow(
+        NullPointerException.class,
+        () -> session.setQuiz(null),
+        () -> session.sumbitAnswer(null),
+        () -> session.loadQuiz(null, "hello.png"));
+  }
+  
+  @Test
+  @DisplayName("Test throw if passing illegal args")
+  void testIllegalArgs() {
+    batchAssertThrow(
+        IllegalArgumentException.class,
+        () ->
+            session.sumbitAnswer(
+                // random uuid will not be contained in one of the options
+                UUID.randomUUID()));
   }
 
-  /** Checks if has next question works. */
+  private void testCurrentQuiz(List<Question> questionList) {
+    assertEquals(session.getScore(), 0);
+    int length = session.getTotalQuestions();
+
+    for (int i = 0; i < length; i++) {
+      Question currentQuestion = questionList.get(i);
+      assertEquals(session.isFinished(), false);
+      assertEquals(currentQuestion, session.getCurrentQuestion());
+
+      boolean chooseCorrect = rand.nextFloat() < 0.5;
+      UUID optionId = currentQuestion.getCorrectOptionId();
+      if (!chooseCorrect) {
+        UUID newOptionId = currentQuestion.getOptions()[0].getId();
+        if (newOptionId.equals(optionId)) {
+          optionId = currentQuestion.getOptions()[1].getId();
+        } else {
+          optionId = newOptionId;
+        }
+      }
+      int scoreBefore = session.getScore();
+      session.sumbitAnswer(optionId);
+      assertEquals(chooseCorrect, session.isCorrect());
+      if (chooseCorrect) {
+        assertTrue(session.getScore() == scoreBefore + QuizSession.pointsPerQuestion);
+      } else {
+        assertTrue(session.getScore() == scoreBefore);
+      }
+      session.nextQuestion();
+    }
+    assertEquals(session.isFinished(), true);
+  }
+
   @Test
-  void hasNextQuestion() {
+  @DisplayName("Test normal flow")
+  void testFlow() {
+    // Test initial state
+    assertEquals(session.getTotalQuestions(), quiz.getQuestions().size());
+    testCurrentQuiz(quiz.getQuestions());
 
-    // Creating a hardcoded quiz
-    Option o1 = new Option("3", UUID.randomUUID());
-    Option[] options = new Option[] {o1};
-    Question q1 = makeQuestion("question 1", UUID.randomUUID());
-    Question q2 = makeQuestion("question 2", UUID.randomUUID());
-    Question q3 = makeQuestion("question 3", UUID.randomUUID());
-    ArrayList<Question> question = new ArrayList<Question>(List.of(q1, q2, q3));
-    Quiz testQuiz = new Quiz(question, "testquiz");
-
-    // Set quiz state in quizSession
-    session.setQuiz(testQuiz);
-
-    // Check if iterator starts at expected first question
-    Question firstQ = session.getCurrentQuestion();
-    assertEquals(q1, firstQ);
-    assertFalse(session.isFinished());
-
-    // Check if iterator correcty iterates to expected next question
-    Question secondQ = session.nextQuestion();
-    assertEquals(q2, secondQ);
-    assertFalse(session.isFinished());
-
-    // Check if iterator behaves as expected when no more question left in quiz
-    session.nextQuestion(); // Move to last question
-    Question fourthQ = session.nextQuestion();
-    assertNull(fourthQ);
-    assertTrue(session.isFinished());
+    List<Question> newQuestions = DummyQuizData.getDummyQuestionList(10);
+    session.setQuiz(new Quiz(newQuestions, "New dummy quiz"));
+    assertEquals(session.getCurrentQuestion(), newQuestions.get(0));
+    testCurrentQuiz(newQuestions);
   }
 
   @Test
@@ -118,5 +116,8 @@ public class QuizSessionTest {
 
     result = session.calculateScoreIncrement(5000L, 60000L);
     assertEquals(50, result);
+
+    result = session.calculateScoreIncrement(0L, 100001L);
+    assertEquals(1, result);
   }
 }

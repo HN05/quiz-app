@@ -60,8 +60,7 @@ There are a variety of python scripts at the root to help automate some cmds, to
 - `verify.py`: Runs all checks like spotbugs, checkstyle and tests
 - `jacoco.py`: Runs all tests and opens the jacoco html file in the browser
 - `format.py`: Runs autoformatting and spits out remaining formatting errors
-- `autoformat.py`: Only runs autoformatting (used by pre-commit)
-- `build.py`: Builds the project package and puts it in `quiz-app/package`
+- `package.py`: Packages the app for current machine (creates .exe if running windows) and puts it in `quiz-app/package`
 
 ## Tests
 For all tests do `cd quiz-app`
