@@ -153,8 +153,6 @@ public class CreateQuizController implements Controller, Initializable {
   /**
    * Handles the "Remove Question" button click. Removes the currently selected question from the
    * factory, refreshes the list, and clears the editing mode.
-   *
-   * @param event the action event from the button click
    */
   @FXML
   public void handleRemoveQuestion() {
@@ -169,7 +167,6 @@ public class CreateQuizController implements Controller, Initializable {
    * exists, then prompts for a file location and saves the quiz as JSON using {@link
    * FileQuizStorage}. Shows success or error alerts accordingly.
    *
-   * @param event the action event from the button click
    * @throws IOException if saving fails (e.g., file write error)
    */
   @FXML
@@ -209,7 +206,6 @@ public class CreateQuizController implements Controller, Initializable {
    * Handles the "Back" button click (or programmatic navigation). Loads the Home.fxml view,
    * replacing the current root.
    *
-   * @param event the action event from the button click (nullable for programmatic calls)
    * @throws IOException if loading the FXML fails
    */
   @FXML
