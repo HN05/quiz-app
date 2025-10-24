@@ -1,3 +1,5 @@
+// <Grok 4>
+
 package ui;
 
 import core.QuizFactory;
@@ -62,6 +64,7 @@ public class CreateQuizController implements Controller, Initializable {
    * @param location (unused) the location used to resolve relative paths for the root object
    * @param resources (unused) the resources used to localize the root object
    */
+  // <\Grok 4>
   @Override
   public void initialize(URL location, ResourceBundle resources) {
     quizNameField.setText("Untitled Quiz");
@@ -78,6 +81,7 @@ public class CreateQuizController implements Controller, Initializable {
         .addListener((unused1, unused2, newValue) -> editingIndexChanged(newValue == null));
   }
 
+  // <Grok 4>
   /**
    * Handles changes in the selected question in the list view. Clears editing mode if no item is
    * selected; otherwise, loads the selected question into the UI fields and enables update/remove
@@ -85,6 +89,7 @@ public class CreateQuizController implements Controller, Initializable {
    *
    * @param noneSelected true if no question is selected, false otherwise
    */
+  // <\Grok 4>
   private void editingIndexChanged(boolean noneSelected) {
     if (noneSelected) {
       clearEditingMode();
@@ -103,6 +108,7 @@ public class CreateQuizController implements Controller, Initializable {
     removeButton.setVisible(true);
   }
 
+  // <Grok 4>
   /**
    * Handles the "Add Question" or "Update Question" button click. Validates the question text and
    * options (at least two non-empty), determines the correct answer, adds or updates the question
@@ -117,9 +123,11 @@ public class CreateQuizController implements Controller, Initializable {
       viewHelper.showAlert(Alert.AlertType.ERROR, "Error", "Question text cannot be empty.");
       return;
     }
+    // </Grok 4>
 
     String[] optionTexts = viewHelper.getOptionTexts();
 
+    // <Grok 4>
     // Check at least 2 options have text
     int nonEmptyOptions = 0;
     for (String option : optionTexts) {
@@ -131,6 +139,7 @@ public class CreateQuizController implements Controller, Initializable {
       viewHelper.showAlert(Alert.AlertType.ERROR, "Error", "At least 2 options must have text.");
       return;
     }
+    // </Grok 4>
 
     String[] cleanedOptions = new String[nonEmptyOptions];
     int index = 0;
@@ -145,18 +154,22 @@ public class CreateQuizController implements Controller, Initializable {
 
     factory.addQuestion(questionText, cleanedOptions, correctIndex);
 
+    // <Grok 4>
     updateListView();
     clearEditingMode();
     questionsList.getSelectionModel().clearSelection();
   }
-
+  
+  
   /**
    * Handles the "Remove Question" button click. Removes the currently selected question from the
    * factory, refreshes the list, and clears the editing mode.
    */
+  // </Grok 4>
   @FXML
   public void handleRemoveQuestion() {
     factory.removeCurrentQuestion();
+    // <Grok 4>
     updateListView();
     clearEditingMode();
     questionsList.getSelectionModel().clearSelection();
@@ -169,6 +182,7 @@ public class CreateQuizController implements Controller, Initializable {
    *
    * @throws IOException if saving fails (e.g., file write error)
    */
+  // <\Grok 4>
   @FXML
   public void handleSaveQuiz() {
 
@@ -202,6 +216,7 @@ public class CreateQuizController implements Controller, Initializable {
     handleBack();
   }
 
+  // <Grok 4>
   /**
    * Handles the "Back" button click (or programmatic navigation). Loads the Home.fxml view,
    * replacing the current root.
@@ -216,11 +231,12 @@ public class CreateQuizController implements Controller, Initializable {
       e.printStackTrace();
     }
   }
-
+  
   /**
    * Clears the editing mode by resetting the factory, clearing UI fields, and resetting the add
    * button text.
    */
+  // <\Grok 4>
   private void clearEditingMode() {
     factory.resetEditing();
     viewHelper.clearEditingMode();
@@ -228,15 +244,20 @@ public class CreateQuizController implements Controller, Initializable {
     viewHelper.clearFields();
   }
 
+  // <Grok 4>
   /**
    * Updates the questions list view by clearing it and repopulating with current questions from the
    * factory.
    */
+  // <\Grok 4>
+  // <Grok 4>
   private void updateListView() {
     questionsList.getItems().clear();
+    // <\Grok 4>
     factory.forEachQuestion(
         q -> {
           questionsList.getItems().add(q.getQuestionText());
         });
   }
 }
+// <\Grok 4>

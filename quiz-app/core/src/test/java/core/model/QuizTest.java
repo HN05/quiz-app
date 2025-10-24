@@ -20,6 +20,7 @@ public class QuizTest {
       new Question(
           "Q2?", testCorrectId, new Option[] {new Option("B", testCorrectId), new Option("A")});
 
+  // <Grok 4>
   @Test
   void testQuizCreationAndName() {
     List<Question> questions = List.of(testQuestion);
@@ -47,4 +48,5 @@ public class QuizTest {
     original.add(testQuestion2);
     assertEquals(1, quiz.getQuestions().size());
   }
+  // </Grok 4>
 }
