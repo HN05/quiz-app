@@ -28,7 +28,6 @@ public class Quiz implements Iterable<Question>, Serializable {
   public Quiz(
       @JsonProperty("questions") List<Question> questions, @JsonProperty("name") String name) {
     // <\Grok 4>
-
     Objects.requireNonNull(questions);
     Objects.requireNonNull(name);
     questions.stream().forEach(Objects::requireNonNull);

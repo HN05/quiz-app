@@ -44,7 +44,7 @@ class QuizSessionTest {
         () -> session.sumbitAnswer(null),
         () -> session.loadQuiz(null, "hello.png"));
   }
-  
+
   @Test
   @DisplayName("Test throw if passing illegal args")
   void testIllegalArgs() {

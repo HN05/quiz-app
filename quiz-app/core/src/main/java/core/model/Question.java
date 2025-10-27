@@ -38,7 +38,6 @@ public class Question implements Serializable {
     if (questionText.isEmpty()) {
       throw new IllegalArgumentException("questionText can't be empty");
     }
-
     if (options.length > 4) {
       throw new IllegalArgumentException("Length of options can't be greater than 4");
     }
