@@ -8,8 +8,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import java.io.File;
 import java.io.IOException;
 import javafx.scene.control.ListView;
+import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
-import javafx.scene.input.KeyCode;
 import javafx.stage.Stage;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -38,7 +38,14 @@ class CreateQuizTest extends ApplicationTest {
     clickOn("#createButton");
     assertInstanceOf(CreateQuizController.class, Main.getController());
 
+    TextField quizNameField = lookup("#quizNameField").query();
     ListView<String> questionsList = lookup("#questionsList").query();
+    TextArea questionTextArea = lookup("#questionTextArea").query();
+    TextField optionField1 = lookup("#option1Field").query();
+    TextField optionField2 = lookup("#option2Field").query();
+    TextField optionField3 = lookup("#option3Field").query();
+    TextField optionField4 = lookup("#option4Field").query();
+
     int initialSize = questionsList.getItems().size();
 
     // 1. it tries to add a question when the question field is empty
@@ -67,17 +74,15 @@ class CreateQuizTest extends ApplicationTest {
     clickOn("#addQuestionButton");
     assertEquals(initialSize + 1, questionsList.getItems().size());
 
-    // Clear fields for next add
-    clickOn("#questionTextArea");
-    press(KeyCode.CONTROL).press(KeyCode.A).release(KeyCode.A).release(KeyCode.CONTROL);
-    clickOn("#option1Field");
-    press(KeyCode.CONTROL).press(KeyCode.A).release(KeyCode.A).release(KeyCode.CONTROL);
-    clickOn("#option2Field");
-    press(KeyCode.CONTROL).press(KeyCode.A).release(KeyCode.A).release(KeyCode.CONTROL);
-    clickOn("#option3Field");
-    press(KeyCode.CONTROL).press(KeyCode.A).release(KeyCode.A).release(KeyCode.CONTROL);
-    clickOn("#option4Field");
-    press(KeyCode.CONTROL).press(KeyCode.A).release(KeyCode.A).release(KeyCode.CONTROL);
+    // Clear fields for next add, interact makes it run on main thread
+    interact(
+        () -> {
+          questionTextArea.clear();
+          optionField1.clear();
+          optionField2.clear();
+          optionField3.clear();
+          optionField4.clear();
+        });
 
     // Add a question
     clickOn("#questionTextArea");
@@ -114,8 +119,11 @@ class CreateQuizTest extends ApplicationTest {
 
     // Select the question for editing/removal
     clickOn("b");
+    interact(
+        () -> {
+          optionField1.clear();
+        });
     clickOn("#option1Field");
-    press(KeyCode.CONTROL).press(KeyCode.A).release(KeyCode.A).release(KeyCode.CONTROL);
     write("4");
     clickOn("#rb1");
     clickOn("#addQuestionButton");
@@ -133,7 +141,8 @@ class CreateQuizTest extends ApplicationTest {
     // 4. tries to create quiz without any questions
     clickOn("a");
     clickOn("#removeButton");
-    // Remove the other one if any, but assuming the first test one is "Question with empty options"
+    // Remove the other one if any, but assuming the first test one is "Question
+    // with empty options"
     clickOn(questionsList.getItems().get(0));
     clickOn("#removeButton");
     assertEquals(0, questionsList.getItems().size());
@@ -157,10 +166,12 @@ class CreateQuizTest extends ApplicationTest {
     clickOn("#rb1");
     clickOn("#addQuestionButton");
     assertEquals(1, questionsList.getItems().size());
-    // Clear title
-    clickOn("#quizNameField");
-    press(KeyCode.CONTROL).press(KeyCode.A).release(KeyCode.A).release(KeyCode.CONTROL);
-    press(KeyCode.DELETE).release(KeyCode.DELETE);
+
+    interact(
+        () -> {
+          quizNameField.clear();
+        });
+
     // Leave empty
     clickOn("#saveButton");
     clickOn("#cancelButton");
@@ -172,14 +183,15 @@ class CreateQuizTest extends ApplicationTest {
 
     // Click save
     clickOn("#saveButton");
-    // Verify in save mode
     TextField fileNameField = lookup("#fileNameField").query();
+    // Verify in save mode
     assertEquals("NewQuiz.json", fileNameField.getText());
 
     // 5. try to set the file name field to emtpy when saving quiz
-    clickOn("#fileNameField");
-    press(KeyCode.CONTROL).press(KeyCode.A).release(KeyCode.A).release(KeyCode.CONTROL);
-    press(KeyCode.DELETE).release(KeyCode.DELETE);
+    interact(
+        () -> {
+          fileNameField.clear();
+        });
     // Leave empty
     clickOn("#selectButton");
     clickOn("OK");
@@ -187,9 +199,11 @@ class CreateQuizTest extends ApplicationTest {
     assertInstanceOf(CreateQuizController.class, Main.getController());
 
     // Then trying to set it to something not ending in .json
+    interact(
+        () -> {
+          fileNameField.clear();
+        });
     clickOn("#fileNameField");
-    press(KeyCode.CONTROL).press(KeyCode.A).release(KeyCode.A).release(KeyCode.CONTROL);
-    press(KeyCode.DELETE).release(KeyCode.DELETE);
     write("saved-quiz");
     clickOn("#selectButton");
     clickOn("OK"); // Dismiss the "Quiz saved successfully!" alert
