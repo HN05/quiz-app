@@ -7,7 +7,6 @@ import java.util.Optional;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.stage.FileChooser;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.Window;
@@ -16,8 +15,8 @@ import javafx.stage.Window;
 /**
  * Utility class for selecting existing JSON quiz files or creating new ones in the {@code
  * quiz-archive} directory (located at {@code <project-root>/quiz-archive}). Uses JavaFX FileChooser
- * JavaFX dialog (FilePicker.fxml) for both load and save operations, defaulting to the
- * quiz-archive folder.
+ * JavaFX dialog (FilePicker.fxml) for both load and save operations, defaulting to the quiz-archive
+ * folder.
  *
  * <p>Note: Assumes the quiz-archive directory exists relative to the project root.
  */
@@ -99,8 +98,8 @@ public class FilePickerUtil {
 
   // <Grok 4>
   /**
-   * Opens the custom file picker dialog to create or overwrite a JSON quiz file in the quiz-archive directory. The
-   * user must confirm the filename; if canceled, returns an empty Optional.
+   * Opens the custom file picker dialog to create or overwrite a JSON quiz file in the quiz-archive
+   * directory. The user must confirm the filename; if canceled, returns an empty Optional.
    *
    * @param window the parent window for the dialog (non-null recommended to avoid errors)
    * @return Optional of File containing the saved file path, or empty if canceled

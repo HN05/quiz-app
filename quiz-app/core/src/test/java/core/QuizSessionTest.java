@@ -39,10 +39,7 @@ class QuizSessionTest {
   @DisplayName("Test throw if passing null value")
   void testThrowIfNull() {
     batchAssertThrow(
-        NullPointerException.class,
-        () -> session.setQuiz(null),
-        () -> session.sumbitAnswer(null),
-        () -> session.loadQuiz(null, "hello.png"));
+        NullPointerException.class, () -> session.setQuiz(null), () -> session.sumbitAnswer(null));
   }
 
   @Test

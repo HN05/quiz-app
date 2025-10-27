@@ -3,7 +3,6 @@ package core;
 import core.model.Question;
 import core.model.Quiz;
 import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
-import java.io.IOException;
 import java.util.Iterator;
 import java.util.Objects;
 import java.util.UUID;
@@ -24,6 +23,7 @@ public class QuizSession {
   // <\Grok 4>
   private static final QuizSession instance = new QuizSession();
 
+  // <Grok 4>
   /**
    * The current question being presented to the user. Null if no quiz is loaded or quiz is
    * finished.
@@ -182,29 +182,6 @@ public class QuizSession {
     } else {
       isCorrect = false;
     }
-  }
-
-  // <Grok 4>
-  /**
-   * Loads a quiz from the specified file using the provided storage. Resets the session state
-   * (score, currentQuiz, etc.) and initializes the question iterator. Automatically advances to the
-   * first question.
-   *
-   * @param storage the QuizStore implementation to use for loading
-   * @param filename the path to the quiz file
-   * @throws IOException if an error occurs while loading the file
-   */
-
-  // <\Grok 4>
-  public void loadQuiz(QuizStorage storage, String filename) throws IOException {
-    Objects.requireNonNull(storage);
-    Objects.requireNonNull(filename);
-    if (filename.isEmpty()) {
-      throw new IllegalArgumentException("Filename can't be empty");
-    }
-
-    Quiz quiz = storage.load(filename);
-    setQuiz(quiz);
   }
 
   // <Grok 4>

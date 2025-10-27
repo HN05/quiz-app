@@ -15,7 +15,7 @@ We have used the models Grok 4, ChatGPT 5, ChatGPT (free) and Gemini 2.5 flash. 
 ### Release 3
 6. 383d8bcf3126f3ab8d751e1b38495d25b06670ed
 7. b8a26b1e398b5b6d01412aaefcf4a43757de0ef3
-   
+
 =======
 >>>>>>> main
 ### Reasoning
@@ -27,8 +27,8 @@ We have used the models Grok 4, ChatGPT 5, ChatGPT (free) and Gemini 2.5 flash. 
 <<<<<<< HEAD
 - The reason for using AI for commit 6 is that Thobias wanted to save time writing all docstrings and rather read over each to check if they were correct
 - The reason for using AI for commit 7 is that Thobias wanted to save time. The FilePickerController.java file will be changed when we add the REST API so that less AI will be used
-   
-## Henrik ai commits (GPT-5) 
+
+## Henrik ai commits (GPT-5)
 =======
 
 ## Henrik ai commits (GPT-5)
