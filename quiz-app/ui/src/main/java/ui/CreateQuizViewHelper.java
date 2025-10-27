@@ -172,7 +172,7 @@ public class CreateQuizViewHelper {
     alert.setTitle(title);
     alert.setHeaderText(null);
     alert.setContentText(content);
-    alert.showAndWait();
+    alert.show();
   }
   // <\Grok 4>
 }
