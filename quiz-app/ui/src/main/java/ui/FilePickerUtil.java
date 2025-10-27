@@ -16,7 +16,8 @@ import javafx.stage.Window;
 /**
  * Utility class for selecting existing JSON quiz files or creating new ones in the {@code
  * quiz-archive} directory (located at {@code <project-root>/quiz-archive}). Uses JavaFX FileChooser
- * dialogs, defaulting to the quiz-archive folder.
+ * JavaFX dialog (FilePicker.fxml) for both load and save operations, defaulting to the
+ * quiz-archive folder.
  *
  * <p>Note: Assumes the quiz-archive directory exists relative to the project root.
  */
@@ -36,20 +37,6 @@ public class FilePickerUtil {
    */
   public static File getSaveDir() {
     return SAVE_DIR;
-  }
-
-  // <\Grok 4>
-  /**
-   * Creates and configures a FileChooser for JSON quiz files. If Quiz-Archive folder is not
-   * present, defaults to home folder.
-   *
-   * @return the quiz-archive directory file
-   */
-  private static FileChooser createFileChooser() {
-    FileChooser chooser = new FileChooser();
-    chooser.setInitialDirectory(SAVE_DIR);
-    chooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("JSON Files", "*.json"));
-    return chooser;
   }
 
   /**
@@ -89,7 +76,7 @@ public class FilePickerUtil {
   }
 
   /**
-   * Opens a file chooser dialog to select an existing JSON quiz file from the quiz-archive
+   * Opens the custom file picker dialog to select an existing JSON quiz file from the quiz-archive
    * directory. If no file is selected or the dialog is canceled, returns an empty Optional.
    *
    * @param window the parent window for the dialog (non-null recommended to avoid errors)
@@ -101,22 +88,18 @@ public class FilePickerUtil {
       throw new IllegalArgumentException("window is NULL");
     }
 
-    FileChooser chooser = createFileChooser();
-    chooser.setTitle("Load Quiz");
-
     try {
-      var fc = Optional.ofNullable(chooser.showOpenDialog(window));
-      return fc;
-    } catch (IllegalArgumentException e) {
-      chooser.setInitialDirectory(new File(System.getProperty("user.home")));
-      var fc = Optional.ofNullable(chooser.showOpenDialog(window));
-      return fc;
+      FilePickerController controller = showCustomPicker(window, false, "Load Quiz");
+      return controller.getResult();
+    } catch (IOException e) {
+      e.printStackTrace();
+      return Optional.empty();
     }
   }
 
   // <Grok 4>
   /**
-   * Opens a save dialog to create or overwrite a JSON quiz file in the quiz-archive directory. The
+   * Opens the custom file picker dialog to create or overwrite a JSON quiz file in the quiz-archive directory. The
    * user must confirm the filename; if canceled, returns an empty Optional.
    *
    * @param window the parent window for the dialog (non-null recommended to avoid errors)
