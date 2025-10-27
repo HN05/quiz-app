@@ -41,6 +41,10 @@
       <groupId>it1901</groupId>
       <artifactId>quiz-core</artifactId>
     </dependency>
+    <dependency>
+      <groupId>it1901</groupId>
+      <artifactId>quiz-ui</artifactId>
+    </dependency>
   </dependencies>
 
   <build>
