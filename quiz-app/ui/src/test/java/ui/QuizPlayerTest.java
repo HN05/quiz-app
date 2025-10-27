@@ -8,7 +8,6 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import core.QuizSession;
 import core.model.Quiz;
 import java.io.IOException;
-import java.io.InputStream;
 import javafx.scene.control.Label;
 import javafx.stage.Stage;
 import org.junit.jupiter.api.DisplayName;
@@ -19,14 +18,14 @@ import persistence.QuizStorage;
 
 /** Tests the QuizPlayer.fxml + QuizPlayerController.java + QuizPlayerViewHelper.java. */
 @DisplayName("QuizPlay Test")
-public class QuizPlayerTest extends ApplicationTest {
+class QuizPlayerTest extends ApplicationTest {
 
   @Override
   public void start(Stage stage) throws IOException {
     Main.loadHome();
-    InputStream filePath = QuizPlayerTest.class.getClassLoader().getResourceAsStream("quiz.json");
+    String path = getClass().getClassLoader().getResource("quiz.json").getPath();
     QuizStorage storage = new FileQuizStorage();
-    Quiz quiz = storage.load(filePath);
+    Quiz quiz = storage.load(path);
     QuizSession session = QuizSession.getInstance();
     session.setQuiz(quiz);
     Main.setRoot("QuizPlayer");
@@ -37,7 +36,7 @@ public class QuizPlayerTest extends ApplicationTest {
   }
 
   @Test
-  public void monotest() {
+  void monotest() {
     Label feedbackLabel = lookup("#feedback").query();
     String correctString = "Correct!";
     String wrongString = "Wrong!";

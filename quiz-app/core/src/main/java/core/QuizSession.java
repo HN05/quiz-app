@@ -83,7 +83,7 @@ public class QuizSession {
   @SuppressFBWarnings(
       value = "MS_EXPOSE_REP",
       justification =
-          "This class is a mutable singleton by design; tests use reset() to clear state.")
+          "This class is a mutable singleton; tests manually reset its state between tests.")
   public static QuizSession getInstance() {
     return instance;
   }
@@ -184,6 +184,7 @@ public class QuizSession {
     }
   }
 
+  // <Grok 4>
   /**
    * Set quiz to current quiz in session.
    *
@@ -208,7 +209,13 @@ public class QuizSession {
     isFinished = false;
   }
 
-  /** Calcualtes what to increment the score by based on given start and end times. */
+  /**
+   * Calcualtes what to increment the score by based on given start and end times.
+   *
+   * @param start the start time in milliseconds
+   * @param end the end time in milliseconds
+   * @return the final score for given question
+   */
   protected int calculateScoreIncrement(long start, long end) {
     float durationSeconds = (end - start) / 1000f;
     if (durationSeconds <= 5) {
@@ -217,11 +224,15 @@ public class QuizSession {
     if (durationSeconds > 100) {
       return 1;
     }
-
     return linearFunc(durationSeconds);
   }
 
-  /** A linear function. */
+  /**
+   * Calculates the score based on a linear decrease relative to time used.
+   *
+   * @param x the elapsed time or time factor used in the scoring calculation
+   * @return the computed score
+   */
   private int linearFunc(float x) {
 
     return (int) Math.floor(-x + 105);

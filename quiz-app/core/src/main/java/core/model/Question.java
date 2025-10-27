@@ -1,6 +1,5 @@
 package core.model;
 
-import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import java.io.Serializable;
@@ -12,11 +11,13 @@ import java.util.UUID;
 
 // <Grok 4>
 /** Represents a quiz question with a text, a correct option ID, and an array of options. */
+// <\Grok 4>
 public class Question implements Serializable {
   private final String questionText;
   private final UUID correctOptionId;
   private final Option[] options;
 
+  // <Grok 4>
   /**
    * Constructs a Question with the specified text, correct option ID, and options.
    *
@@ -24,17 +25,19 @@ public class Question implements Serializable {
    * @param correctOptionId the UUID of the correct option
    * @param options the array of possible options
    */
-  @JsonCreator
   public Question(
       @JsonProperty("questionText") String questionText,
       @JsonProperty("correctOptionId") UUID correctOptionId,
       @JsonProperty("options") Option[] options) {
+    // <\Grok 4>
 
     Objects.requireNonNull(questionText);
     Objects.requireNonNull(correctOptionId);
     Objects.requireNonNull(options);
-    // <\Grok 4>
 
+    if (questionText.isEmpty()) {
+      throw new IllegalArgumentException("questionText can't be empty");
+    }
     if (options.length > 4) {
       throw new IllegalArgumentException("Length of options can't be greater than 4");
     }

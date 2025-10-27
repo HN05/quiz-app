@@ -124,12 +124,10 @@ public class QuizPlayerController implements Controller, Initializable {
   /**
    * Handles the action event when the next button is clicked. Proceeds to the next question or
    * returns to home if quiz is finished.
-   *
-   * @param event the action event
    */
   // <\Grok 4>
   @FXML
-  public void handleNext(ActionEvent event) {
+  public void handleNext() {
     if (session.isFinished()) {
       try {
         Main.setRoot("Home");
