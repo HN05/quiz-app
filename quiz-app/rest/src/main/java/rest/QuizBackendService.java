@@ -1,18 +1,15 @@
-package todolist.springboot.restserver;
+package rest;
 
 import java.io.IOException;
-import java.io.InputStreamReader;
-import java.io.Reader;
-import java.net.URL;
-import java.nio.charset.StandardCharsets;
 import org.springframework.stereotype.Service;
-import todolist.core.TodoItem;
-import todolist.core.TodoList;
-import todolist.core.TodoModel;
-import todolist.json.TodoPersistence;
+import core.model.Quiz;
+import core.QuizStorage;
+import java.util.Collections;
+import java.util.Objects;
+import persistence.FileQuizStorage;
 
 /**
- * Configures the todo service,
+ * Configures the quiz,
  * including autowired objects.
  */
 
@@ -58,15 +55,15 @@ private static Quiz loadDefaultQuiz() {
 
 
   /**
-   * Saves the TodoModel to disk.
+   * Saves the quiz to disk.
    * Should be called after each update.
    */
-  public void autoSaveTodoModel() {
-    if (todoPersistence != null) {
+  public void autoSaveQuiz() {
+    if (quiz != null) {
       try {
-        todoPersistence.saveTodoModel(this.todoModel);
-      } catch (IllegalStateException | IOException e) {
-        System.err.println("Couldn't auto-save TodoModel: " + e);
+        quizStorage.save(quiz, DEFAULT_STORAGE_FILE);
+      } catch (IOException e) {
+        System.err.println("Couldn't auto-save quiz: " + e);
       }
     }
   }
