@@ -1,12 +1,12 @@
 package core.model;
 
+import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import java.io.Serializable;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Objects;
 
-import com.fasterxml.jackson.annotation.JsonCreator;
-import com.fasterxml.jackson.annotation.JsonProperty;
 // <Grok 4>
 /** Represents a quiz containing a list of questions and a name. */
 // <\Grok 4>
@@ -14,6 +14,7 @@ public class Quiz implements Iterable<Question>, Serializable {
   // <Grok 4>
   private final List<Question> questions;
   private final String name;
+
   // <\Grok 4>
 
   // <Grok 4>

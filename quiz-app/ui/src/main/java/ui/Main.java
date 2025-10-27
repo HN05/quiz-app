@@ -33,7 +33,7 @@ public class Main extends Application {
    * @return currently selected scene
    */
   // <\Grok 4>
-  
+
   @SuppressFBWarnings("MS_EXPOSE_REP")
   public static Scene getScene() {
     return scene;

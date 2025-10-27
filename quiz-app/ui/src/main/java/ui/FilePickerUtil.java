@@ -7,6 +7,7 @@ import java.util.Optional;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.stage.FileChooser;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.Window;
@@ -35,6 +36,20 @@ public class FilePickerUtil {
    */
   public static File getSaveDir() {
     return SAVE_DIR;
+  }
+
+  // <\Grok 4>
+  /**
+   * Creates and configures a FileChooser for JSON quiz files. If Quiz-Archive folder is not
+   * present, defaults to home folder.
+   *
+   * @return the quiz-archive directory file
+   */
+  private static FileChooser createFileChooser() {
+    FileChooser chooser = new FileChooser();
+    chooser.setInitialDirectory(SAVE_DIR);
+    chooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("JSON Files", "*.json"));
+    return chooser;
   }
 
   /**
@@ -72,7 +87,7 @@ public class FilePickerUtil {
     stage.showAndWait();
     return controller;
   }
-  
+
   /**
    * Opens a file chooser dialog to select an existing JSON quiz file from the quiz-archive
    * directory. If no file is selected or the dialog is canceled, returns an empty Optional.
@@ -85,12 +100,17 @@ public class FilePickerUtil {
     if (window == null) {
       throw new IllegalArgumentException("window is NULL");
     }
+
+    FileChooser chooser = createFileChooser();
+    chooser.setTitle("Load Quiz");
+
     try {
-      FilePickerController controller = showCustomPicker(window, false, "Load Quiz");
-      return controller.getResult();
-    } catch (IOException e) {
-      e.printStackTrace();
-      return Optional.empty();
+      var fc = Optional.ofNullable(chooser.showOpenDialog(window));
+      return fc;
+    } catch (IllegalArgumentException e) {
+      chooser.setInitialDirectory(new File(System.getProperty("user.home")));
+      var fc = Optional.ofNullable(chooser.showOpenDialog(window));
+      return fc;
     }
   }
 

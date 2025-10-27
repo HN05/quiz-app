@@ -11,15 +11,13 @@ import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
 import javafx.scene.input.KeyCode;
 import javafx.stage.Stage;
-import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.testfx.framework.junit5.ApplicationTest;
 
 /** Tests the CreateQuiz.fxml + CreateQuizController.java + CreateQuizViewHelper.java. */
 @DisplayName("CreateQuizTest")
-public class CreateQuizTest extends ApplicationTest {
-  
+class CreateQuizTest extends ApplicationTest {
   @Override
   public void start(Stage stage) throws IOException {
     Main.loadHome();
@@ -35,7 +33,7 @@ public class CreateQuizTest extends ApplicationTest {
 
   @Test
   @DisplayName("monotest")
-  public void monotest() {
+  void monotest() {
     // Navigate to Create Quiz
     clickOn("#createButton");
     assertInstanceOf(CreateQuizController.class, Main.getController());

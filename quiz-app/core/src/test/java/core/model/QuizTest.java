@@ -1,52 +1,44 @@
 package core.model;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.util.ArrayList;
-import java.util.Iterator;
+import java.util.Arrays;
 import java.util.List;
-import java.util.UUID;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 /** Tests for the Quiz class. */
-public class QuizTest {
-  private UUID testCorrectId = UUID.randomUUID();
-  private Question testQuestion =
-      new Question(
-          "Q1?", testCorrectId, new Option[] {new Option("A", testCorrectId), new Option("B")});
-  private Question testQuestion2 =
-      new Question(
-          "Q2?", testCorrectId, new Option[] {new Option("B", testCorrectId), new Option("A")});
-
-  // <Grok 4>
+class QuizTest {
   @Test
-  void testQuizCreationAndName() {
-    List<Question> questions = List.of(testQuestion);
+  @DisplayName("Tests Quiz constructor")
+  void testQuizCreation() {
+    List<Question> questions = DummyQuizData.getDummyQuestionList();
     Quiz quiz = new Quiz(questions, "Math Quiz");
     assertEquals("Math Quiz", quiz.getName());
-    assertEquals(1, quiz.getQuestions().size());
+    assertEquals(questions, quiz.getQuestions());
   }
 
   @Test
-  void testQuizIteration() {
-    List<Question> questions = List.of(testQuestion, testQuestion2);
-    Quiz quiz = new Quiz(questions, "Test Quiz");
-    Iterator<Question> it = quiz.iterator();
-    assertTrue(it.hasNext());
-    assertEquals(testQuestion, it.next());
-    assertTrue(it.hasNext());
-    assertEquals(testQuestion2, it.next());
-    assertFalse(it.hasNext());
+  @DisplayName("Tests invalid args to constructor")
+  void testInvalidInit() {
+    assertThrows(NullPointerException.class, () -> new Quiz(null, "hello"));
+    assertThrows(
+        NullPointerException.class,
+        () -> new Quiz(Arrays.asList(DummyQuizData.getDummyQuestion(), null), "hello"));
+    assertThrows(
+        NullPointerException.class, () -> new Quiz(DummyQuizData.getDummyQuestionList(), null));
+    assertThrows(
+        IllegalArgumentException.class, () -> new Quiz(DummyQuizData.getDummyQuestionList(), ""));
   }
 
   @Test
+  @DisplayName("Tests questionlist being immutable (not passing reference outside class)")
   void testImmutableQuestionsList() {
-    List<Question> original = new ArrayList<>(List.of(testQuestion));
+    List<Question> original = new ArrayList<>(List.of(DummyQuizData.getDummyQuestion()));
     Quiz quiz = new Quiz(original, "Quiz");
-    original.add(testQuestion2);
+    original.add(DummyQuizData.getDummyQuestion());
     assertEquals(1, quiz.getQuestions().size());
   }
-  // </Grok 4>
 }
