@@ -6,6 +6,7 @@ import java.io.Serializable;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Objects;
+import java.util.UUID;
 
 // <Grok 4>
 /** Represents a quiz containing a list of questions and a name. */
@@ -39,6 +40,10 @@ public class Quiz implements Iterable<Question>, Serializable {
 
     this.questions = List.copyOf(questions);
     this.name = name;
+  }
+
+  public void SetID(){
+
   }
 
   // <Grok 4>
