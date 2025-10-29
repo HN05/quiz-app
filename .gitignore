@@ -15,6 +15,7 @@ core/target/
 # pom-derived eclipse jdt files
 .project
 .classpath
+.factorypath
 org.eclipse.*.prefs
 
 # for mac users
