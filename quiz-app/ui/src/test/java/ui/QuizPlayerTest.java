@@ -6,7 +6,6 @@ import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import core.QuizSession;
-import core.QuizStorage;
 import core.model.Quiz;
 import java.io.IOException;
 import javafx.scene.control.Label;
@@ -24,7 +23,7 @@ class QuizPlayerTest extends ApplicationTest {
   public void start(Stage stage) throws IOException {
     Main.loadHome();
     String path = getClass().getClassLoader().getResource("quiz.json").getPath();
-    QuizStorage storage = new FileQuizStorage();
+    FileQuizStorage storage = new FileQuizStorage();
     Quiz quiz = storage.load(path);
     QuizSession session = QuizSession.getInstance();
     session.setQuiz(quiz);

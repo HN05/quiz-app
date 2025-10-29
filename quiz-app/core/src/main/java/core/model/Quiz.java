@@ -12,11 +12,8 @@ import java.util.UUID;
 /** Represents a quiz containing a list of questions and a name. */
 // <\Grok 4>
 public class Quiz implements Iterable<Question>, Serializable {
-  // <Grok 4>
   private final List<Question> questions;
   private final String name;
-
-  // <\Grok 4>
 
   // <Grok 4>
   /**
@@ -29,7 +26,6 @@ public class Quiz implements Iterable<Question>, Serializable {
   public Quiz(
       @JsonProperty("questions") List<Question> questions, @JsonProperty("name") String name) {
     // <\Grok 4>
-
     Objects.requireNonNull(questions);
     Objects.requireNonNull(name);
     questions.stream().forEach(Objects::requireNonNull);
