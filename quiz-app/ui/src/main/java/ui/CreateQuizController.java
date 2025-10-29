@@ -121,7 +121,7 @@ public class CreateQuizController implements Controller, Initializable {
   public void handleAddQuestion(ActionEvent event) {
     String questionText = questionTextArea.getText().trim();
     if (questionText.isEmpty()) {
-      viewHelper.showAlert(Alert.AlertType.ERROR, "Error", "Question text cannot be empty.");
+      viewHelper.showAlert(Alert.AlertType.ERROR, "Error", "Correct answer is empty.");
       return;
     }
     // </Grok 4>
