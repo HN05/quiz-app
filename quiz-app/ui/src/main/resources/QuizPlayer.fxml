@@ -26,6 +26,8 @@
             <HBox spacing="8" alignment="CENTER">
                 <Label fx:id="feedbackLabel" id="feedback" wrapText="true" VBox.vgrow="NEVER"
                         text="" maxWidth="Infinity" alignment="CENTER" textAlignment="CENTER" HBox.hgrow="ALWAYS"/>
+                <Label fx:id = "pointsLabel" wrapText = "true" VBox.vgrow="never"
+                         text="" maxWidth="Infinity" alignment="CENTER" textAlignment="CENTER" HBox.hgrow="ALWAYS"/>
                 <Button fx:id="nextButton" text="→" onAction="#handleNext"
                         visible="false" prefWidth="50" prefHeight="50"
                         styleClass="next-button"/>
