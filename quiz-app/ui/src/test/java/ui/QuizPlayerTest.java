@@ -21,13 +21,13 @@ class QuizPlayerTest extends ApplicationTest {
 
   @Override
   public void start(Stage stage) throws IOException {
-    Main.loadHome();
+    Main.setup();
     String path = getClass().getClassLoader().getResource("quiz.json").getPath();
     FileQuizStorage storage = new FileQuizStorage();
     Quiz quiz = storage.load(path);
     QuizSession session = QuizSession.getInstance();
     session.setQuiz(quiz);
-    Main.setRoot("QuizPlayer");
+    Main.setPage(Page.QuizPlayer);
     stage.setScene(Main.getScene());
     stage.show();
     Controller controller = Main.getController();

@@ -32,7 +32,7 @@ class CreateQuizTest extends ApplicationTest {
 
   @Override
   public void start(Stage stage) throws IOException {
-    Main.loadHome();
+    Main.setup();
     stage.setScene(Main.getScene());
     stage.show();
     Controller controller = Main.getController();
