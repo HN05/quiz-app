@@ -14,7 +14,6 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.testfx.framework.junit5.ApplicationTest;
 import persistence.FileQuizStorage;
-import persistence.QuizStorage;
 
 /** Tests the QuizPlayer.fxml + QuizPlayerController.java + QuizPlayerViewHelper.java. */
 @DisplayName("QuizPlay Test")
@@ -24,7 +23,7 @@ class QuizPlayerTest extends ApplicationTest {
   public void start(Stage stage) throws IOException {
     Main.loadHome();
     String path = getClass().getClassLoader().getResource("quiz.json").getPath();
-    QuizStorage storage = new FileQuizStorage();
+    FileQuizStorage storage = new FileQuizStorage();
     Quiz quiz = storage.load(path);
     QuizSession session = QuizSession.getInstance();
     session.setQuiz(quiz);

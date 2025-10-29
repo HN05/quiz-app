@@ -7,7 +7,7 @@ import java.io.IOException;
 import java.util.Objects;
 
 /** Handles loading and saving Quiz objects to/from JSON files. */
-public class FileQuizStorage implements QuizStorage {
+public class FileQuizStorage{
   private final ObjectMapper mapper = new ObjectMapper();
 
   /**

@@ -8,7 +8,6 @@ import java.util.Optional;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import persistence.FileQuizStorage;
-import persistence.QuizStorage;
 
 // <Grok 4>
 /**
@@ -47,7 +46,7 @@ public class HomeController implements Controller {
     }
 
     String filePath = selectedFile.get().getPath();
-    QuizStorage storage = new FileQuizStorage();
+    FileQuizStorage storage = new FileQuizStorage();
     Quiz quiz;
     try {
       quiz = storage.load(filePath);
