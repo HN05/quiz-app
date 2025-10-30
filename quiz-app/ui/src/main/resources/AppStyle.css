@@ -35,7 +35,7 @@
 }
 
 #feedback {
-    -fx-font-size: 60px;
+    -fx-font-size: 40px;
     -fx-padding: 6px 0 6px 0;
     -fx-alignment: center;
     -fx-text-fill: #333;

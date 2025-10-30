@@ -136,6 +136,7 @@ public class QuizPlayerController implements Controller, Initializable {
       return;
     }
     session.nextQuestion();
+    pointsLabel.setText(null);
     answered = false;
     render();
   }

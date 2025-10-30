@@ -142,7 +142,7 @@ public class QuizPlayerViewHelper {
       feedbackLabel.setText("Wrong!");
       feedbackLabel.getStyleClass().add("incorrect");
     }
-    pointsLabel.setText(String.valueOf(session.getScoreIncrement()));
+    pointsLabel.setText("+ " + String.valueOf(session.getScoreIncrement()));
   }
 
   // <Grok 4>

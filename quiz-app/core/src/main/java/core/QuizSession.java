@@ -170,6 +170,7 @@ public class QuizSession {
     }
     currentQuestion = iterator.next();
     startTimeMillis = System.currentTimeMillis();
+    scoreIncrement = 0;
     return currentQuestion;
   }
 
