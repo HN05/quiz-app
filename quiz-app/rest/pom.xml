@@ -41,6 +41,10 @@
       <groupId>it1901</groupId>
       <artifactId>quiz-core</artifactId>
     </dependency>
+    <dependency>
+      <groupId>it1901</groupId>
+      <artifactId>quiz-ui</artifactId>
+    </dependency>
   </dependencies>
 
   <build>
@@ -61,6 +65,7 @@
       <plugin>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-maven-plugin</artifactId>
+        <version>3.5.6</version>
         <configuration>
           <excludes>
             <exclude>

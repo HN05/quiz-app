@@ -13,6 +13,7 @@ import java.util.List;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
+import tools.jackson.core.exc.JacksonIOException;
 
 /** Tests for the FileQuizStorage class. */
 class FileQuizStorageTest {
@@ -50,6 +51,6 @@ class FileQuizStorageTest {
   @Test
   void loadNonExistentFileThrows() {
     FileQuizStorage loader = new FileQuizStorage();
-    assertThrows(IOException.class, () -> loader.load("nonexistent.json"));
+    assertThrows(JacksonIOException.class, () -> loader.load("nonexistent.json"));
   }
 }

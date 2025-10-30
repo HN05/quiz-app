@@ -82,7 +82,7 @@ public class FilePickerUtil {
    * @return Optional of File containing the selected file, or empty if none selected
    */
   // <\Grok 4>
-  public static Optional<File> getQuizFile(Window window) throws IllegalArgumentException {
+  public static Optional<File> getQuizFile(Window window) {
     if (window == null) {
       throw new IllegalArgumentException("window is NULL");
     }
@@ -105,7 +105,7 @@ public class FilePickerUtil {
    * @return Optional of File containing the saved file path, or empty if canceled
    */
   // <\Grok 4>
-  public static Optional<File> createQuizFile(Window window) throws IllegalArgumentException {
+  public static Optional<File> createQuizFile(Window window) {
     if (window == null) {
       throw new IllegalArgumentException("window is NULL");
     }

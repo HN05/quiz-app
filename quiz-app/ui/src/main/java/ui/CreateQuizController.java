@@ -218,7 +218,7 @@ public class CreateQuizController implements Controller, Initializable {
   /** Handles back button, goes back to home page */
   @FXML
   public void handleBack() {
-    Main.setPage(Page.Home);
+    Main.setPage(Main.Page.Home);
   }
 
   // <Grok 4>

@@ -27,7 +27,7 @@ class QuizPlayerTest extends ApplicationTest {
     Quiz quiz = storage.load(path);
     QuizSession session = QuizSession.getInstance();
     session.setQuiz(quiz);
-    Main.setPage(Page.QuizPlayer);
+    Main.setPage(Main.Page.QuizPlayer);
     stage.setScene(Main.getScene());
     stage.show();
     Controller controller = Main.getController();

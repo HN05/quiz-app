@@ -1,10 +1,10 @@
 package persistence;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import core.model.Quiz;
 import java.io.File;
 import java.io.IOException;
 import java.util.Objects;
+import tools.jackson.databind.ObjectMapper;
 
 /** Handles loading and saving Quiz objects to/from JSON files. */
 public class FileQuizStorage {
