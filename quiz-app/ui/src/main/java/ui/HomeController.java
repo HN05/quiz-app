@@ -55,7 +55,7 @@ public class HomeController implements Controller {
     }
     session.setQuiz(quiz);
 
-    Main.setPage(Page.QuizPlayer);
+    Main.setPage(Main.Page.QuizPlayer);
   }
 
   // <Grok 4>
@@ -66,6 +66,6 @@ public class HomeController implements Controller {
   // <\Grok 4>
   @FXML
   public void handleCreateQuiz() {
-    Main.setPage(Page.CreateQuiz);
+    Main.setPage(Main.Page.CreateQuiz);
   }
 }
