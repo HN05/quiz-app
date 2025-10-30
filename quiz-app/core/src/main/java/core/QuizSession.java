@@ -98,7 +98,7 @@ public class QuizSession {
    * @return the user's score
    */
   // <\Grok 4>
-  public int getScore() {
+  public int getCurrentScore() {
     return currentScore;
   }
 

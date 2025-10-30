@@ -54,7 +54,7 @@ class QuizSessionTest {
   }
 
   private void testCurrentQuiz(List<Question> questionList) {
-    assertEquals(session.getScore(), 0);
+    assertEquals(session.getCurrentScore(), 0);
     int length = session.getTotalQuestions();
 
     for (int i = 0; i < length; i++) {
@@ -72,13 +72,13 @@ class QuizSessionTest {
           optionId = newOptionId;
         }
       }
-      int scoreBefore = session.getScore();
+      int scoreBefore = session.getCurrentScore();
       session.sumbitAnswer(optionId);
       assertEquals(chooseCorrect, session.isCorrect());
       if (chooseCorrect) {
-        assertTrue(session.getScore() == scoreBefore + QuizSession.pointsPerQuestion);
+        assertTrue(session.getCurrentScore() == scoreBefore + QuizSession.pointsPerQuestion);
       } else {
-        assertTrue(session.getScore() == scoreBefore);
+        assertTrue(session.getCurrentScore() == scoreBefore);
       }
       session.nextQuestion();
     }

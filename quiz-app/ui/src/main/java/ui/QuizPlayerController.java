@@ -151,7 +151,7 @@ public class QuizPlayerController implements Controller, Initializable {
     Question currentQuestion = session.getCurrentQuestion();
 
     if (session.isFinished()) {
-      viewHelper.renderFinished(session.getScore(), session.getTotalQuestions());
+      viewHelper.renderFinished(session.getCurrentScore(), session.getTotalQuestions());
       return;
     }
 
