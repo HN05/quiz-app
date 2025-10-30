@@ -43,7 +43,7 @@
     </dependency>
     <dependency>
       <groupId>it1901</groupId>
-      <artifactId>quiz-ui</artifactId>
+      <artifactId>quiz-persistence</artifactId>
     </dependency>
   </dependencies>
 
