@@ -1,3 +1,0 @@
-quiz:
-  archive:
-    root: ${QUIZ_ARCHIVE_ROOT:quiz-archive}
