@@ -65,4 +65,27 @@ public class Option implements Serializable {
   public UUID getId() {
     return id;
   }
+
+  @Override
+  public boolean equals(Object object) {
+    if (object == null) {
+      return false;
+    }
+    if (object.getClass() != this.getClass()) {
+      return false;
+    }
+    Option option = (Option) object;
+    if (!option.id.equals(this.id)) {
+      return false;
+    }
+    if (!option.text.equals(this.text)) {
+      return false;
+    }
+    return true;
+  }
+
+  @Override
+  public int hashCode() {
+    return Objects.hash(text, id);
+  }
 }
