@@ -128,7 +128,7 @@ public class QuizPlayerController implements Controller, Initializable {
   @FXML
   public void handleNext() {
     if (session.isFinished()) {
-      Main.setPage(Page.Home);
+      Main.setPage(Main.Page.Home);
       return;
     }
     session.nextQuestion();
