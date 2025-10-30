@@ -75,13 +75,7 @@ public class Option implements Serializable {
       return false;
     }
     Option option = (Option) object;
-    if (!option.id.equals(this.id)) {
-      return false;
-    }
-    if (!option.text.equals(this.text)) {
-      return false;
-    }
-    return true;
+    return option.id.equals(this.id);
   }
 
   @Override
