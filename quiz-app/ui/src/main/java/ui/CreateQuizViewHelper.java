@@ -103,12 +103,12 @@ public class CreateQuizViewHelper {
    */
   // <\Grok 4>
   public int getCorrectIndex() {
-    RadioButton selectedRb = (RadioButton) toggleGroup.getSelectedToggle();
-    if (selectedRb == null) {
+    RadioButton selectedRadioButton = (RadioButton) toggleGroup.getSelectedToggle();
+    if (selectedRadioButton == null) {
       throw new IllegalStateException("One radio button should always be selected");
     }
     for (int i = 0; i < correctOptionButtons.size(); i++) {
-      if (selectedRb == correctOptionButtons.get(i)) {
+      if (selectedRadioButton == correctOptionButtons.get(i)) {
         return i;
       }
     }
@@ -129,24 +129,21 @@ public class CreateQuizViewHelper {
   // <Grok 4>
   /**
    * Loads the given question's options into the text fields and selects the correct radio button.
-   * Assumes the question has exactly as many options as configured fields (typically 4).
+   * Assumes the question has exactly as many options as configured fields.
    *
    * @param question the question to load (must not be null)
    * @throws IllegalArgumentException if opts length is not 4
    */
   // <\Grok 4>
   public void loadQuestion(Question question) {
-    Option[] opts = question.getOptions();
-    if (opts.length != 4) {
-      throw new IllegalArgumentException("question does not have 4 options");
-    }
+    Option[] options = question.getOptions();
     UUID correctId = question.getCorrectOptionId();
-    for (int i = 0; i < opts.length; i++) {
-      Option opt = opts[i];
-      var field = options.get(i);
-      field.setText(opt.getText());
+    for (int i = 0; i < options.length; i++) {
+      Option option = options[i];
+      TextField field = this.options.get(i);
+      field.setText(option.getText());
 
-      if (opt.getId().equals(correctId)) {
+      if (option.getId().equals(correctId)) {
         toggleGroup.selectToggle(correctOptionButtons.get(i));
       }
     }
@@ -175,7 +172,7 @@ public class CreateQuizViewHelper {
     alert.setTitle(title);
     alert.setHeaderText(null);
     alert.setContentText(content);
-    alert.showAndWait();
+    alert.show();
   }
   // <\Grok 4>
 }

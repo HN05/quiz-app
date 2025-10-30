@@ -15,6 +15,15 @@ public class Main extends Application {
   private static Scene scene = null;
   private static Controller controller = null;
 
+  /**
+   * All possible pages for main window.
+   */
+  enum Page {
+    Home,
+    CreateQuiz,
+    QuizPlayer
+  }
+
   // <Grok 4>
   /**
    * Current controller.
@@ -33,7 +42,7 @@ public class Main extends Application {
    * @return currently selected scene
    */
   // <\Grok 4>
-  
+
   @SuppressFBWarnings("MS_EXPOSE_REP")
   public static Scene getScene() {
     return scene;
@@ -41,18 +50,23 @@ public class Main extends Application {
 
   @Override
   public void start(Stage stage) throws IOException {
-    loadHome();
+    setup();
     stage.setScene(scene);
     stage.setTitle("quiz-app");
     stage.show();
   }
 
-  static void loadHome() throws IOException {
+  static void setup() throws IOException {
     scene = new Scene(loadFxml("Home"), 600, 700);
   }
 
-  static void setRoot(String fxml) throws IOException {
-    scene.setRoot(loadFxml(fxml));
+  static void setPage(Page page) {
+    try {
+      scene.setRoot(loadFxml(page.name()));
+    } catch (IOException e) {
+      e.printStackTrace();
+      throw new RuntimeException("App is corrupt, missing fxml file: " + e.getMessage());
+    }
   }
 
   private static Parent loadFxml(String fxml) throws IOException {

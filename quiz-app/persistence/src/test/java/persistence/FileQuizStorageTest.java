@@ -1,26 +1,24 @@
 package persistence;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import core.model.Option;
 import core.model.Question;
 import core.model.Quiz;
 import java.io.IOException;
-import java.io.InputStream;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
+import tools.jackson.core.exc.JacksonIOException;
 
 /** Tests for the FileQuizStorage class. */
-public class FileQuizStorageTest {
+class FileQuizStorageTest {
   @TempDir Path tempDir; // is removed automatically
   private final String tempFile = "temp_test.json";
-  private final String testFile = "test.json";
 
   @Test
   void saveAndLoadTest() throws IOException {
@@ -51,25 +49,8 @@ public class FileQuizStorageTest {
   }
 
   @Test
-  void loadFromQuestionsFileTest() throws IOException {
-    // Load from classpath resource
-    InputStream is = FileQuizStorageTest.class.getClassLoader().getResourceAsStream(testFile);
-    assertNotNull(is, "questions.json must be in src/main/resources or src/test/resources");
-
-    FileQuizStorage storage = new FileQuizStorage();
-    Quiz loadedQuiz = storage.load(is);
-
-    // Asserts based on questions.json structure
-    assertEquals("Math Quiz", loadedQuiz.getName());
-    assertEquals(5, loadedQuiz.getQuestions().size());
-    Question loadedQ = loadedQuiz.getQuestions().get(0);
-    assertEquals("2 + 2 = ?", loadedQ.getQuestionText());
-    assertEquals("4", loadedQ.getCorrectOption().getText());
-  }
-
-  @Test
   void loadNonExistentFileThrows() {
     FileQuizStorage loader = new FileQuizStorage();
-    assertThrows(IOException.class, () -> loader.load("nonexistent.json"));
+    assertThrows(JacksonIOException.class, () -> loader.load("nonexistent.json"));
   }
 }

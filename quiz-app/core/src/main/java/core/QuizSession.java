@@ -3,7 +3,6 @@ package core;
 import core.model.Question;
 import core.model.Quiz;
 import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
-import java.io.IOException;
 import java.util.Iterator;
 import java.util.Objects;
 import java.util.UUID;
@@ -24,6 +23,7 @@ public class QuizSession {
   // <\Grok 4>
   private static final QuizSession instance = new QuizSession();
 
+  // <Grok 4>
   /**
    * The current question being presented to the user. Null if no quiz is loaded or quiz is
    * finished.
@@ -56,7 +56,7 @@ public class QuizSession {
 
   private long startTimeMillis;
   private long endTimeMillis;
-  
+
   // <Grok 4>
   /**
    * Iterator over the questions in the current quiz. Used for sequential navigation through
@@ -83,7 +83,7 @@ public class QuizSession {
   @SuppressFBWarnings(
       value = "MS_EXPOSE_REP",
       justification =
-          "This class is a mutable singleton by design; tests use reset() to clear state.")
+          "This class is a mutable singleton; tests manually reset its state between tests.")
   public static QuizSession getInstance() {
     return instance;
   }
@@ -186,29 +186,6 @@ public class QuizSession {
 
   // <Grok 4>
   /**
-   * Loads a quiz from the specified file using the provided storage. Resets the session state
-   * (score, currentQuiz, etc.) and initializes the question iterator. Automatically advances to the
-   * first question.
-   *
-   * @param storage the QuizStore implementation to use for loading
-   * @param filename the path to the quiz file
-   * @throws IOException if an error occurs while loading the file
-   */
-  
-  // <\Grok 4>
-  public void loadQuiz(QuizStorage storage, String filename) throws IOException {
-    Objects.requireNonNull(storage);
-    Objects.requireNonNull(filename);
-    if (filename.isEmpty()) {
-      throw new IllegalArgumentException("Filename can't be empty");
-    }
-
-    Quiz quiz = storage.load(filename);
-    setQuiz(quiz);
-  }
-
-  // <Grok 4>
-  /**
    * Set quiz to current quiz in session.
    *
    * @param quiz The quiz to use from now on
@@ -232,7 +209,13 @@ public class QuizSession {
     isFinished = false;
   }
 
-  /** Calcualtes what to increment the score by based on given start and end times. */
+  /**
+   * Calcualtes what to increment the score by based on given start and end times.
+   *
+   * @param start the start time in milliseconds
+   * @param end the end time in milliseconds
+   * @return the final score for given question
+   */
   protected int calculateScoreIncrement(long start, long end) {
     float durationSeconds = (end - start) / 1000f;
     if (durationSeconds <= 5) {
@@ -241,11 +224,15 @@ public class QuizSession {
     if (durationSeconds > 100) {
       return 1;
     }
-
     return linearFunc(durationSeconds);
   }
 
-  /** A linear function. */
+  /**
+   * Calculates the score based on a linear decrease relative to time used.
+   *
+   * @param x the elapsed time or time factor used in the scoring calculation
+   * @return the computed score
+   */
   private int linearFunc(float x) {
 
     return (int) Math.floor(-x + 105);

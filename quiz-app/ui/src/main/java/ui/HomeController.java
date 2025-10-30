@@ -1,7 +1,7 @@
 package ui;
 
 import core.QuizSession;
-import core.QuizStorage;
+import core.model.Quiz;
 import java.io.File;
 import java.io.IOException;
 import java.util.Optional;
@@ -46,19 +46,16 @@ public class HomeController implements Controller {
     }
 
     String filePath = selectedFile.get().getPath();
-    QuizStorage storage = new FileQuizStorage();
-
+    FileQuizStorage storage = new FileQuizStorage();
+    Quiz quiz;
     try {
-      session.loadQuiz(storage, filePath);
+      quiz = storage.load(filePath);
     } catch (IOException e) {
       throw new RuntimeException("Failed to load quiz from file: " + filePath, e);
     }
+    session.setQuiz(quiz);
 
-    try {
-      Main.setRoot("QuizPlayer");
-    } catch (IOException e) {
-      throw new RuntimeException("Failed to navigate to quiz player view", e);
-    }
+    Main.setPage(Main.Page.QuizPlayer);
   }
 
   // <Grok 4>
@@ -66,13 +63,9 @@ public class HomeController implements Controller {
    * Handles the event when the user clicks the create quiz button. Navigates to the create quiz
    * view. Error handling for IO exceptions prints stack traces for now.
    */
+  // <\Grok 4>
   @FXML
   public void handleCreateQuiz() {
-    try {
-      Main.setRoot("CreateQuiz");
-    } catch (IOException e) {
-      // <\Grok 4>  
-      throw new RuntimeException("Failed to navigate to create quiz view", e);
-    }
+    Main.setPage(Main.Page.CreateQuiz);
   }
 }

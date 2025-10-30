@@ -6,10 +6,8 @@ import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import core.QuizSession;
-import core.QuizStorage;
 import core.model.Quiz;
 import java.io.IOException;
-import java.io.InputStream;
 import javafx.scene.control.Label;
 import javafx.stage.Stage;
 import org.junit.jupiter.api.DisplayName;
@@ -19,17 +17,17 @@ import persistence.FileQuizStorage;
 
 /** Tests the QuizPlayer.fxml + QuizPlayerController.java + QuizPlayerViewHelper.java. */
 @DisplayName("QuizPlay Test")
-public class QuizPlayerTest extends ApplicationTest {
+class QuizPlayerTest extends ApplicationTest {
 
   @Override
   public void start(Stage stage) throws IOException {
-    Main.loadHome();
-    InputStream filePath = QuizPlayerTest.class.getClassLoader().getResourceAsStream("quiz.json");
-    QuizStorage storage = new FileQuizStorage();
-    Quiz quiz = storage.load(filePath);
+    Main.setup();
+    String path = getClass().getClassLoader().getResource("quiz.json").getPath();
+    FileQuizStorage storage = new FileQuizStorage();
+    Quiz quiz = storage.load(path);
     QuizSession session = QuizSession.getInstance();
     session.setQuiz(quiz);
-    Main.setRoot("QuizPlayer");
+    Main.setPage(Main.Page.QuizPlayer);
     stage.setScene(Main.getScene());
     stage.show();
     Controller controller = Main.getController();
@@ -37,7 +35,7 @@ public class QuizPlayerTest extends ApplicationTest {
   }
 
   @Test
-  public void monotest() {
+  void monotest() {
     Label feedbackLabel = lookup("#feedback").query();
     String correctString = "Correct!";
     String wrongString = "Wrong!";

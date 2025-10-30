@@ -1,8 +1,8 @@
 // <Chat-gpt 5>
 package rest;
 
-import core.QuizStorage;
 import core.model.Quiz;
+import persistence.FileQuizStorage;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -20,10 +20,10 @@ public class QuizBackendService {
   private static final Pattern QUIZ_NAME_PATTERN = Pattern.compile("^[A-Za-z0-9._-]+$");
   private static final String FILE_EXTENSION = ".json";
 
-  private final QuizStorage quizStorage;
+  private final FileQuizStorage quizStorage;
   private final Path archiveRoot;
 
-  public QuizBackendService(QuizStorage quizStorage, QuizArchiveProperties properties) {
+  public QuizBackendService(FileQuizStorage quizStorage, QuizArchiveProperties properties) {
     this.quizStorage = Objects.requireNonNull(quizStorage);
     this.archiveRoot = Objects.requireNonNull(properties.getRoot()).toAbsolutePath().normalize();
 

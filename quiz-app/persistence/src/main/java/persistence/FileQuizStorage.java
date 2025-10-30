@@ -1,15 +1,13 @@
 package persistence;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-import core.QuizStorage;
 import core.model.Quiz;
 import java.io.File;
 import java.io.IOException;
-import java.io.InputStream;
 import java.util.Objects;
+import tools.jackson.databind.ObjectMapper;
 
 /** Handles loading and saving Quiz objects to/from JSON files. */
-public class FileQuizStorage implements QuizStorage {
+public class FileQuizStorage {
   private final ObjectMapper mapper = new ObjectMapper();
 
   /**
@@ -43,17 +41,5 @@ public class FileQuizStorage implements QuizStorage {
       throw new IllegalArgumentException("Filename can't be empty");
     }
     return mapper.readValue(new File(filename), Quiz.class);
-  }
-
-  /**
-   * Loads a Quiz from an InputStream.
-   *
-   * @param inputStream the InputStream to load from
-   * @return the loaded Quiz
-   * @throws IOException if an I/O error occurs
-   */
-  public Quiz load(InputStream inputStream) throws IOException {
-    Objects.requireNonNull(inputStream);
-    return mapper.readValue(inputStream, Quiz.class);
   }
 }
