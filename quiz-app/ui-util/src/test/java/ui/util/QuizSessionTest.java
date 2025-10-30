@@ -1,12 +1,12 @@
-package core;
+package ui.util;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import core.model.DummyQuizData;
-import core.model.Question;
-import core.model.Quiz;
+import core.DummyQuizData;
+import core.Question;
+import core.Quiz;
 import java.util.List;
 import java.util.Random;
 import java.util.UUID;

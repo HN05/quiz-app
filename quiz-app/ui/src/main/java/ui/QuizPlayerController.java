@@ -1,8 +1,7 @@
 package ui;
 
-import core.QuizSession;
-import core.model.Option;
-import core.model.Question;
+import core.Option;
+import core.Question;
 import java.net.URL;
 import java.util.Arrays;
 import java.util.List;
@@ -13,6 +12,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import ui.util.QuizSession;
 
 // <Grok 4>
 /**

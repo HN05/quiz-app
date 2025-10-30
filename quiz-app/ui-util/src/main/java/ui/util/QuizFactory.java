@@ -1,8 +1,8 @@
-package core;
+package ui.util;
 
-import core.model.Option;
-import core.model.Question;
-import core.model.Quiz;
+import core.Option;
+import core.Question;
+import core.Quiz;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;

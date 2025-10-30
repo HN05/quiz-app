@@ -1,6 +1,6 @@
 package persistence;
 
-import core.model.Quiz;
+import core.Quiz;
 import java.io.File;
 import java.io.IOException;
 import java.util.Objects;
