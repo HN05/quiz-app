@@ -19,10 +19,13 @@ if not args.skip_checkstyle:
       text=True,
       shell=True
   )
-  if result.stdout.splitlines():
+  warnings = []
+  for line in result.stdout.splitlines():
+      if line.startswith("[WARN]"):
+          warnings.append(line)
+  if not warnings:
     print("No remaining checkstyle errors!")
   else:
     print("Remaining checkstyle warnings:")
-    for line in result.stdout.splitlines():
-        if line.startswith("[WARN]"):
-            print(line)
+    for warning in warnings:
+      print(warning)
