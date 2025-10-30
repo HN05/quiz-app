@@ -131,4 +131,30 @@ public class Question implements Serializable {
     var stream = Arrays.stream(options);
     return stream.map(opt -> opt.getId()).anyMatch(optId -> optId.equals(id));
   }
+
+  @Override
+  public boolean equals(Object object) {
+    if (object == null) {
+      return false;
+    }
+    if (object.getClass() != this.getClass()) {
+      return false;
+    }
+    Question question = (Question) object;
+    if (!question.questionText.equals(this.questionText)) {
+      return false;
+    }
+    if (!question.correctOptionId.equals(this.correctOptionId)) {
+      return false;
+    }
+    if (!Arrays.equals(question.getOptions(), this.getOptions())) {
+      return false;
+    }
+    return true;
+  }
+
+  @Override
+  public int hashCode() {
+    return Objects.hash(questionText, correctOptionId, options);
+  }
 }

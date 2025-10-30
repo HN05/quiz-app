@@ -16,7 +16,7 @@ import org.testfx.framework.junit5.ApplicationTest;
 import persistence.FileQuizStorage;
 
 /** Tests the QuizPlayer.fxml + QuizPlayerController.java + QuizPlayerViewHelper.java. */
-@DisplayName("QuizPlay Test")
+@DisplayName("QuizPlayerTest")
 class QuizPlayerTest extends ApplicationTest {
 
   @Override
