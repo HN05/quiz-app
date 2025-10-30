@@ -3,8 +3,8 @@ module quiz.core {
   exports core.model;
 
   opens core.model to
-      com.fasterxml.jackson.databind;
+      tools.jackson.databind;
 
-  requires com.fasterxml.jackson.databind;
+  requires tools.jackson.databind;
   requires static com.github.spotbugs.annotations;
 }
