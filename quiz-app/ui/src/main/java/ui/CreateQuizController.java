@@ -14,12 +14,12 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Alert;
+import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Button;
 import javafx.scene.control.ListView;
 import javafx.scene.control.RadioButton;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
-import javafx.scene.control.Alert.AlertType;
 import persistence.FileQuizStorage;
 
 /**
@@ -152,7 +152,7 @@ public class CreateQuizController implements Controller, Initializable {
     }
     // Determine correct option ID based on radio button
     int correctIndex = viewHelper.getCorrectIndex();
-    if(optionTexts[correctIndex].equals("")){
+    if (optionTexts[correctIndex].equals("")) {
       viewHelper.showAlert(AlertType.WARNING, "Answer cannot be empty", "Answer cannot be empty");
       return;
     }
