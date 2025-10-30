@@ -27,7 +27,7 @@ public class DummyQuizData {
   public static Option[] getDummyOptionArray(int length) {
     Option[] options = new Option[length];
     for (int i = 0; i < length; i++) {
-      options[i] = new Option(optionPrefix + i);
+      options[i] = new Option(optionPrefix + i + rand.nextInt());
     }
     return options;
   }

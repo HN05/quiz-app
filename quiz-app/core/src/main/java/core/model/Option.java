@@ -80,6 +80,6 @@ public class Option implements Serializable {
 
   @Override
   public int hashCode() {
-    return Objects.hash(text, id);
+    return Objects.hash(id);
   }
 }
