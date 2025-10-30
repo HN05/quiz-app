@@ -1,41 +1,36 @@
 package rest;
 
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
-
 import core.model.Quiz;
-
-/**
- * The service implementation.
- */
+import java.util.List;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping(QuizBackendController.QUIZ_SERVICE_PATH)
 public class QuizBackendController {
 
-  public static final String QUIZ_SERVICE_PATH = "/quiz";
+  public static final String QUIZ_SERVICE_PATH = "/quizzes";
 
   private final QuizBackendService quizService;
 
-  @Autowired
-  private QuizBackendController(QuizBackendService quizService) {
+  public QuizBackendController(QuizBackendService quizService) {
     this.quizService = quizService;
   }
 
   @GetMapping
-  public Quiz getQuiz() {
-    return quizService.getQuiz();
+  public List<String> listQuizzes() {
+    return quizService.listQuizzes();
   }
 
-  @PutMapping
-  public Quiz updateQuiz(@RequestBody Quiz quiz) {
-    quizService.setQuiz(quiz);
-    quizService.autoSaveQuiz();
-    return quizService.getQuiz();
+  @GetMapping("/{quizName}")
+  public Quiz getQuiz(@PathVariable("quizName") String quizName) {
+    return quizService.loadQuiz(quizName);
+  }
+
+  @PutMapping("/{quizName}")
+  @ResponseStatus(HttpStatus.NO_CONTENT)
+  public void updateQuiz(@PathVariable("quizName") String quizName, @RequestBody Quiz quiz) {
+    quizService.saveQuiz(quizName, quiz);
   }
 }
-
