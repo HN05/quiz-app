@@ -69,6 +69,6 @@ class FileQuizStorageTest {
 
   @Test
   void loadNonExistentFileThrows() {
-    assertThrows(IOException.class, () -> storage.load("nonexistent.json"));
+    assertThrows(JacksonIOException.class, () -> storage.load("nonexistent.json"));
   }
 }
