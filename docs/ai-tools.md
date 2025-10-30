@@ -40,6 +40,8 @@ None
 5. ca51ca8b82dd9fb476189e2175d2c61992ddf462
 6. d27e687de1d50f5ec63bcc2535231595773fadb3
 7. 3d2924c36e5829664fe950922f56d71fccbc847c
+### Release 3
+8. f2f210f1d0e93762e076330ce191fa8051583c77
 
 ### Reasoning
 - The reason for using AI for commit 1 and 2 is that its faster and the code gets more structured   
@@ -47,7 +49,8 @@ None
 - The reason for using AI for commit 4 is that Jonas and Sivert needed help finding the right spot for spotless in pom.xml.
 - The reason for using AI for commit 5 is that Jonas don't wanted to waste time writing @DisplayName for all tests, but instead check each after chat had written them. 
 - The reason for using AI for commit 6 is that Jonas needed to translate the teamwork.md from norwegian to english and he isn't really good at that.
-- The reason for using AI for commit 7 is that Jonas and Sivert needed help to get overview over hte project and translate from norwegian to english.  
+- The reason for using AI for commit 7 is that Jonas and Sivert needed help to get overview over hte project and translate from norwegian to english.
+- The reason for using AI for commit 8 is to help Jonas and Erlend speed up the learning and implementation process of the REST API, ensuring both faster progress and a deeper understanding of the underlying concepts.
 
 ## Erlend and Jonathan ai commits (GPT-5):
 ### Release 2

@@ -1,3 +1,4 @@
+// <Chat-gpt 5>
 package rest;
 
 import core.QuizStorage;
@@ -15,3 +16,4 @@ public class QuizBackendConfiguration {
     return new FileQuizStorage();
   }
 }
+// </Chat-gpt 5>

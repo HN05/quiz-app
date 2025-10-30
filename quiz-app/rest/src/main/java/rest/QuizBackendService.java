@@ -1,3 +1,4 @@
+// <Chat-gpt 5>
 package rest;
 
 import core.QuizStorage;
@@ -91,3 +92,4 @@ public class QuizBackendService {
     return filename.substring(0, filename.length() - FILE_EXTENSION.length());
   }
 }
+// </Chat-gpt 5>

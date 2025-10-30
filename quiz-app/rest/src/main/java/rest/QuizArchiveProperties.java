@@ -1,3 +1,4 @@
+// <Chat-gpt 5>
 package rest;
 
 import java.nio.file.Path;
@@ -19,3 +20,4 @@ public class QuizArchiveProperties {
     this.root = Paths.get(root).toAbsolutePath().normalize();
   }
 }
+// </Chat-gpt 5>
