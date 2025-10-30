@@ -32,6 +32,9 @@ public class QuizPlayerController implements Controller, Initializable {
   // <\Grok 4>
   @FXML private Label feedbackLabel;
 
+  /** Label for points for last question. */
+  @FXML private Label pointsLabel;
+
   // <Grok 4>
   /** The first answer option button. */
   // <\Grok 4>
@@ -88,7 +91,8 @@ public class QuizPlayerController implements Controller, Initializable {
   public void initialize(URL location, ResourceBundle resources) {
     List<Button> answerButtons = Arrays.asList(answer1, answer2, answer3, answer4);
     this.viewHelper =
-        new QuizPlayerViewHelper(answerButtons, questionLabel, feedbackLabel, nextButton);
+        new QuizPlayerViewHelper(
+            answerButtons, questionLabel, feedbackLabel, nextButton, pointsLabel);
     render();
   }
 
@@ -132,6 +136,7 @@ public class QuizPlayerController implements Controller, Initializable {
       return;
     }
     session.nextQuestion();
+    pointsLabel.setText(null);
     answered = false;
     render();
   }
@@ -146,7 +151,7 @@ public class QuizPlayerController implements Controller, Initializable {
     Question currentQuestion = session.getCurrentQuestion();
 
     if (session.isFinished()) {
-      viewHelper.renderFinished(session.getScore(), session.getTotalQuestions());
+      viewHelper.renderFinished(session.getCurrentScore(), session.getTotalQuestions());
       return;
     }
 

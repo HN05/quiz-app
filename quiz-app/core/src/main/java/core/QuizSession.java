@@ -34,7 +34,7 @@ public class QuizSession {
   // <Grok 4>
   /** The user's current score. Incremented for each correct answer. */
   // <\Grok 4>
-  private int score = 0;
+  private int currentScore = 0;
 
   // <Grok 4>
   /** The total number of questions in the current quiz. */
@@ -45,6 +45,9 @@ public class QuizSession {
   /** Indicates whether the quiz has been completed. */
   // <\Grok 4>
   private boolean isFinished = false;
+
+  /** Score increment for last answered question. */
+  private int scoreIncrement;
 
   // <Grok 4>
   /** Indicates whether the last submitted answer was correct. */
@@ -95,8 +98,17 @@ public class QuizSession {
    * @return the user's score
    */
   // <\Grok 4>
-  public int getScore() {
-    return score;
+  public int getCurrentScore() {
+    return currentScore;
+  }
+
+  /**
+   * Returns the last score increment.
+   *
+   * @return last score increment
+   */
+  public int getScoreIncrement() {
+    return scoreIncrement;
   }
 
   // <Grok 4>
@@ -158,6 +170,7 @@ public class QuizSession {
     }
     currentQuestion = iterator.next();
     startTimeMillis = System.currentTimeMillis();
+    scoreIncrement = 0;
     return currentQuestion;
   }
 
@@ -177,7 +190,8 @@ public class QuizSession {
 
     if (optionId.equals(currentQuestion.getCorrectOptionId())) {
       endTimeMillis = System.currentTimeMillis();
-      score += calculateScoreIncrement(startTimeMillis, endTimeMillis);
+      scoreIncrement = calculateScoreIncrement(startTimeMillis, endTimeMillis);
+      currentScore += scoreIncrement;
       isCorrect = true;
     } else {
       isCorrect = false;
@@ -203,7 +217,7 @@ public class QuizSession {
   /** Resets state of QuizSession. */
   // <\Grok 4>
   private void reset() {
-    score = 0;
+    currentScore = 0;
     currentQuestion = null;
     totalQuestions = 0;
     isFinished = false;

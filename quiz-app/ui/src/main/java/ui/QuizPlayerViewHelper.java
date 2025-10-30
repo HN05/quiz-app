@@ -36,6 +36,12 @@ public class QuizPlayerViewHelper {
   // <\Grok 4>
   private final Button nextButton;
 
+  /** Label for points for last question. */
+  private final Label pointsLabel;
+
+  /** QuizSession. */
+  private QuizSession session;
+
   // <Grok 4>
   /**
    * Constructs a new QuizPlayerViewHelper with the provided view components.
@@ -50,11 +56,17 @@ public class QuizPlayerViewHelper {
       value = "EI_EXPOSE_REP2",
       justification = "JavaFX controls are intentionally shared, viewhelper mutates them by design")
   public QuizPlayerViewHelper(
-      List<Button> answerButtons, Label questionLabel, Label feedbackLabel, Button nextButton) {
+      List<Button> answerButtons,
+      Label questionLabel,
+      Label feedbackLabel,
+      Button nextButton,
+      Label pointsLabel) {
     this.answerButtons = answerButtons;
     this.questionLabel = questionLabel;
     this.feedbackLabel = feedbackLabel;
     this.nextButton = nextButton;
+    this.pointsLabel = pointsLabel;
+    this.session = QuizSession.getInstance();
   }
 
   // <Grok 4>
@@ -130,6 +142,7 @@ public class QuizPlayerViewHelper {
       feedbackLabel.setText("Wrong!");
       feedbackLabel.getStyleClass().add("incorrect");
     }
+    pointsLabel.setText("+ " + String.valueOf(session.getScoreIncrement()));
   }
 
   // <Grok 4>
