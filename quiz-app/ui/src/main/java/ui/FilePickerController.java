@@ -201,7 +201,7 @@ public class FilePickerController implements Initializable {
     if (stage != null) {
       alert.initOwner(stage);
     }
-    alert.showAndWait();
+    alert.show();
   }
 }
 
