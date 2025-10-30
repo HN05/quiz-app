@@ -3,7 +3,6 @@ package ui;
 import core.QuizSession;
 import core.model.Option;
 import core.model.Question;
-import java.io.IOException;
 import java.net.URL;
 import java.util.Arrays;
 import java.util.List;
@@ -129,11 +128,7 @@ public class QuizPlayerController implements Controller, Initializable {
   @FXML
   public void handleNext() {
     if (session.isFinished()) {
-      try {
-        Main.setRoot("Home");
-      } catch (IOException e) {
-        e.printStackTrace();
-      }
+      Main.setPage(Page.Home);
       return;
     }
     session.nextQuestion();

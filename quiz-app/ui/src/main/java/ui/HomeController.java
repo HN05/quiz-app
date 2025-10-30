@@ -55,11 +55,7 @@ public class HomeController implements Controller {
     }
     session.setQuiz(quiz);
 
-    try {
-      Main.setRoot("QuizPlayer");
-    } catch (IOException e) {
-      throw new RuntimeException("Failed to navigate to quiz player view", e);
-    }
+    Main.setPage(Page.QuizPlayer);
   }
 
   // <Grok 4>
@@ -67,13 +63,9 @@ public class HomeController implements Controller {
    * Handles the event when the user clicks the create quiz button. Navigates to the create quiz
    * view. Error handling for IO exceptions prints stack traces for now.
    */
+  // <\Grok 4>
   @FXML
   public void handleCreateQuiz() {
-    try {
-      Main.setRoot("CreateQuiz");
-    } catch (IOException e) {
-      // <\Grok 4>
-      throw new RuntimeException("Failed to navigate to create quiz view", e);
-    }
+    Main.setPage(Page.CreateQuiz);
   }
 }

@@ -215,22 +215,13 @@ public class CreateQuizController implements Controller, Initializable {
     handleBack();
   }
 
-  // <Grok 4>
-  /**
-   * Handles the "Back" button click (or programmatic navigation). Loads the Home.fxml view,
-   * replacing the current root.
-   *
-   * @throws IOException if loading the FXML fails
-   */
+  /** Handles back button, goes back to home page */
   @FXML
   public void handleBack() {
-    try {
-      Main.setRoot("Home");
-    } catch (IOException e) {
-      e.printStackTrace();
-    }
+    Main.setPage(Page.Home);
   }
 
+  // <Grok 4>
   /**
    * Clears the editing mode by resetting the factory, clearing UI fields, and resetting the add
    * button text.

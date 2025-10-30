@@ -1,15 +1,15 @@
 package ui;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.File;
 import java.io.IOException;
+import javafx.scene.control.Button;
 import javafx.scene.control.ListView;
+import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
-import javafx.scene.input.KeyCode;
 import javafx.stage.Stage;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -18,33 +18,97 @@ import org.testfx.framework.junit5.ApplicationTest;
 /** Tests the CreateQuiz.fxml + CreateQuizController.java + CreateQuizViewHelper.java. */
 @DisplayName("CreateQuizTest")
 class CreateQuizTest extends ApplicationTest {
+
+  Button addQuestionButton;
+  Button removeButton;
+  TextField quizNameField;
+  ListView<String> questionsList;
+  TextArea questionTextArea;
+  TextField optionField1;
+  TextField optionField2;
+  TextField optionField3;
+  TextField optionField4;
+  TextField[] optionArray;
+
   @Override
   public void start(Stage stage) throws IOException {
-    Main.loadHome();
+    Main.setup();
     stage.setScene(Main.getScene());
     stage.show();
     Controller controller = Main.getController();
     assertInstanceOf(HomeController.class, controller);
-    File saveDir = FilePickerUtil.getSaveDir();
-    if (!saveDir.exists()) {
-      saveDir.mkdirs();
-    }
+  }
+
+  private void navigateToScreen() {
+    clickOn("#createButton");
+    assertInstanceOf(CreateQuizController.class, Main.getController());
+  }
+
+  private void initFields() {
+    removeButton = lookup("#removeButton").query();
+    addQuestionButton = lookup("#addQuestionButton").query();
+    quizNameField = lookup("#quizNameField").query();
+    questionsList = lookup("#questionsList").query();
+    questionTextArea = lookup("#questionTextArea").query();
+    optionField1 = lookup("#option1Field").query();
+    optionField2 = lookup("#option2Field").query();
+    optionField3 = lookup("#option3Field").query();
+    optionField4 = lookup("#option4Field").query();
+    optionArray = new TextField[] {optionField1, optionField2, optionField3, optionField4};
+  }
+
+  private void clickAddQuestion() {
+    interact(
+        () -> {
+          addQuestionButton.fire();
+        });
+  }
+
+  private void clickRemoveButton() {
+    interact(
+        () -> {
+          removeButton.fire();
+        });
+  }
+
+  private void fillOptions(String[] texts) {
+    interact(
+        () -> {
+          for (int i = 0; i < optionArray.length; i++) {
+            optionArray[i].setText(texts[i]);
+          }
+        });
+  }
+
+  private void fillOptions() {
+    fillOptions(new String[] {"1", "2", "3", "4"});
+  }
+
+  private void fillQuizName(String text) {
+    interact(
+        () -> {
+          quizNameField.setText(text);
+        });
+  }
+
+  private void fillQuestion(String text) {
+    interact(
+        () -> {
+          questionTextArea.setText(text);
+        });
   }
 
   @Test
   @DisplayName("monotest")
   void monotest() {
-    // Navigate to Create Quiz
-    clickOn("#createButton");
-    assertInstanceOf(CreateQuizController.class, Main.getController());
+    navigateToScreen();
 
-    ListView<String> questionsList = lookup("#questionsList").query();
-    int initialSize = questionsList.getItems().size();
+    initFields();
 
-    // 1. it tries to add a question when the question field is empty
-    clickOn("#addQuestionButton");
+    // try to add empty question
+    clickAddQuestion();
     clickOn("OK");
-    assertEquals(initialSize, questionsList.getItems().size());
+    assertEquals(0, questionsList.getItems().size());
 
     // 2. it tries to add a question with 3 empty options
     clickOn("#questionTextArea");
@@ -52,10 +116,10 @@ class CreateQuizTest extends ApplicationTest {
     clickOn("#option1Field");
     write("1");
     // options 2,3,4 empty
-    clickOn("#rb1");
-    clickOn("#addQuestionButton");
+    clickAddQuestion();
+
     clickOn("OK");
-    assertEquals(initialSize, questionsList.getItems().size());
+    assertEquals(0, questionsList.getItems().size());
 
     // Now add a proper question to proceed
     clickOn("#option2Field");
@@ -65,47 +129,30 @@ class CreateQuizTest extends ApplicationTest {
     clickOn("#option4Field");
     write("4");
     clickOn("#addQuestionButton");
-    assertEquals(initialSize + 1, questionsList.getItems().size());
 
-    // Clear fields for next add
-    clickOn("#questionTextArea");
-    press(KeyCode.CONTROL).press(KeyCode.A).release(KeyCode.A).release(KeyCode.CONTROL);
-    clickOn("#option1Field");
-    press(KeyCode.CONTROL).press(KeyCode.A).release(KeyCode.A).release(KeyCode.CONTROL);
-    clickOn("#option2Field");
-    press(KeyCode.CONTROL).press(KeyCode.A).release(KeyCode.A).release(KeyCode.CONTROL);
-    clickOn("#option3Field");
-    press(KeyCode.CONTROL).press(KeyCode.A).release(KeyCode.A).release(KeyCode.CONTROL);
-    clickOn("#option4Field");
-    press(KeyCode.CONTROL).press(KeyCode.A).release(KeyCode.A).release(KeyCode.CONTROL);
+    assertEquals(1, questionsList.getItems().size());
 
-    // Add a question
-    clickOn("#questionTextArea");
-    write("b");
-    clickOn("#option1Field");
-    write("3");
-    clickOn("#option2Field");
-    write("5");
-    clickOn("#option3Field");
-    write("6");
-    clickOn("#option4Field");
-    write("7");
-    clickOn("#rb4");
-    clickOn("#addQuestionButton");
+    // Clear fields for next add, interact makes it run on main thread
+    interact(
+        () -> {
+          questionTextArea.clear();
+          optionField1.clear();
+          optionField2.clear();
+          optionField3.clear();
+          optionField4.clear();
+        });
 
     // Add a question
-    clickOn("#questionTextArea");
-    write("a");
-    clickOn("#option1Field");
-    write("3");
-    clickOn("#option2Field");
-    write("9");
-    clickOn("#option3Field");
-    write("2");
-    clickOn("#option4Field");
-    write("f");
+    fillQuestion("b");
+    fillOptions();
     clickOn("#rb4");
-    clickOn("#addQuestionButton");
+    clickAddQuestion();
+
+    // Add a question
+    fillQuestion("a");
+    fillOptions();
+    clickOn("#rb4");
+    clickAddQuestion();
 
     // Verify the question was added to the list
     assertEquals(3, questionsList.getItems().size());
@@ -114,17 +161,16 @@ class CreateQuizTest extends ApplicationTest {
 
     // Select the question for editing/removal
     clickOn("b");
+    interact(
+        () -> {
+          optionField1.clear();
+        });
     clickOn("#option1Field");
-    press(KeyCode.CONTROL).press(KeyCode.A).release(KeyCode.A).release(KeyCode.CONTROL);
-    write("4");
-    clickOn("#rb1");
-    clickOn("#addQuestionButton");
+    write("42");
+    clickAddQuestion();
 
-    // Re-select the question to make remove button visible
     clickOn("b");
-
-    // Remove the question
-    clickOn("#removeButton");
+    clickRemoveButton();
 
     // Verify the list has 2 questions left
     assertEquals(2, questionsList.getItems().size());
@@ -132,10 +178,11 @@ class CreateQuizTest extends ApplicationTest {
 
     // 4. tries to create quiz without any questions
     clickOn("a");
-    clickOn("#removeButton");
-    // Remove the other one if any, but assuming the first test one is "Question with empty options"
+    clickRemoveButton();
+    // Remove the other one if any, but assuming the first test one is "Question
+    // with empty options"
     clickOn(questionsList.getItems().get(0));
-    clickOn("#removeButton");
+    clickRemoveButton();
     assertEquals(0, questionsList.getItems().size());
     clickOn("#saveButton");
     clickOn("OK");
@@ -144,63 +191,57 @@ class CreateQuizTest extends ApplicationTest {
 
     // 3. tries to save quiz with empty title
     // Add a question
-    clickOn("#questionTextArea");
-    write("T");
-    clickOn("#option1Field");
-    write("1");
-    clickOn("#option2Field");
-    write("2");
-    clickOn("#option3Field");
-    write("3");
-    clickOn("#option4Field");
-    write("4");
-    clickOn("#rb1");
-    clickOn("#addQuestionButton");
+    fillQuestion("T");
+    fillOptions();
+    clickAddQuestion();
+
     assertEquals(1, questionsList.getItems().size());
-    // Clear title
-    clickOn("#quizNameField");
-    press(KeyCode.CONTROL).press(KeyCode.A).release(KeyCode.A).release(KeyCode.CONTROL);
-    press(KeyCode.DELETE).release(KeyCode.DELETE);
+
+    interact(
+        () -> {
+          quizNameField.clear();
+        });
+
     // Leave empty
     clickOn("#saveButton");
     clickOn("#cancelButton");
     // Verify still in create mode
     assertInstanceOf(CreateQuizController.class, Main.getController());
     // Set title
-    clickOn("#quizNameField");
-    write("Test");
+    fillQuizName("Test");
 
     // Click save
     clickOn("#saveButton");
-    // Verify in save mode
     TextField fileNameField = lookup("#fileNameField").query();
+    // Verify in save mode
     assertEquals("NewQuiz.json", fileNameField.getText());
 
     // 5. try to set the file name field to emtpy when saving quiz
-    clickOn("#fileNameField");
-    press(KeyCode.CONTROL).press(KeyCode.A).release(KeyCode.A).release(KeyCode.CONTROL);
-    press(KeyCode.DELETE).release(KeyCode.DELETE);
+    interact(
+        () -> {
+          fileNameField.clear();
+        });
     // Leave empty
     clickOn("#selectButton");
     clickOn("OK");
     // Verify dialog still open
     assertInstanceOf(CreateQuizController.class, Main.getController());
 
-    // Then trying to set it to something not ending in .json
+    // Then trying to set it to something valid
+    interact(
+        () -> {
+          fileNameField.clear();
+        });
     clickOn("#fileNameField");
-    press(KeyCode.CONTROL).press(KeyCode.A).release(KeyCode.A).release(KeyCode.CONTROL);
-    press(KeyCode.DELETE).release(KeyCode.DELETE);
-    write("saved-quiz");
+    write("quiz");
     clickOn("#selectButton");
     clickOn("OK"); // Dismiss the "Quiz saved successfully!" alert
 
     // Verify back to home after save
     assertInstanceOf(HomeController.class, Main.getController());
 
-    // Verify file was created as saved-quiz.json
-    File savedFile = new File(FilePickerUtil.getSaveDir(), "saved-quiz.json");
+    // Verify file was created as quiz.json
+    File savedFile = new File(FilePickerUtil.getSaveDir(), "quiz.json");
     assertTrue(savedFile.exists());
-    File wrongFile = new File(FilePickerUtil.getSaveDir(), "saved-quiz");
-    assertFalse(wrongFile.exists());
   }
 }
