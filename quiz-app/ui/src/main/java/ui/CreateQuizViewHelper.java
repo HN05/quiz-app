@@ -1,7 +1,7 @@
 package ui;
 
-import core.model.Option;
-import core.model.Question;
+import core.Option;
+import core.Question;
 import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import java.util.List;
 import java.util.UUID;

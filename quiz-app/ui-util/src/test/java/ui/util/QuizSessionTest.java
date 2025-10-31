@@ -1,12 +1,12 @@
-package core;
+package ui.util;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import core.model.DummyQuizData;
-import core.model.Question;
-import core.model.Quiz;
+import core.DummyQuizData;
+import core.Question;
+import core.Quiz;
 import java.util.List;
 import java.util.Random;
 import java.util.UUID;
@@ -54,7 +54,7 @@ class QuizSessionTest {
   }
 
   private void testCurrentQuiz(List<Question> questionList) {
-    assertEquals(session.getScore(), 0);
+    assertEquals(session.getCurrentScore(), 0);
     int length = session.getTotalQuestions();
 
     for (int i = 0; i < length; i++) {
@@ -72,13 +72,13 @@ class QuizSessionTest {
           optionId = newOptionId;
         }
       }
-      int scoreBefore = session.getScore();
+      int scoreBefore = session.getCurrentScore();
       session.sumbitAnswer(optionId);
       assertEquals(chooseCorrect, session.isCorrect());
       if (chooseCorrect) {
-        assertTrue(session.getScore() == scoreBefore + QuizSession.pointsPerQuestion);
+        assertTrue(session.getCurrentScore() == scoreBefore + QuizSession.pointsPerQuestion);
       } else {
-        assertTrue(session.getScore() == scoreBefore);
+        assertTrue(session.getCurrentScore() == scoreBefore);
       }
       session.nextQuestion();
     }
