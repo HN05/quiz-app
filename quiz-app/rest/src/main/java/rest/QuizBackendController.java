@@ -1,6 +1,7 @@
 package rest;
 
 import core.Quiz;
+import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import java.util.List;
 import java.util.Objects;
 import org.springframework.http.HttpStatus;
@@ -23,6 +24,7 @@ public class QuizBackendController {
   private final QuizBackendService quizService;
 
   /** Constructor for tthis class inputting the QuizBackendService helper class. */
+  @SuppressFBWarnings(value = "EI_EXPOSE_REP2", justification = "Is injected by springboot")
   public QuizBackendController(QuizBackendService quizService) {
     this.quizService = quizService;
   }
