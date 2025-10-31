@@ -75,6 +75,7 @@ public class QuizStorage {
     }
 
     quizList.add(quiz);
+    quizFileMap.put(quiz.getName(), filePath.getName());
   }
 
   /** Delete quiz file. */
