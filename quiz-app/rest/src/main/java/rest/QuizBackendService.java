@@ -45,5 +45,10 @@ public class QuizBackendService {
 
   public void deleteQuiz(String quizName) {
     Objects.requireNonNull(quizName);
+    try {
+      quizStorage.delete(quizName);
+    } catch (IOException e) {
+      throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, "Could not delete quiz");
+    }
   }
 }
