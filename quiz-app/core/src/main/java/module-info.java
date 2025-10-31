@@ -1,8 +1,7 @@
 module quiz.core {
   exports core;
-  exports core.model;
 
-  opens core.model to
+  opens core to
       tools.jackson.databind;
 
   requires tools.jackson.databind;

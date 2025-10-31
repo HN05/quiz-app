@@ -3,8 +3,8 @@ package persistence;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-import core.model.DummyQuizData;
-import core.model.Quiz;
+import core.DummyQuizData;
+import core.Quiz;
 import java.io.IOException;
 import java.nio.file.Path;
 import org.junit.jupiter.api.BeforeEach;

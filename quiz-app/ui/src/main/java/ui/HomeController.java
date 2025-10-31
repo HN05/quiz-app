@@ -1,13 +1,13 @@
 package ui;
 
-import core.QuizSession;
-import core.model.Quiz;
+import core.Quiz;
 import java.io.File;
 import java.io.IOException;
 import java.util.Optional;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import persistence.FileQuizStorage;
+import ui.util.QuizSession;
 
 // <Grok 4>
 /**

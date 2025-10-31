@@ -32,7 +32,7 @@
                         visible="false" prefWidth="50" prefHeight="50"
                         styleClass="next-button"/>
             </HBox>
-          
+
             <!-- Spacer -->
             <Region VBox.vgrow="ALWAYS"/>
             <!-- Answer buttons (2x2) -->

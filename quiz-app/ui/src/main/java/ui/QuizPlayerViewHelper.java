@@ -1,12 +1,12 @@
 package ui;
 
-import core.QuizSession;
-import core.model.Option;
-import core.model.Question;
+import core.Option;
+import core.Question;
 import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import java.util.List;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import ui.util.QuizSession;
 
 // <Grok 4>
 /**

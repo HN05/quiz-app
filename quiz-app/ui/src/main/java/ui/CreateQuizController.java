@@ -2,8 +2,7 @@
 
 package ui;
 
-import core.QuizFactory;
-import core.model.Quiz;
+import core.Quiz;
 import java.io.File;
 import java.io.IOException;
 import java.net.URL;
@@ -21,6 +20,7 @@ import javafx.scene.control.RadioButton;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import persistence.FileQuizStorage;
+import ui.util.QuizFactory;
 
 /**
  * Controller for the CreateQuiz.fxml view, responsible for handling user interactions during quiz
