@@ -25,13 +25,13 @@ public class QuizBackendController {
   // <Chat-gpt 5>
   @GetMapping("/{quizName}")
   public Quiz getQuiz(@PathVariable("quizName") String quizName) {
-    return quizService.loadQuiz(quizName);
+    return quizService.getQuiz(quizName);
   }
 
   @PutMapping("/{quizName}")
   @ResponseStatus(HttpStatus.NO_CONTENT)
   public void updateQuiz(@PathVariable("quizName") String quizName, @RequestBody Quiz quiz) {
-    quizService.saveQuiz(quizName, quiz);
+    quizService.saveQuiz(quiz);
   }
 }
 // </Chat-gpt 5>
