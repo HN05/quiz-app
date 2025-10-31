@@ -19,7 +19,7 @@ import javafx.scene.control.ListView;
 import javafx.scene.control.RadioButton;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
-import persistence.FileQuizStorage;
+import persistence.QuizStorage;
 import ui.util.QuizFactory;
 
 /**
@@ -206,7 +206,7 @@ public class CreateQuizController implements Controller, Initializable {
     }
 
     String filePath = selectedFile.get().getPath();
-    FileQuizStorage saver = new FileQuizStorage();
+    QuizStorage saver = new QuizStorage();
 
     try {
       saver.save(quiz.get(), filePath);

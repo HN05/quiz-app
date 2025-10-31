@@ -2,13 +2,12 @@ package ui.util;
 
 import core.Quiz;
 import java.io.BufferedReader;
-import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.OutputStream;
 import java.net.HttpURLConnection;
-import java.net.MalformedURLException;
 import java.net.URI;
 import java.net.URL;
+import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
 import tools.jackson.databind.ObjectMapper;
@@ -41,75 +40,73 @@ public class RemoteQuizAccess {
   }
 
   public String getQuizRemote(String fileName) throws Exception {
-
+    
     StringBuilder content = new StringBuilder();
     URL url = new URI(apiURL + "quizzes/" + fileName).toURL();
     HttpURLConnection connection = (HttpURLConnection) url.openConnection();
-
+    
     int status = connection.getResponseCode();
     if (status != HttpURLConnection.HTTP_OK) {
       throw new RuntimeException("HTTP error code: " + status);
     }
-
-    public boolean addQuizRemote(Quiz quiz) throws Exception {
-        ObjectMapper mapper = new ObjectMapper();
-        String json = mapper.writeValueAsString( quiz);
-        
-        URL url = new URI(apiURL + "quizzes/" + quiz.getName()).toURL();
-        HttpURLConnection connection = (HttpURLConnection) url.openConnection();
-        connection.setRequestMethod("PUT");
-        connection.setDoOutput(true);
-
-        try (OutputStream outputStream = connection.getOutputStream()) {
-            byte[] input = json.getBytes(StandardCharsets.UTF_8);
-            outputStream.write(input);
-        }
-
-        int status = connection.getResponseCode();
-        if (status == HttpURLConnection.HTTP_OK || status == HttpURLConnection.HTTP_NO_CONTENT){
-            connection.disconnect();
-            return true;
-        }
-
-        connection.disconnect();
-        return false;
-    }
     return content.toString();
   }
+  
+  public boolean addQuizRemote(Quiz quiz) throws Exception {
+      ObjectMapper mapper = new ObjectMapper();
+      String json = mapper.writeValueAsString( quiz);
+      URL url = new URI(apiURL + "quizzes/" + quiz.getName()).toURL();
+      HttpURLConnection connection = (HttpURLConnection) url.openConnection();
+      connection.setRequestMethod("PUT");
+      connection.setDoOutput(true);
 
-    public boolean deleteQuizRemote(String name) throws Exception{
-        ObjectMapper mapper = new ObjectMapper();
-        String json = mapper.writeValueAsString(name);
-        
-        URL url = new URI(apiURL + "quizzes/" + name).toURL();
-        HttpURLConnection connection = (HttpURLConnection) url.openConnection();
-        connection.setRequestMethod("DELETE");
-        connection.setDoOutput(true);
-
-        try (OutputStream outputStream = connection.getOutputStream()) {
-            byte[] input = json.getBytes(StandardCharsets.UTF_8);
-            outputStream.write(input);
+      try (OutputStream outputStream = connection.getOutputStream()) {
+          byte[] input = json.getBytes(StandardCharsets.UTF_8);
+          outputStream.write(input);
+      }
+      int status = connection.getResponseCode();
+      if (status == HttpURLConnection.HTTP_OK || status == HttpURLConnection.HTTP_NO_CONTENT){
+          connection.disconnect();
+          return true;
         }
+      connection.disconnect();
+      return false;
+  }
+    
+  public boolean deleteQuizRemote(String name) throws Exception{
+      ObjectMapper mapper = new ObjectMapper();
+      String json = mapper.writeValueAsString(name);
+      URL url = new URI(apiURL + "quizzes/" + URLEncoder.encode(name, StandardCharsets.UTF_8)).toURL();
+      
+      HttpURLConnection connection = (HttpURLConnection) url.openConnection();
+      connection.setRequestMethod("DELETE");
+      connection.setDoOutput(true);
 
-        int status = connection.getResponseCode();
-        if (status == HttpURLConnection.HTTP_OK || status == HttpURLConnection.HTTP_NO_CONTENT){
-            connection.disconnect();
-            return true;
-        }
+      try (OutputStream outputStream = connection.getOutputStream()) {
+          byte[] input = json.getBytes(StandardCharsets.UTF_8);
+          outputStream.write(input);
+      }
 
-        connection.disconnect();
-        return false;
+      int status = connection.getResponseCode();
+      if (status == HttpURLConnection.HTTP_OK || status == HttpURLConnection.HTTP_NO_CONTENT){
+          connection.disconnect();
+          System.out.println(status);
+          return true;
+      }
+
+      connection.disconnect();
+      System.out.println(status);
+      return false;
+  }
+
+  public static void main(String[] args){
+    RemoteQuizAccess r = new RemoteQuizAccess();
+    try{
+      System.out.println(r.deleteQuizRemote("Math Quiz"));
     }
-
-    public static void main(String[] args){
-        RemoteQuizAccess r = new RemoteQuizAccess();
-        try{
-            r.deleteQuizRemote("space-trivia");
-        }
-        catch(Exception e){
-            e.printStackTrace();
-            System.out.println("funkernte");
-        }
+    catch(Exception e){
+        e.printStackTrace();
+        System.out.println("funkernte");
     }
   }
 }

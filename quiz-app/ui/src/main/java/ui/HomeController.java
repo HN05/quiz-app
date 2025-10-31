@@ -6,7 +6,7 @@ import java.io.IOException;
 import java.util.Optional;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
-import persistence.FileQuizStorage;
+import persistence.QuizStorage;
 import ui.util.QuizSession;
 
 // <Grok 4>
@@ -46,7 +46,7 @@ public class HomeController implements Controller {
     }
 
     String filePath = selectedFile.get().getPath();
-    FileQuizStorage storage = new FileQuizStorage();
+    QuizStorage storage = new QuizStorage();
     Quiz quiz;
     try {
       quiz = storage.load(filePath);
