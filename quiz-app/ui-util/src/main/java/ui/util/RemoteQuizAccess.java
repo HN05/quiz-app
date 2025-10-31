@@ -3,13 +3,16 @@ package ui.util;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
+import java.io.OutputStream;
 import java.net.HttpURLConnection;
+import java.net.MalformedURLException;
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
 import tools.jackson.databind.ObjectMapper;
+import java.nio.charset.StandardCharsets;
 
 import core.Quiz;
 
@@ -71,16 +74,58 @@ public List<String> getQuizNamesRemote() throws Exception {
         ObjectMapper mapper = new ObjectMapper();
         String json = mapper.writeValueAsString( quiz);
         
+        URL url = new URI(apiURL + "quizzes/" + quiz.getName()).toURL();
+        HttpURLConnection connection = (HttpURLConnection) url.openConnection();
+        connection.setRequestMethod("PUT");
+        connection.setDoOutput(true);
 
+        try (OutputStream outputStream = connection.getOutputStream()) {
+            byte[] input = json.getBytes(StandardCharsets.UTF_8);
+            outputStream.write(input);
+        }
 
+        int status = connection.getResponseCode();
+        if (status == HttpURLConnection.HTTP_OK || status == HttpURLConnection.HTTP_NO_CONTENT){
+            connection.disconnect();
+            return true;
+        }
+
+        connection.disconnect();
         return false;
     }
+
+    public boolean deleteQuizRemote(String name) throws Exception{
+        ObjectMapper mapper = new ObjectMapper();
+        String json = mapper.writeValueAsString(name);
+        
+        URL url = new URI(apiURL + "quizzes/" + name).toURL();
+        HttpURLConnection connection = (HttpURLConnection) url.openConnection();
+        connection.setRequestMethod("DELETE");
+        connection.setDoOutput(true);
+
+        try (OutputStream outputStream = connection.getOutputStream()) {
+            byte[] input = json.getBytes(StandardCharsets.UTF_8);
+            outputStream.write(input);
+        }
+
+        int status = connection.getResponseCode();
+        if (status == HttpURLConnection.HTTP_OK || status == HttpURLConnection.HTTP_NO_CONTENT){
+            connection.disconnect();
+            return true;
+        }
+
+        connection.disconnect();
+        return false;
+    }
+
+
+
+
 
     public static void main(String[] args){
         RemoteQuizAccess r = new RemoteQuizAccess();
         try{
-            List<String> a = r.getQuizNamesRemote();
-            a.forEach((x) -> System.out.println(x));
+            r.deleteQuizRemote("space-trivia");
         }
         catch(Exception e){
             e.printStackTrace();

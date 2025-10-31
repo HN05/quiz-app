@@ -6,6 +6,13 @@
   "configurations": [
     {
       "type": "java",
+      "name": "RemoteQuizAccess",
+      "request": "launch",
+      "mainClass": "quiz.ui.util/ui.util.RemoteQuizAccess",
+      "projectName": "quiz-ui-util"
+    },
+    {
+      "type": "java",
       "name": "Current File",
       "request": "launch",
       "mainClass": "${file}"
