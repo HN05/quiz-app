@@ -23,6 +23,9 @@ public class QuizStorage {
     }
     this.savePath = savePath;
     File[] files = savePath.listFiles();
+    if (files == null) {
+      throw new IllegalArgumentException("Invalid save directory, can't read it");
+    }
     this.quizList = new ArrayList<>();
     for (File file : files) {
       Optional<Quiz> quiz = load(file);
