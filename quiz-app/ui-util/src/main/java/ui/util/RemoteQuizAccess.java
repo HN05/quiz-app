@@ -38,9 +38,10 @@ public List<String> getQuizNamesRemote() throws Exception {
         }
     }
 
-    public String getQuizRemote(String fileName){
+    public String getQuizRemote(String fileName) throws Exception {
         
         StringBuilder content = new StringBuilder();
+        URL url = new URI(apiURL + "quizzes/" + fileName).toURL();
         HttpURLConnection connection = (HttpURLConnection) url.openConnection();
 
         int status = connection.getResponseCode();
@@ -49,7 +50,6 @@ public List<String> getQuizNamesRemote() throws Exception {
         }
         
         try {
-            URL url = new URI(apiURL + "quizzes/" + fileName).toURL();
             connection.setRequestMethod("GET");
 
             BufferedReader in = new BufferedReader(new InputStreamReader(connection.getInputStream(), StandardCharsets.UTF_8));
@@ -61,13 +61,19 @@ public List<String> getQuizNamesRemote() throws Exception {
             connection.disconnect();
             
             return content.toString();
-        } catch (URISyntaxException | IOException e) {
+        } catch (IOException e) {
             e.printStackTrace(); 
         }
-
-
-    
         return content.toString();
+    }
+
+    public boolean addQuizRemote(Quiz quiz) throws Exception {
+        ObjectMapper mapper = new ObjectMapper();
+        String json = mapper.writeValueAsString( quiz);
+        
+
+
+        return false;
     }
 
     public static void main(String[] args){
