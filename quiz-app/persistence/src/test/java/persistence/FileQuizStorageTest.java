@@ -20,7 +20,7 @@ class FileQuizStorageTest {
   @TempDir Path tempDir; // is removed automatically
 
   private final String tempFile = "temp_test.json";
-  private FileQuizStorage storage;
+  private QuizStorage storage;
 
   private <T extends Throwable> void batchAssertThrow(Class<T> exception, Executable... actions) {
     for (Executable action : actions) {
@@ -30,7 +30,7 @@ class FileQuizStorageTest {
 
   @BeforeEach
   void setUp() {
-    storage = new FileQuizStorage();
+    storage = new QuizStorage();
   }
 
   @Test
