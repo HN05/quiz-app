@@ -29,9 +29,7 @@ public class QuizBackendService {
     if (quiz.isPresent()) {
       return quiz.get();
     }
-    {
-      throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Quiz not found");
-    }
+    throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Quiz not found");
   }
 
   public void saveQuiz(Quiz quiz) {
@@ -41,5 +39,9 @@ public class QuizBackendService {
     } catch (IOException e) {
       throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Failed to save quiz");
     }
+  }
+
+  public void deleteQuiz(String quizName) {
+    Objects.requireNonNull(quizName);
   }
 }

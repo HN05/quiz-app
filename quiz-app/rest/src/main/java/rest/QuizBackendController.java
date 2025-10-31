@@ -2,7 +2,10 @@ package rest;
 
 import core.Quiz;
 import java.util.List;
+import java.util.Objects;
+
 import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -43,6 +46,14 @@ public class QuizBackendController {
   @ResponseStatus(HttpStatus.NO_CONTENT)
   public void updateQuiz(@PathVariable("quizName") String quizName, @RequestBody Quiz quiz) {
     quizService.saveQuiz(quiz);
+  }
+
+  /** Delete quiz by name. */
+  @DeleteMapping("/{quizName}")
+  @ResponseStatus(HttpStatus.NO_CONTENT)
+  public void deleteQuiz(@PathVariable("quizName") String quizName) {
+    Objects.requireNonNull(quizName, "Quiz name cannot be null");
+    quizService.deleteQuiz(quizName);
   }
 }
 // </Chat-gpt 5>

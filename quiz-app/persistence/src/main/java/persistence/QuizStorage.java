@@ -13,8 +13,8 @@ import tools.jackson.databind.ObjectMapper;
 /** Handles loading and saving Quiz objects to/from JSON files. */
 public class QuizStorage {
   private final ObjectMapper mapper = new ObjectMapper();
-  private List<Quiz> quizList;
-  private File savePath;
+  private final List<Quiz> quizList;
+  private final File savePath;
 
   public QuizStorage(File savePath) {
     Objects.requireNonNull(savePath);
@@ -53,7 +53,7 @@ public class QuizStorage {
       throw new IllegalArgumentException("Quiz already exists");
     }
 
-    File filePath = new File(savePath, quiz.getName());
+    File filePath = new File(savePath, quiz.getName() + ".json");
 
     try {
       mapper.writeValue(filePath, quiz);
@@ -62,6 +62,22 @@ public class QuizStorage {
     }
 
     quizList.add(quiz);
+  }
+
+  /**
+   * Delete quiz file.
+   */
+  public void delete(String name) throws IOException {
+    Optional<Quiz> quiz = getQuiz(name);
+    if (quiz.isEmpty()) {
+      throw new IOException("quiz with name " + name + " doesn't exist to be deleted");
+    }
+    quizList.removeIf(q -> q.getName().equals(name));
+
+    File filePath = new File(savePath, name + ".json");
+    if (!filePath.delete()) {
+      throw new IOException("Failed to delete file: " + filePath.getAbsolutePath());
+    }
   }
 
   /**
