@@ -35,6 +35,7 @@ public class QuizStorage {
   }
 
   public Optional<Quiz> getQuiz(String name) {
+    Objects.requireNonNull(name);
     return quizList.stream().filter(q -> q.getName().equals(name)).findFirst();
   }
 
@@ -69,7 +70,7 @@ public class QuizStorage {
    * @param filename the name of the file to load from
    * @return the loaded Quiz
    */
-  private Optional<Quiz> load(File file) {
+  protected Optional<Quiz> load(File file) {
     Objects.requireNonNull(file);
     if (!file.exists()) {
       return Optional.empty();
