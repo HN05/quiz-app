@@ -38,7 +38,7 @@ public class Quiz implements Iterable<Question>, Serializable {
     this.name = name;
   }
 
-  public void SetID(){
+  public void setID(){
 
   }
 
