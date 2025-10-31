@@ -1,7 +1,10 @@
-package core.model;
+package core;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.UUID;
 import org.junit.jupiter.api.DisplayName;
@@ -33,5 +36,23 @@ class OptionTest {
     assertThrows(IllegalArgumentException.class, () -> new Option("", dummyId));
     // Test id
     assertThrows(NullPointerException.class, () -> new Option("hellothere", null));
+  }
+
+  @Test
+  @DisplayName("Test equals and hash methods")
+  void testEqualsAndHash() {
+    Option[] dummyOptions = DummyQuizData.getDummyOptionArray(2);
+    Option dummyOption = dummyOptions[0];
+    assertTrue(dummyOption.equals(dummyOption));
+    assertFalse(dummyOption.equals(null));
+    assertFalse(dummyOption.equals(""));
+    assertFalse(dummyOption.equals(dummyOptions[1]));
+
+    Option idDummyOption = new Option(dummyOption.getText());
+    assertFalse(dummyOption.equals(idDummyOption));
+
+    assertEquals(dummyOption.hashCode(), dummyOption.hashCode());
+    assertNotEquals(dummyOption.hashCode(), dummyOptions[1].hashCode());
+    assertNotEquals(dummyOption.hashCode(), idDummyOption.hashCode());
   }
 }

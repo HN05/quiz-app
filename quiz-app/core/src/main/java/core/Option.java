@@ -1,4 +1,4 @@
-package core.model;
+package core;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -64,5 +64,22 @@ public class Option implements Serializable {
   // </Grok 4>
   public UUID getId() {
     return id;
+  }
+
+  @Override
+  public boolean equals(Object object) {
+    if (object == null) {
+      return false;
+    }
+    if (object.getClass() != this.getClass()) {
+      return false;
+    }
+    Option option = (Option) object;
+    return option.id.equals(this.id);
+  }
+
+  @Override
+  public int hashCode() {
+    return Objects.hash(id);
   }
 }

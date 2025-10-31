@@ -15,9 +15,7 @@ public class Main extends Application {
   private static Scene scene = null;
   private static Controller controller = null;
 
-  /**
-   * All possible pages for main window.
-   */
+  /** All possible pages for main window. */
   enum Page {
     Home,
     CreateQuiz,

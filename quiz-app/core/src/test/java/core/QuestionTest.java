@@ -1,8 +1,9 @@
-package core.model;
+package core;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -68,5 +69,40 @@ class QuestionTest {
     Option[] nullOpt = {new Option("opt1"), new Option("opt2"), null};
     assertThrows(
         NullPointerException.class, () -> new Question("Test?", nullOpt[0].getId(), nullOpt));
+  }
+
+  @Test
+  @DisplayName("Test equalsh and hash")
+  void testEqualsAndHash() {
+    Question dummyQuestion = DummyQuizData.getDummyQuestion();
+    assertFalse(dummyQuestion.equals(null));
+    assertFalse(dummyQuestion.equals(""));
+    assertTrue(dummyQuestion.equals(dummyQuestion));
+    assertEquals(dummyQuestion.hashCode(), dummyQuestion.hashCode());
+
+    Question nameDummyQuestion =
+        new Question(
+            "tehuhuheathe", dummyQuestion.getCorrectOptionId(), dummyQuestion.getOptions());
+    assertFalse(dummyQuestion.equals(nameDummyQuestion));
+    assertNotEquals(dummyQuestion.hashCode(), nameDummyQuestion.hashCode());
+
+    UUID newId = dummyQuestion.getOptions()[0].getId();
+    if (dummyQuestion.getCorrectOptionId().equals(newId)) {
+      newId = dummyQuestion.getOptions()[1].getId();
+    }
+    Question idDummyQuestion =
+        new Question(dummyQuestion.getQuestionText(), newId, dummyQuestion.getOptions());
+    assertFalse(dummyQuestion.equals(idDummyQuestion));
+    assertNotEquals(dummyQuestion.hashCode(), idDummyQuestion.hashCode());
+
+    Option[] uniqueOptions = DummyQuizData.getDummyOptionArray(3);
+    Option[] dummyOptions = new Option[4];
+    dummyOptions[0] = dummyQuestion.getCorrectOption();
+    System.arraycopy(uniqueOptions, 0, dummyOptions, 1, 3);
+    Question optionsDummyQuestion =
+        new Question(
+            dummyQuestion.getQuestionText(), dummyQuestion.getCorrectOptionId(), dummyOptions);
+    assertFalse(dummyQuestion.equals(optionsDummyQuestion));
+    assertNotEquals(dummyQuestion.hashCode(), optionsDummyQuestion.hashCode());
   }
 }

@@ -2,8 +2,6 @@
 package rest;
 
 import core.model.Quiz;
-import persistence.FileQuizStorage;
-
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -15,6 +13,7 @@ import java.util.stream.Collectors;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
+import persistence.FileQuizStorage;
 
 @Service
 public class QuizBackendService {

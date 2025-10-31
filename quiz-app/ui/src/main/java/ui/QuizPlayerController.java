@@ -1,8 +1,7 @@
 package ui;
 
-import core.QuizSession;
-import core.model.Option;
-import core.model.Question;
+import core.Option;
+import core.Question;
 import java.net.URL;
 import java.util.Arrays;
 import java.util.List;
@@ -13,6 +12,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import ui.util.QuizSession;
 
 // <Grok 4>
 /**
@@ -31,6 +31,9 @@ public class QuizPlayerController implements Controller, Initializable {
   /** The label displaying feedback on the user's answer (e.g., "Correct!" or "Wrong!"). */
   // <\Grok 4>
   @FXML private Label feedbackLabel;
+
+  /** Label for points for last question. */
+  @FXML private Label pointsLabel;
 
   // <Grok 4>
   /** The first answer option button. */
@@ -88,7 +91,8 @@ public class QuizPlayerController implements Controller, Initializable {
   public void initialize(URL location, ResourceBundle resources) {
     List<Button> answerButtons = Arrays.asList(answer1, answer2, answer3, answer4);
     this.viewHelper =
-        new QuizPlayerViewHelper(answerButtons, questionLabel, feedbackLabel, nextButton);
+        new QuizPlayerViewHelper(
+            answerButtons, questionLabel, feedbackLabel, nextButton, pointsLabel);
     render();
   }
 
@@ -132,6 +136,7 @@ public class QuizPlayerController implements Controller, Initializable {
       return;
     }
     session.nextQuestion();
+    pointsLabel.setText(null);
     answered = false;
     render();
   }
@@ -146,7 +151,7 @@ public class QuizPlayerController implements Controller, Initializable {
     Question currentQuestion = session.getCurrentQuestion();
 
     if (session.isFinished()) {
-      viewHelper.renderFinished(session.getScore(), session.getTotalQuestions());
+      viewHelper.renderFinished(session.getCurrentScore(), session.getTotalQuestions());
       return;
     }
 

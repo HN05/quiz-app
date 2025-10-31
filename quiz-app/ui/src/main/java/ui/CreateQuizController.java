@@ -2,8 +2,7 @@
 
 package ui;
 
-import core.QuizFactory;
-import core.model.Quiz;
+import core.Quiz;
 import java.io.File;
 import java.io.IOException;
 import java.net.URL;
@@ -14,12 +13,14 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Alert;
+import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Button;
 import javafx.scene.control.ListView;
 import javafx.scene.control.RadioButton;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import persistence.FileQuizStorage;
+import ui.util.QuizFactory;
 
 /**
  * Controller for the CreateQuiz.fxml view, responsible for handling user interactions during quiz
@@ -120,7 +121,7 @@ public class CreateQuizController implements Controller, Initializable {
   public void handleAddQuestion(ActionEvent event) {
     String questionText = questionTextArea.getText().trim();
     if (questionText.isEmpty()) {
-      viewHelper.showAlert(Alert.AlertType.ERROR, "Error", "Question text cannot be empty.");
+      viewHelper.showAlert(Alert.AlertType.ERROR, "Error", "Correct answer is empty.");
       return;
     }
     // </Grok 4>
@@ -151,6 +152,10 @@ public class CreateQuizController implements Controller, Initializable {
     }
     // Determine correct option ID based on radio button
     int correctIndex = viewHelper.getCorrectIndex();
+    if (optionTexts[correctIndex].equals("")) {
+      viewHelper.showAlert(AlertType.WARNING, "Answer cannot be empty", "Answer cannot be empty");
+      return;
+    }
 
     factory.addQuestion(questionText, cleanedOptions, correctIndex);
 
@@ -215,7 +220,7 @@ public class CreateQuizController implements Controller, Initializable {
     handleBack();
   }
 
-  /** Handles back button, goes back to home page */
+  /** Handles back button, goes back to home page. */
   @FXML
   public void handleBack() {
     Main.setPage(Main.Page.Home);
