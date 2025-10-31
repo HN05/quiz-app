@@ -3,7 +3,6 @@
 package ui;
 
 import core.Quiz;
-import java.io.File;
 import java.io.IOException;
 import java.net.URL;
 import java.util.Arrays;
@@ -19,8 +18,8 @@ import javafx.scene.control.ListView;
 import javafx.scene.control.RadioButton;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
-import persistence.QuizStorage;
 import ui.util.QuizFactory;
+import ui.util.RemoteQuizAccess;
 
 /**
  * Controller for the CreateQuiz.fxml view, responsible for handling user interactions during quiz
@@ -56,6 +55,7 @@ public class CreateQuizController implements Controller, Initializable {
 
   private CreateQuizViewHelper viewHelper;
   private QuizFactory factory;
+  private RemoteQuizAccess remote;
 
   /**
    * Initializes the controller after FXML injection. Sets default values, configures the view
@@ -76,6 +76,7 @@ public class CreateQuizController implements Controller, Initializable {
 
     viewHelper = new CreateQuizViewHelper(options, radioButtons, removeButton, addQuestionButton);
     factory = new QuizFactory();
+    remote = new RemoteQuizAccess();
     var selection = questionsList.getSelectionModel();
     selection
         .selectedItemProperty()
@@ -200,16 +201,11 @@ public class CreateQuizController implements Controller, Initializable {
       return;
     }
 
-    Optional<File> selectedFile = FilePickerUtil.createQuizFile(saveButton.getScene().getWindow());
-    if (selectedFile.isEmpty()) {
-      return;
-    }
-
-    String filePath = selectedFile.get().getPath();
-    QuizStorage saver = new QuizStorage();
-
     try {
-      saver.save(quiz.get(), filePath);
+      Optional<Integer> status = remote.addQuizRemote(quiz.get());
+      if (status.isPresent()) {
+        throw new IOException("Failed with status: " + status);
+      }
     } catch (IOException e) {
       viewHelper.showAlert(
           Alert.AlertType.ERROR, "Error", "Failed to save quiz: " + e.getMessage());

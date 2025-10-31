@@ -43,7 +43,7 @@ public class FilePickerController implements Initializable {
    * The result of the file selection, containing the selected or created file, or empty if
    * canceled.
    */
-  private Optional<File> result = Optional.empty();
+  private Optional<String> result = Optional.empty();
 
   /** The directory where quizzes are stored, obtained from {@link FilePickerUtil#getSaveDir()}. */
   private final File saveDir = FilePickerUtil.getSaveDir();
@@ -109,7 +109,7 @@ public class FilePickerController implements Initializable {
    * @return an Optional containing the selected or created File, or empty if the operation was
    *     canceled
    */
-  public Optional<File> getResult() {
+  public Optional<String> getResult() {
     return result;
   }
 
@@ -118,7 +118,7 @@ public class FilePickerController implements Initializable {
    *
    * @param newResult the Optional containing the File to set, or empty for no result
    */
-  private void setResult(Optional<File> newResult) {
+  private void setResult(Optional<String> newResult) {
     this.result = newResult;
   }
 
@@ -146,7 +146,7 @@ public class FilePickerController implements Initializable {
           return;
         }
       }
-      setResult(Optional.of(file));
+      setResult(Optional.of(file.getName()));
     } else {
       String name = filesList.getSelectionModel().getSelectedItem();
       if (name == null) {
@@ -154,7 +154,7 @@ public class FilePickerController implements Initializable {
         return;
       }
       File file = new File(saveDir, name);
-      setResult(Optional.of(file));
+      setResult(Optional.of(file.getName()));
     }
     stage.close();
   }
