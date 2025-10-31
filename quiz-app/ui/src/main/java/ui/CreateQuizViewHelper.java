@@ -25,7 +25,7 @@ import javafx.scene.control.ToggleGroup;
  * @author Your Name (or Team)
  * @version 1.0
  * @see CreateQuizController
- * @see core.model.Question
+ * @see core.Question
  * @see javafx.scene.control.ToggleGroup
  */
 // <\Grok 4>

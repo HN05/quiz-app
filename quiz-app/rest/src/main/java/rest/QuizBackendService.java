@@ -1,11 +1,11 @@
 // <Chat-gpt 5>
 package rest;
 
-import core.model.Quiz;
-import persistence.FileQuizStorage;
+import core.Quiz;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.List;
 import java.util.Objects;
 import java.util.regex.Pattern;
@@ -13,6 +13,7 @@ import java.util.stream.Collectors;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
+import persistence.FileQuizStorage;
 
 @Service
 public class QuizBackendService {
@@ -23,10 +24,11 @@ public class QuizBackendService {
   private final FileQuizStorage quizStorage;
   private final Path archiveRoot;
 
-  public QuizBackendService(FileQuizStorage quizStorage, QuizArchiveProperties properties) {
+  public QuizBackendService(FileQuizStorage quizStorage) {
     this.quizStorage = Objects.requireNonNull(quizStorage);
-    this.archiveRoot = Objects.requireNonNull(properties.getRoot()).toAbsolutePath().normalize();
-
+    // </Chat-gpt 5>
+    this.archiveRoot = Paths.get(System.getProperty("user.dir"), "quiz-archive").normalize();
+    // <Chat-gpt 5>
     try {
       Files.createDirectories(archiveRoot);
     } catch (IOException e) {

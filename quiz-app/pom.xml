@@ -99,6 +99,11 @@
       </dependency>
       <dependency>
         <groupId>it1901</groupId>
+        <artifactId>quiz-rest</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>it1901</groupId>
         <artifactId>quiz-ui-util</artifactId>
         <version>${project.version}</version>
       </dependency>
@@ -229,6 +234,8 @@
   <modules>
     <module>core</module>
     <module>persistence</module>
+    <module>rest</module>
+    <module>ui-util</module>
     <module>ui</module>
     <module>report-aggregate</module>
     <module>make-package</module>

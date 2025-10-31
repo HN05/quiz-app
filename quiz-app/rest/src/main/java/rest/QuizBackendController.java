@@ -1,9 +1,8 @@
 package rest;
 
-import core.model.Quiz;
+import core.Quiz;
 import java.util.List;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -23,7 +22,7 @@ public class QuizBackendController {
     return quizService.listQuizzes();
   }
 
-// <Chat-gpt 5>
+  // <Chat-gpt 5>
   @GetMapping("/{quizName}")
   public Quiz getQuiz(@PathVariable("quizName") String quizName) {
     return quizService.loadQuiz(quizName);
