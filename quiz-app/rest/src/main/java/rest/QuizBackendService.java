@@ -1,6 +1,7 @@
 package rest;
 
 import core.Quiz;
+import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import java.io.IOException;
 import java.util.List;
 import java.util.Objects;
@@ -14,6 +15,7 @@ import persistence.QuizStorage;
 public class QuizBackendService {
   private final QuizStorage quizStorage;
 
+  @SuppressFBWarnings(value = "EI_EXPOSE_REP2", justification = "Is injected by springboot")
   public QuizBackendService(QuizStorage quizStorage) {
     Objects.requireNonNull(quizStorage);
     this.quizStorage = quizStorage;
