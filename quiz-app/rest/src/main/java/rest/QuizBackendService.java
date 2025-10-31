@@ -1,7 +1,7 @@
 // <Chat-gpt 5>
 package rest;
 
-import core.model.Quiz;
+import core.Quiz;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;

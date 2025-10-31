@@ -1,6 +1,6 @@
 package rest;
 
-import core.model.Quiz;
+import core.Quiz;
 import java.util.List;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
