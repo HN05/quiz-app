@@ -2,9 +2,18 @@ package rest;
 
 import core.Quiz;
 import java.util.List;
+import java.util.Objects;
 import org.springframework.http.HttpStatus;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.bind.annotation.RestController;
 
+/** Controller for the REST server. The interface for the clients. */
 @RestController
 @RequestMapping(QuizBackendController.QUIZ_SERVICE_PATH)
 public class QuizBackendController {
@@ -13,25 +22,37 @@ public class QuizBackendController {
 
   private final QuizBackendService quizService;
 
+  /** Constructor for tthis class inputting the QuizBackendService helper class. */
   public QuizBackendController(QuizBackendService quizService) {
     this.quizService = quizService;
   }
 
+  /** Sends a list of the names of all quizzes currently stored. */
   @GetMapping
   public List<String> listQuizzes() {
     return quizService.listQuizzes();
   }
 
+  /** Get quiz by name. */
   // <Chat-gpt 5>
   @GetMapping("/{quizName}")
   public Quiz getQuiz(@PathVariable("quizName") String quizName) {
-    return quizService.loadQuiz(quizName);
+    return quizService.getQuiz(quizName);
   }
 
+  /** Upsert quiz by name. Upsert means to either create or update if allready existing. */
   @PutMapping("/{quizName}")
   @ResponseStatus(HttpStatus.NO_CONTENT)
   public void updateQuiz(@PathVariable("quizName") String quizName, @RequestBody Quiz quiz) {
-    quizService.saveQuiz(quizName, quiz);
+    quizService.saveQuiz(quiz);
+  }
+
+  /** Delete quiz by name. */
+  @DeleteMapping("/{quizName}")
+  @ResponseStatus(HttpStatus.NO_CONTENT)
+  public void deleteQuiz(@PathVariable("quizName") String quizName) {
+    Objects.requireNonNull(quizName, "Quiz name cannot be null");
+    quizService.deleteQuiz(quizName);
   }
 }
 // </Chat-gpt 5>
