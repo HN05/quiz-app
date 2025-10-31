@@ -1,6 +1,5 @@
 module quiz.ui {
   requires quiz.core;
-  requires quiz.persistence;
   requires quiz.ui.util;
   requires javafx.controls;
   requires javafx.fxml;
