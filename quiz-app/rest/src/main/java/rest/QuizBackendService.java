@@ -1,4 +1,5 @@
 // <Chat-gpt 5>
+
 package rest;
 
 import core.Quiz;
@@ -15,6 +16,9 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 import persistence.FileQuizStorage;
 
+// </Chat-gpt 5>
+/** Helper class for the QuizBakendController. Helps to minimize LOC in QuizBackendController. */
+// <Chat-gpt 5>
 @Service
 public class QuizBackendService {
 
@@ -24,6 +28,9 @@ public class QuizBackendService {
   private final FileQuizStorage quizStorage;
   private final Path archiveRoot;
 
+  // </Chat-gpt 5>
+  /** Constructor for this helper class. */
+  // <Chat-gpt 5>
   public QuizBackendService(FileQuizStorage quizStorage) {
     this.quizStorage = Objects.requireNonNull(quizStorage);
     // </Chat-gpt 5>
@@ -37,6 +44,9 @@ public class QuizBackendService {
     }
   }
 
+  // </Chat-gpt 5>
+  /** Get list of all saved quizzes. */
+  // <Chat-gpt 5>
   public List<String> listQuizzes() {
     try {
       return Files.list(archiveRoot)
@@ -50,6 +60,9 @@ public class QuizBackendService {
     }
   }
 
+  // </Chat-gpt 5>
+  /** Load content of quiz file name. */
+  // <Chat-gpt 5>
   public Quiz loadQuiz(String quizName) {
     Path target = resolveQuizPath(quizName);
     if (!Files.exists(target)) {
@@ -63,6 +76,9 @@ public class QuizBackendService {
     }
   }
 
+  // </Chat-gpt 5>
+  /** Save new quiz, or if already existing it will overwrite it. */
+  // <Chat-gpt 5>
   public void saveQuiz(String quizName, Quiz quiz) {
     Objects.requireNonNull(quiz);
     if (!quizName.equals(quiz.getName())) {
@@ -78,18 +94,21 @@ public class QuizBackendService {
     }
   }
 
+  // </Chat-gpt 5>
+  /** Get full path + ".json" extension for a given quiz name. */
+  // <Chat-gpt 5>
   private Path resolveQuizPath(String quizName) {
-    validateQuizName(quizName);
-    return archiveRoot.resolve(quizName + FILE_EXTENSION).normalize();
-  }
-
-  private void validateQuizName(String quizName) {
+    // First validate quiz name
     if (quizName == null || quizName.isBlank() || !QUIZ_NAME_PATTERN.matcher(quizName).matches()) {
       throw new ResponseStatusException(
           HttpStatus.BAD_REQUEST, "Illegal quiz name: only letters, digits, '.', '_', '-' allowed");
     }
+    return archiveRoot.resolve(quizName + FILE_EXTENSION).normalize();
   }
 
+  // </Chat-gpt 5>
+  /** Removes the ".json" extension for a given filename. */
+  // <Chat-gpt 5>
   private static String stripExtension(String filename) {
     return filename.substring(0, filename.length() - FILE_EXTENSION.length());
   }
