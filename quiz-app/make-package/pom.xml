@@ -16,6 +16,10 @@
       <groupId>it1901</groupId>
       <artifactId>quiz-ui</artifactId>
     </dependency>
+    <dependency>
+      <groupId>it1901</groupId>
+      <artifactId>quiz-rest</artifactId>
+    </dependency>
   </dependencies>
   <build>
     <plugins>
@@ -34,7 +38,28 @@
               <executable>jpackage</executable>
               <arguments>
                 <argument>--name</argument>
-                <argument>Quiz App</argument>
+                <argument>Quiz App Server</argument>
+                <argument>--runtime-image</argument>
+                <argument>../rest/target/quiz-rest</argument>
+                <argument>--module</argument>
+                <argument>quiz.rest/rest.QuizBackendApplication</argument>
+                <argument>--dest</argument>
+                <argument>../package</argument>
+              </arguments>
+            </configuration>
+          </execution>
+          <execution>
+            <id>jpackage</id>
+            <phase>package</phase>
+            <goals>
+              <goal>exec</goal>
+            </goals>
+            <configuration>
+              <skip>${skipPackage}</skip>
+              <executable>jpackage</executable>
+              <arguments>
+                <argument>--name</argument>
+                <argument>Quiz App Client</argument>
                 <argument>--runtime-image</argument>
                 <argument>../ui/target/quiz-ui</argument>
                 <argument>--module</argument>
