@@ -4,9 +4,12 @@ import core.Quiz;
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.UUID;
 import tools.jackson.core.JacksonException;
 import tools.jackson.databind.ObjectMapper;
 
@@ -14,6 +17,7 @@ import tools.jackson.databind.ObjectMapper;
 public class QuizStorage {
   private final ObjectMapper mapper = new ObjectMapper();
   private final List<Quiz> quizList;
+  private final Map<String, String> quizFileMap;
   private final File savePath;
 
   public QuizStorage(File savePath) {
@@ -27,9 +31,14 @@ public class QuizStorage {
       throw new IllegalArgumentException("Invalid save directory, can't read it");
     }
     this.quizList = new ArrayList<>();
+    this.quizFileMap = new HashMap<>();
     for (File file : files) {
       Optional<Quiz> quiz = load(file);
-      quiz.ifPresent(q -> quizList.add(q));
+      quiz.ifPresent(
+          q -> {
+            quizList.add(q);
+            quizFileMap.put(q.getName(), file.getName());
+          });
     }
   }
 
@@ -56,7 +65,8 @@ public class QuizStorage {
       throw new IllegalArgumentException("Quiz already exists");
     }
 
-    File filePath = new File(savePath, quiz.getName() + ".json");
+    UUID id = UUID.randomUUID();
+    File filePath = new File(savePath, id + ".json");
 
     try {
       mapper.writeValue(filePath, quiz);
@@ -67,20 +77,18 @@ public class QuizStorage {
     quizList.add(quiz);
   }
 
-  /**
-   * Delete quiz file.
-   */
+  /** Delete quiz file. */
   public void delete(String name) throws IOException {
     Optional<Quiz> quiz = getQuiz(name);
     if (quiz.isEmpty()) {
       throw new IOException("quiz with name " + name + " doesn't exist to be deleted");
     }
-    quizList.removeIf(q -> q.getName().equals(name));
-
-    File filePath = new File(savePath, name + ".json");
+    File filePath = new File(savePath, quizFileMap.get(name));
     if (!filePath.delete()) {
       throw new IOException("Failed to delete file: " + filePath.getAbsolutePath());
     }
+    quizList.removeIf(q -> q.getName().equals(name));
+    quizFileMap.remove(name);
   }
 
   /**
