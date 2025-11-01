@@ -60,6 +60,11 @@
       <scope>test</scope>
     </dependency>
     <dependency>
+      <groupId>net.harawata</groupId>
+      <artifactId>appdirs</artifactId>
+      <version>1.5.0</version>
+    </dependency>
+    <dependency>
       <groupId>it1901</groupId>
       <artifactId>quiz-core</artifactId>
     </dependency>
