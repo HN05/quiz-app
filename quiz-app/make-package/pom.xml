@@ -28,7 +28,7 @@
         <artifactId>exec-maven-plugin</artifactId>
         <executions>
           <execution>
-            <id>jpackage</id>
+            <id>jpackage-server</id>
             <phase>package</phase>
             <goals>
               <goal>exec</goal>
@@ -39,17 +39,23 @@
               <arguments>
                 <argument>--name</argument>
                 <argument>Quiz App Server</argument>
-                <argument>--runtime-image</argument>
-                <argument>../rest/target/quiz-rest</argument>
-                <argument>--module</argument>
-                <argument>quiz.rest/rest.QuizBackendApplication</argument>
+
+                <argument>--input</argument>
+                <argument>../rest/target</argument>
+
+                <argument>--main-jar</argument>
+                <argument>quiz-rest-0.0.1-SNAPSHOT.jar</argument>
+
+                <argument>--main-class</argument>
+                <argument>org.springframework.boot.loader.launch.JarLauncher</argument>
+
                 <argument>--dest</argument>
                 <argument>../package</argument>
               </arguments>
             </configuration>
           </execution>
           <execution>
-            <id>jpackage</id>
+            <id>jpackage-client</id>
             <phase>package</phase>
             <goals>
               <goal>exec</goal>
@@ -60,10 +66,13 @@
               <arguments>
                 <argument>--name</argument>
                 <argument>Quiz App Client</argument>
+
                 <argument>--runtime-image</argument>
                 <argument>../ui/target/quiz-ui</argument>
+
                 <argument>--module</argument>
                 <argument>quiz.ui/ui.Main</argument>
+
                 <argument>--dest</argument>
                 <argument>../package</argument>
               </arguments>
