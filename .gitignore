@@ -1,8 +1,6 @@
 # ignore all quizzes except for test one
 quiz-archive/*
-!quiz-archive/test.json
 quiz-app/rest/quiz-archive/*
-!quiz-app/rest/quiz-archive/test.json
 
 # ignore jacoco folder
 quiz-app/jacoco
