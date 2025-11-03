@@ -6,8 +6,11 @@ import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import core.DummyQuizData;
+import core.Option;
+import core.Question;
 import core.Quiz;
 import java.io.IOException;
+import java.util.Random;
 import javafx.scene.control.Label;
 import javafx.stage.Stage;
 import org.junit.jupiter.api.DisplayName;
@@ -19,14 +22,18 @@ import ui.util.QuizSession;
 @DisplayName("QuizPlayerTest")
 class QuizPlayerTest extends ApplicationTest {
 
-  Quiz dummy_quiz;
+  Quiz dummyQuiz;
+  Label feedbackLabel;
+  final String correctString = "Correct!";
+  final String wrongString = "Wrong!";
+  final Random rand = new Random();
 
   @Override
   public void start(Stage stage) throws IOException {
     Main.setup();
-    dummy_quiz = DummyQuizData.getDummyQuiz();
+    dummyQuiz = DummyQuizData.getDummyQuiz();
     QuizSession session = QuizSession.getInstance();
-    session.setQuiz(dummy_quiz);
+    session.setQuiz(dummyQuiz);
     Main.setPage(Main.Page.QuizPlayer);
     stage.setScene(Main.getScene());
     stage.show();
@@ -34,45 +41,39 @@ class QuizPlayerTest extends ApplicationTest {
     assertInstanceOf(QuizPlayerController.class, controller);
   }
 
-  void click_correct_answer() {
-    
+  private void click_answer(boolean correct) {
+    Question question = QuizSession.getInstance().getCurrentQuestion();
+    Option[] options = question.getOptions();
+    Option correctOption = question.getCorrectOption();
+    int index = 0;
+    for (int i = 0; i < options.length; i++) {
+      if ((correctOption != options[i]) ^ correct) { // ^ = XOR
+        index = i;
+        break;
+      }
+    }
+    clickOn("#answer" + (index + 1));
+    assertEquals(correct ? correctString : wrongString, feedbackLabel.getText());
+    clickOn("#nextButton");
   }
 
   @Test
   void monotest() {
-
-    Label feedbackLabel = lookup("#feedback").query();
-    String correctString = "Correct!";
-    String wrongString = "Wrong!";
+    feedbackLabel = lookup("#feedback").query();
     assertNotEquals(correctString, feedbackLabel.getText());
     assertNotEquals(wrongString, feedbackLabel.getText());
 
-    sleep(1000);
-    // Click on wrong answer
-    clickOn("#answer1");
-    assertEquals(wrongString, feedbackLabel.getText());
-    clickOn("#nextButton");
-
-    sleep(1000);
-    // Click on correct one
-    clickOn("#answer2");
-    assertEquals(wrongString, feedbackLabel.getText());
-    clickOn("#nextButton");
-
-    sleep(1000);
-    // Wrong
-    clickOn("#answer4");
-    assertEquals(wrongString, feedbackLabel.getText());
-    clickOn("#nextButton");
-
-    sleep(1000);
-    // Wrong
-    clickOn("#answer3");
-    assertEquals(wrongString, feedbackLabel.getText());
-    clickOn("#nextButton");
+    double correctPercent = rand.nextDouble();
+    int amount = QuizSession.getInstance().getTotalQuestions();
+    int amountCorrect = (int) (amount * correctPercent);
+    for (int i = 0; i < amount; i++) {
+      click_answer(i < amountCorrect);
+    }
 
     Label finalAnswer = lookup("#questionHeader").query();
-    boolean correct = finalAnswer.getText().contains("100/400");
+    int totalScore = amount * 100;
+    int correctScore = amountCorrect * 100;
+    boolean correct = finalAnswer.getText().contains(correctScore + "/" + totalScore);
     assertTrue(correct);
     clickOn("#nextButton");
 
