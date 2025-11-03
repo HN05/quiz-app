@@ -57,7 +57,8 @@ public class FilePickerUtil {
     if (fxmlLoader.getLocation() == null) {
       throw new IOException("Custom FXML resource not found on classpath: " + resource);
     }
-    // Manually create and set controller to avoid potential instantiation issues via FXML
+    // Manually create and set controller to avoid potential instantiation issues
+    // via FXML
     FilePickerController controller = new FilePickerController();
     fxmlLoader.setController(controller);
 
@@ -82,7 +83,7 @@ public class FilePickerUtil {
    * @return Optional of File containing the selected file, or empty if none selected
    */
   // <\Grok 4>
-  public static Optional<File> getQuizFile(Window window) {
+  public static Optional<String> getQuizName(Window window) {
     if (window == null) {
       throw new IllegalArgumentException("window is NULL");
     }
@@ -105,7 +106,7 @@ public class FilePickerUtil {
    * @return Optional of File containing the saved file path, or empty if canceled
    */
   // <\Grok 4>
-  public static Optional<File> createQuizFile(Window window) {
+  public static Optional<String> createQuizFile(Window window) {
     if (window == null) {
       throw new IllegalArgumentException("window is NULL");
     }

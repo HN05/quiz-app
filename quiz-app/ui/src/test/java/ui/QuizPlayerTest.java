@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import core.DummyQuizData;
 import core.Quiz;
 import java.io.IOException;
 import javafx.scene.control.Label;
@@ -12,7 +13,6 @@ import javafx.stage.Stage;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.testfx.framework.junit5.ApplicationTest;
-import persistence.FileQuizStorage;
 import ui.util.QuizSession;
 
 /** Tests the QuizPlayer.fxml + QuizPlayerController.java + QuizPlayerViewHelper.java. */
@@ -22,9 +22,7 @@ class QuizPlayerTest extends ApplicationTest {
   @Override
   public void start(Stage stage) throws IOException {
     Main.setup();
-    String path = getClass().getClassLoader().getResource("quiz.json").getPath();
-    FileQuizStorage storage = new FileQuizStorage();
-    Quiz quiz = storage.load(path);
+    Quiz quiz = DummyQuizData.getDummyQuiz();
     QuizSession session = QuizSession.getInstance();
     session.setQuiz(quiz);
     Main.setPage(Main.Page.QuizPlayer);
