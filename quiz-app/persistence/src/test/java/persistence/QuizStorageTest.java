@@ -5,14 +5,13 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import core.DummyQuizData;
-import core.Question;
 import core.Quiz;
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Path;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -37,6 +36,19 @@ class QuizStorageTest {
     storage = new QuizStorage(tempDir.toFile());
   }
 
+  private void testLoadQuiz(Quiz quiz, int quizAmount) {
+    List<String> nameList = storage.getQuizNameList();
+    assertTrue(nameList.contains(quiz.getName()));
+    assertEquals(quizAmount, nameList.size());
+
+    // Load
+    Quiz loadedQuiz = storage.getQuiz(quiz.getName()).get();
+
+    // Assert equality
+    assertEquals(quiz.getName(), loadedQuiz.getName());
+    assertEquals(quiz.getQuestions(), loadedQuiz.getQuestions());
+  }
+
   @Test
   void saveAndLoadTest() throws IOException {
     List<String> nameList = storage.getQuizNameList();
@@ -44,44 +56,23 @@ class QuizStorageTest {
 
     Quiz dummyQuiz = DummyQuizData.getDummyQuiz();
     storage.save(dummyQuiz);
-
-    // Load
-    Quiz loadedQuiz = storage.getQuiz(dummyQuiz.getName()).get();
-
-    // Assert equality
-    assertEquals(dummyQuiz.getName(), loadedQuiz.getName());
-    assertEquals(dummyQuiz.getQuestions(), loadedQuiz.getQuestions());
-
+    testLoadQuiz(dummyQuiz, 1);
     nameList = storage.getQuizNameList();
-    assertTrue(nameList.contains(dummyQuiz.getName()));
-    assertEquals(1, nameList.size());
 
     Quiz dummyQuiz2 = new Quiz(DummyQuizData.getDummyQuestionList(), "Not dummy quiz");
     storage.save(dummyQuiz2);
 
-    Quiz loadedQuiz2 = storage.getQuiz(dummyQuiz2.getName()).get();
-
-    assertEquals(dummyQuiz2.getName(), loadedQuiz2.getName());
-    assertEquals(dummyQuiz2.getQuestions(), loadedQuiz2.getQuestions());
+    testLoadQuiz(dummyQuiz2, 2);
 
     nameList = storage.getQuizNameList();
     assertTrue(nameList.contains(dummyQuiz.getName()));
-    assertTrue(nameList.contains(dummyQuiz2.getName()));
-    assertEquals(2, nameList.size());
 
     storage.delete(dummyQuiz.getName());
 
     Optional<Quiz> empty = storage.getQuiz(dummyQuiz.getName());
     assertTrue(empty.isEmpty());
 
-    nameList = storage.getQuizNameList();
-    assertTrue(nameList.contains(dummyQuiz2.getName()));
-    assertEquals(1, nameList.size());
-
-    loadedQuiz2 = storage.getQuiz(dummyQuiz2.getName()).get();
-
-    assertEquals(dummyQuiz2.getName(), loadedQuiz2.getName());
-    assertEquals(dummyQuiz2.getQuestions(), loadedQuiz2.getQuestions());
+    testLoadQuiz(dummyQuiz2, 1);
   }
 
   @Test
@@ -89,23 +80,10 @@ class QuizStorageTest {
   void testIllegalArguments() throws IOException {
     File nonExistingDir = new File("does_not_exist_please_dont_create");
     File notDir = File.createTempFile("test", ".json", tempDir.toFile());
-    storage.save(DummyQuizData.getDummyQuiz());
     batchAssertThrow(
         IllegalArgumentException.class,
         () -> new QuizStorage(notDir),
         () -> new QuizStorage(nonExistingDir));
-
-    // <Grok 4>
-    // Test upsert: Save duplicate should overwrite without throwing
-    List<Question> fixedQuestions = DummyQuizData.getDummyQuestionList(4);  // Fixed 4 questions
-    Quiz original = new Quiz(fixedQuestions, "TestQuiz");
-    storage.save(original);  // First save
-    List<Question> updatedQuestions = new ArrayList<>(fixedQuestions);  // Copy for safety (same size/content)
-    Quiz updated = new Quiz(updatedQuestions, "TestQuiz");
-    storage.save(updated);  // Overwrite (upsert)
-    Quiz loaded = storage.getQuiz("TestQuiz").orElseThrow();
-    assertEquals(4, loaded.getQuestions().size(), "Question list size mismatch after upsert");  // Fixed expected value
-    // </Grok 4>
   }
 
   @Test
@@ -121,8 +99,26 @@ class QuizStorageTest {
   }
 
   @Test
-  void loadNonExistentFileThrows() {
-    // assertThrows(JacksonIOException.class, () ->
-    // storage.load("nonexistent.json"));
+  @DisplayName("Test saving duplicates")
+  void loadNonExistentFileThrows() throws IOException {
+    Quiz dummyQuiz = DummyQuizData.getDummyQuiz();
+    storage.save(dummyQuiz);
+    testLoadQuiz(dummyQuiz, 1);
+
+    storage.save(dummyQuiz);
+    testLoadQuiz(dummyQuiz, 1);
+
+    Quiz dummyQuiz2 = new Quiz(DummyQuizData.getDummyQuestionList(), dummyQuiz.getName());
+    storage.save(dummyQuiz2);
+
+    testLoadQuiz(dummyQuiz2, 1);
+  }
+
+  @Test
+  @DisplayName("Test non existant quiz")
+  void testNonExistingQuiz() {
+    String randString = UUID.randomUUID().toString();
+    assertTrue(storage.getQuiz(randString).isEmpty());
+    assertThrows(IOException.class, () -> storage.delete(randString));
   }
 }
