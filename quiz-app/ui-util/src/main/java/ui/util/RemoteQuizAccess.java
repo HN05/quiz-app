@@ -13,6 +13,7 @@ import java.net.URISyntaxException;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 import tools.jackson.databind.ObjectMapper;
 
@@ -46,6 +47,12 @@ public class RemoteQuizAccess {
   }
 
   public Quiz getQuizRemote(String quizName) throws IOException {
+    Objects.requireNonNull(quizName);
+
+    if (quizName.isEmpty()) {
+      throw new IllegalArgumentException("Quiz name can't be empyt in request");
+    }
+
     URL url = getQuizUrl(quizName);
     HttpURLConnection connection = openConnection(url, "GET");
 
@@ -60,6 +67,8 @@ public class RemoteQuizAccess {
   }
 
   public Optional<Integer> addQuizRemote(Quiz quiz) throws IOException {
+    Objects.requireNonNull(quiz);
+
     URL url = getQuizUrl(quiz.getName());
     HttpURLConnection connection = openConnection(url, "PUT");
 
@@ -69,6 +78,12 @@ public class RemoteQuizAccess {
   }
 
   public Optional<Integer> deleteQuizRemote(String quizName) throws IOException {
+    Objects.requireNonNull(quizName);
+
+    if (quizName.isEmpty()) {
+      throw new IllegalArgumentException("Quiz name can't be empyt in request");
+    }
+
     URL url = getQuizUrl(quizName);
 
     HttpURLConnection connection = openConnection(url, "DELETE");
@@ -89,10 +104,8 @@ public class RemoteQuizAccess {
     try {
       URI encoded = new URI(baseURI.getScheme(), baseURI.getAuthority(), path, null, null);
       return encoded.toURL();
-    } catch (MalformedURLException e) {
-      throw new IllegalStateException("Failed to construct valid quiz url");
-    } catch (URISyntaxException e) {
-      throw new IllegalStateException("Failed to construct valid quiz url");
+    } catch (MalformedURLException | URISyntaxException e) {
+      throw new IllegalStateException("Could not generate an url for: " + name);
     }
   }
 
