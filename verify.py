@@ -7,7 +7,7 @@ os.chdir("quiz-app") # cd to correct dir
 RED = '\033[91m'
 RESET = '\033[0m'
 
-subprocess.run("mvn clean verify", shell=True,check=True)
+subprocess.run("mvn clean verify -T 1C", shell=True,check=True)
 
 # Get warnings from checkstyle
 result = subprocess.run(
