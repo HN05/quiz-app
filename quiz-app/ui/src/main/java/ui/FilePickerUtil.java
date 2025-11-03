@@ -4,13 +4,17 @@ import java.io.File;
 import java.io.IOException;
 import java.nio.file.Paths;
 import java.util.Optional;
-import java.util.List;
+
+import core.Quiz;
+
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.Window;
+import ui.util.QuizFactory;
 
 // <Grok 4>
 /**
@@ -37,6 +41,22 @@ public class FilePickerUtil {
    */
   public static File getSaveDir() {
     return SAVE_DIR;
+  }
+
+  /**
+   * Displays a modal alert dialog with the specified type, title, and content. The dialog waits for
+   * user acknowledgment before proceeding.
+   *
+   * @param type the alert type (e.g., INFORMATION, ERROR)
+   * @param title the dialog title
+   * @param content the main content text (no header is shown)
+   */
+  private static void showAlert(Alert.AlertType type, String title, String content) {
+    Alert alert = new Alert(type);
+    alert.setTitle(title);
+    alert.setHeaderText(null);
+    alert.setContentText(content);
+    alert.show();
   }
 
   /**
@@ -84,39 +104,48 @@ public class FilePickerUtil {
    * @return Optional of File containing the selected file, or empty if none selected
    */
   // <\Grok 4>
-  public static Optional<String> getQuizName(Window window) {
+  public static Optional<Quiz> getQuiz(Window window) {
     if (window == null) {
       throw new IllegalArgumentException("window is NULL");
     }
 
     try {
       FilePickerController controller = showCustomPicker(window, false, "Load Quiz");
-      return controller.getResult();
+      Optional<Quiz> quiz = controller.getRemoteQuiz();
+      return quiz;
     } catch (IOException e) {
       e.printStackTrace();
       return Optional.empty();
     }
   }
 
-  // <Grok 4>
   /**
-   * Opens the custom file picker dialog to create or overwrite a JSON quiz file in the quiz-archive
-   * directory. The user must confirm the filename; if canceled, returns an empty Optional.
+   * Opens the custom file picker dialog to create or overwrite quiz in ther server.
+   * The user must confirm the filename; if canceled, returns false
    *
    * @param window the parent window for the dialog (non-null recommended to avoid errors)
+   * @param quiz_factory a complete factory for creating a quiz. Only needs the name of the quiz to be created, which will be provided by the QuizPicker
    * @return Optional of File containing the saved file path, or empty if canceled
+   * @throws IOException 
    */
-  // <\Grok 4>
-  public static Optional<String> createQuizFile(Window window) {
+  public static Boolean createQuiz(Window window, QuizFactory quiz_factory) throws IOException {
     if (window == null) {
       throw new IllegalArgumentException("window is NULL");
     }
-    try {
-      FilePickerController controller = showCustomPicker(window, true, "Save Quiz");
-      return controller.getResult();
-    } catch (IOException e) {
-      e.printStackTrace();
-      return Optional.empty();
+    FilePickerController controller = showCustomPicker(window, true, "Save Quiz");
+    Optional<String> quiz_name = controller.getQuizName();
+    if (quiz_name.isEmpty()) {
+      throw new IllegalStateException("quiz name is not set which should not be possible here after calling showCustomPicker");
     }
+    Optional<Quiz> quiz = quiz_factory.createQuiz(quiz_name.get());
+    if (quiz.isEmpty()) {
+      showAlert(Alert.AlertType.ERROR, "Error", "QuizFactory.createQuiz failed");
+      return false;
+    }
+    Boolean success = controller.addRemoteQuiz(Optional.of(quiz.get()));
+    if (!success) {
+      System.err.println("somehow FilePickerController.addRemoteQuiz failed");
+    }
+    return success;
   }
 }

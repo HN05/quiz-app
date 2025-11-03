@@ -3,11 +3,13 @@
 package ui;
 
 import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
-import java.io.File;
 import java.io.IOException;
 import java.net.URL;
 import java.util.Optional;
 import java.util.ResourceBundle;
+
+import core.Quiz;
+
 import java.util.List;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -18,13 +20,14 @@ import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
+import javafx.scene.control.ButtonType;
 import javafx.stage.Stage;
 import ui.util.RemoteQuizAccess;
 
 /**
  * Controller for the custom FilePicker.fxml dialog. Handles load (list selection) and save (name
  * input) modes for selecting or creating JSON quiz files in the quiz-archive directory. Returns the
- * selected/created file via a result property after dialog close.
+ * selected/created file via a quiz_name property after dialog close.
  */
 public class FilePickerController implements Initializable {
 
@@ -43,17 +46,14 @@ public class FilePickerController implements Initializable {
   private Stage stage;
 
   // </Grok 4>
-  private RemoteQuizAccess server;
+  private RemoteQuizAccess remote;
   // <Grok 4>
 
   /**
-   * The result of the file selection, containing the selected or created file, or empty if
+   * The quiz_name of the file selection, containing the selected or created file, or empty if
    * canceled.
    */
-  private Optional<String> result = Optional.empty();
-
-  /** The directory where quizzes are stored, obtained from {@link FilePickerUtil#getSaveDir()}. */
-  private final File saveDir = FilePickerUtil.getSaveDir();
+  private Optional<String> quiz_name = Optional.empty();
 
   /**
    * {@inheritDoc}
@@ -67,10 +67,15 @@ public class FilePickerController implements Initializable {
    */
   @Override
   public void initialize(URL location, ResourceBundle resources) {
-    // </Grok 4>
-    // connect to server
-    this.server = new RemoteQuizAccess();
-    // <Grok 4>
+    // connect to remote
+    this.remote = new RemoteQuizAccess();
+    // Add listener for selection to prefill text field in save mode
+    filesList.getSelectionModel().selectedItemProperty().addListener(
+      (observable, oldValue, newValue) -> {
+        if (newValue != null && isSaveMode) {
+          fileNameField.setText(newValue);
+        }
+      });
     // Default to load mode UI
     try {
       updateUi();
@@ -91,6 +96,64 @@ public class FilePickerController implements Initializable {
     updateUi();
   }
 
+  // </Grok 4>
+  public Optional<Quiz> getRemoteQuiz() throws IOException {
+    if (this.quiz_name.isPresent()) {
+      return Optional.ofNullable(this.remote.getQuizRemote(this.quiz_name.get()));
+    } else {
+      return Optional.empty();
+    }
+  }
+
+  public Boolean addRemoteQuiz(Optional<Quiz> quiz) throws IOException {
+
+    // if quiz is empty then its an invalid state
+    if (quiz.isEmpty()) {
+      throw new IllegalArgumentException("given quiz is empty");
+    }
+
+    // if quiz_name is present it means the quiz_name is successfullt set
+    if (this.quiz_name.isPresent()) {
+      String quizName = quiz.get().getName(); // Use quiz name to check if it already exists in the remote server
+      boolean exists = false;
+      try {
+        List<String> existingNames = this.remote.getQuizNamesRemote();
+        exists = existingNames.contains(quizName);
+      } catch (IOException e) {
+        // Log but assume non-existent (proceed to create)
+        e.printStackTrace();
+      }
+      if (exists) {
+        // Confirm overwrite
+        Alert confirmAlert = new Alert(AlertType.CONFIRMATION);
+        confirmAlert.setTitle("Overwrite Existing Quiz");
+        confirmAlert.setHeaderText(null);
+        confirmAlert.setContentText("Quiz '" + quizName + "' already exists. Overwrite it?");
+        confirmAlert.initOwner(stage);  // Modal on dialog
+        Optional<ButtonType> result = confirmAlert.showAndWait();
+        if (result.isEmpty() || result.get() != ButtonType.OK) {
+          return false;  // Canceled
+        }
+      }
+
+      Optional<Integer> status = this.remote.addQuizRemote(quiz.get());
+      if (status.isPresent()) {
+        if (status.get() == 500) {
+          // When server returns 500 it means it could not create the quiz because it already exists
+          showAlert(Alert.AlertType.ERROR, "Error", "Failed to create quiz. It already exists");
+        } else {
+          showAlert(Alert.AlertType.ERROR, "Error", "Failed to create quiz: " + status.get());
+        }
+        return false;
+      }
+      return true;
+    } 
+
+    // if quiz_name is not set then throw. It should not happen when calling this function
+    throw new IllegalStateException("quiz name is not set when calling addRemoteQuiz. This is not allowed");
+  }
+  // <Grok 4>
+
   /**
    * Updates the UI elements based on the current mode (save or load). Configures visibility of
    * load/save sections, button texts, and initializes mode-specific content.
@@ -98,13 +161,12 @@ public class FilePickerController implements Initializable {
    */
   private void updateUi() throws IOException {
     titleLabel.setText(isSaveMode ? "Save Quiz" : "Load Quiz");
-    loadVbox.setVisible(!isSaveMode);
-    saveVbox.setVisible(isSaveMode);
+    loadVbox.setVisible(true);  // Always show list (for selection in load, browsing in save)
+    saveVbox.setVisible(isSaveMode);  // Text field only in save mode
     selectButton.setText(isSaveMode ? "Save" : "Open");
-    if (!isSaveMode) {
-      getFileNames();
-    } else {
-      fileNameField.setText("NewQuiz.json");
+    getFileNames();  // Always populate list
+    if (isSaveMode) {
+      fileNameField.setText("");  // Start empty; selection will prefill
     }
   }
 
@@ -121,31 +183,33 @@ public class FilePickerController implements Initializable {
   }
 
   /**
-   * Retrieves the result of the file selection after the dialog is closed.
+   * Retrieves the quiz_name of the file selection after the dialog is closed.
    *
    * @return an Optional containing the selected or created File, or empty if the operation was
    *     canceled
    */
-  public Optional<String> getResult() {
-    return result;
+  public Optional<String> getQuizName() {
+    return quiz_name;
   }
 
   /**
-   * Sets the result of the file selection.
+   * Sets the quiz_name of the file selection.
    *
-   * @param newResult the Optional containing the File to set, or empty for no result
+   * @param newResult the Optional containing the File to set, or empty for no quiz_name
    */
-  private void setResult(Optional<String> newResult) {
-    this.result = newResult;
+  private void setQuizName(Optional<String> newResult) {
+    this.quiz_name = newResult;
   }
 
   /**
    * Handles the selection action (Open in load mode, Save in save mode). Validates input based on
-   * mode, constructs the File, sets the result, and closes the dialog. Shows an error alert if
+   * mode, constructs the File, sets the quiz_name, and closes the dialog. Shows an error alert if
    * validation fails.
    */
   @FXML
   private void handleSelect() {
+
+    // if add quiz mode
     if (isSaveMode) {
       String name = fileNameField.getText().trim();
       if (name.isEmpty()) {
@@ -156,27 +220,30 @@ public class FilePickerController implements Initializable {
         showAlert(AlertType.ERROR, "Error", "File name should not end with '.json'");
         return;
       }
-      setResult(Optional.of(name));
-    } else {
+      setQuizName(Optional.of(name));
+    } 
+
+    // if get quiz mode
+    else {
       String name = filesList.getSelectionModel().getSelectedItem();
       if (name == null) {
         showAlert(AlertType.ERROR, "Error", "No file selected.");
         return;
       }
-      File file = new File(saveDir, name);
-      setResult(Optional.of(file.getName()));
+      setQuizName(Optional.of(name));
     }
+
     stage.close();
   }
 
-  /** Handles the cancel action by closing the dialog without setting a result. */
+  /** Handles the cancel action by closing the dialog without setting a quiz_name. */
   @FXML
   private void handleCancel() {
     stage.close();
   }
 
   /**
-   * Gets all file names stored on the server
+   * Gets all file names stored on the remote
    * 
    * Loads the list of existing JSON files in the save directory into the filesList ListView.
    * Creates the directory if it does not exist and shows a warning if creation fails.
@@ -185,7 +252,7 @@ public class FilePickerController implements Initializable {
   // </Grok 4>
   private void getFileNames() throws IOException {
     filesList.getItems().clear();
-    List<String> quiz_names = this.server.getQuizNamesRemote();
+    List<String> quiz_names = this.remote.getQuizNamesRemote();
     for (String name : quiz_names) {
       filesList.getItems().add(name);
     }

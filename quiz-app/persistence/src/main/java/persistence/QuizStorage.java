@@ -52,30 +52,51 @@ public class QuizStorage {
   }
 
   /**
-   * Saves a Quiz to a file with the specified filename.
+   * Saves a Quiz to a file, upserting if it already exists by name (overwrites file and updates in-memory list/map).
    *
    * @param quiz the Quiz to save
-   * @param filename the name of the file to save to
    * @throws IOException if an I/O error occurs
    */
   public void save(Quiz quiz) throws IOException {
     Objects.requireNonNull(quiz);
+    
+    String quizName = quiz.getName();
+    String fileName = quizFileMap.get(quizName);
+    File filePath;
 
-    if (getQuizNameList().contains(quiz.getName())) {
-      throw new IllegalArgumentException("Quiz already exists");
+    Optional<Quiz> existingQuiz = getQuiz(quizName);
+    if (existingQuiz.isPresent()) {
+      // Update: Overwrite existing file and replace in list
+      if (fileName == null) {
+        throw new IllegalStateException("Existing quiz found but no file mapping");
+      }
+      filePath = new File(savePath, fileName);
+      // Replace the existing quiz in the list with the new one
+      quizList.removeIf(q -> q.getName().equals(quizName));
+      quizList.add(quiz);
+    } else {
+      // Insert: Generate new UUID filename
+      UUID id = UUID.randomUUID();
+      fileName = id + ".json";
+      filePath = new File(savePath, fileName);
+      quizList.add(quiz);
+      quizFileMap.put(quizName, fileName);
     }
-
-    UUID id = UUID.randomUUID();
-    File filePath = new File(savePath, id + ".json");
 
     try {
       mapper.writeValue(filePath, quiz);
     } catch (JacksonException e) {
-      throw new IOException(e);
+      // Rollback list changes on failure
+      if (existingQuiz.isEmpty()) {
+        quizList.remove(quiz);
+        quizFileMap.remove(quizName);
+      } else {
+        // Re-add the original if update failed
+        existingQuiz.ifPresent(q -> quizList.add(q));
+        quizList.remove(quiz);
+      }
+      throw new IOException("Failed to save quiz: " + e.getMessage(), e);
     }
-
-    quizList.add(quiz);
-    quizFileMap.put(quiz.getName(), filePath.getName());
   }
 
   /** Delete quiz file. */
