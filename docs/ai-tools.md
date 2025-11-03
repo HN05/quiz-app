@@ -62,9 +62,13 @@ None
 ### Release 2
 1. c999924b5f835c41e668e1c4855dbf875d74e866
 2. 33f9f7379e513e4e9d3da7d6260f89dfe6ea6d34
+### Release 3
+1. 69beb81ee62c004957f20d6c234a9ca4c0604b1c
+
 ### Reasoning
 - We used AI to generate initial drafts for the files **workflow.md**, **work-practices.md**, and **tests.md**.
 - We carefully reviewed, modified, and expanded them based on how we actually worked, our team collaboration, and the specifics of our project.
+- Used AI to update tests.md from release 2 and improve formating
 
 ## Sivert ai commits (GPT-5):
 ### Release 2
