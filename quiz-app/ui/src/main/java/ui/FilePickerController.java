@@ -4,9 +4,11 @@ package ui;
 
 import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import java.io.File;
+import java.io.IOException;
 import java.net.URL;
 import java.util.Optional;
 import java.util.ResourceBundle;
+import java.util.List;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Alert;
@@ -17,6 +19,7 @@ import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
+import ui.util.RemoteQuizAccess;
 
 /**
  * Controller for the custom FilePicker.fxml dialog. Handles load (list selection) and save (name
@@ -39,6 +42,10 @@ public class FilePickerController implements Initializable {
   /** The dialog stage for setting owner and modality. */
   private Stage stage;
 
+  // </Grok 4>
+  private RemoteQuizAccess server;
+  // <Grok 4>
+
   /**
    * The result of the file selection, containing the selected or created file, or empty if
    * canceled.
@@ -60,8 +67,16 @@ public class FilePickerController implements Initializable {
    */
   @Override
   public void initialize(URL location, ResourceBundle resources) {
+    // </Grok 4>
+    // connect to server
+    this.server = new RemoteQuizAccess();
+    // <Grok 4>
     // Default to load mode UI
-    updateUi();
+    try {
+      updateUi();
+    } catch (IOException e) {
+      e.printStackTrace();
+    }
   }
 
   /**
@@ -69,8 +84,9 @@ public class FilePickerController implements Initializable {
    * the change.
    *
    * @param isSave true for save mode, false for load mode
+   * @throws IOException 
    */
-  public void setMode(boolean isSave) {
+  public void setMode(boolean isSave) throws IOException {
     this.isSaveMode = isSave;
     updateUi();
   }
@@ -78,14 +94,15 @@ public class FilePickerController implements Initializable {
   /**
    * Updates the UI elements based on the current mode (save or load). Configures visibility of
    * load/save sections, button texts, and initializes mode-specific content.
+   * @throws IOException 
    */
-  private void updateUi() {
+  private void updateUi() throws IOException {
     titleLabel.setText(isSaveMode ? "Save Quiz" : "Load Quiz");
     loadVbox.setVisible(!isSaveMode);
     saveVbox.setVisible(isSaveMode);
     selectButton.setText(isSaveMode ? "Save" : "Open");
     if (!isSaveMode) {
-      loadFiles();
+      getFileNames();
     } else {
       fileNameField.setText("NewQuiz.json");
     }
@@ -135,18 +152,11 @@ public class FilePickerController implements Initializable {
         showAlert(AlertType.ERROR, "Error", "File name cannot be empty.");
         return;
       }
-      if (!name.toLowerCase().endsWith(".json")) {
-        name += ".json";
+      if (name.toLowerCase().endsWith(".json")) {
+        showAlert(AlertType.ERROR, "Error", "File name should not end with '.json'");
+        return;
       }
-      File file = new File(saveDir, name);
-      // Ensure directory exists for save
-      if (!saveDir.exists()) {
-        if (!saveDir.mkdirs()) {
-          showAlert(AlertType.WARNING, "Warning", "Could not create quiz-archive directory.");
-          return;
-        }
-      }
-      setResult(Optional.of(file.getName()));
+      setResult(Optional.of(name));
     } else {
       String name = filesList.getSelectionModel().getSelectedItem();
       if (name == null) {
@@ -166,24 +176,21 @@ public class FilePickerController implements Initializable {
   }
 
   /**
+   * Gets all file names stored on the server
+   * 
    * Loads the list of existing JSON files in the save directory into the filesList ListView.
    * Creates the directory if it does not exist and shows a warning if creation fails.
+   * @throws IOException 
    */
-  private void loadFiles() {
+  // </Grok 4>
+  private void getFileNames() throws IOException {
     filesList.getItems().clear();
-    if (!saveDir.exists()) {
-      if (!saveDir.mkdirs()) {
-        showAlert(AlertType.WARNING, "Warning", "Could not create quiz-archive directory.");
-      }
-      return;
-    }
-    File[] files = saveDir.listFiles((dir, n) -> n.toLowerCase().endsWith(".json"));
-    if (files != null) {
-      for (File f : files) {
-        filesList.getItems().add(f.getName());
-      }
+    List<String> quiz_names = this.server.getQuizNamesRemote();
+    for (String name : quiz_names) {
+      filesList.getItems().add(name);
     }
   }
+  // <Grok 4>
 
   /**
    * Displays a modal alert dialog with the specified type, title, and content text. Sets the dialog
