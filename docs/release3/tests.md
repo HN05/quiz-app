@@ -1,51 +1,46 @@
+// Chat-gpt
 ## Approach to Testing
+This guide describes how to run and verify tests. For binding quality policy (coverage thresholds and merge requirements), see `docs/release3/code-quality.md`.
 ### Test Strategy
 Our automated coverage spans four layers of the architecture:
-- **Domain logic (`core` + `ui-util`):** fast JUnit 6 unit tests cover validation rules, quiz question order, and the timing-based scoring introduced this release. A common helper (`core/DummyQuizData.java`) builds the same sample quizzes for every module.
-- **Persistence (`persistence`):** integration tests exercise `FileQuizStorage` against temporary files via `@TempDir`, checking both happy paths and error handling (empty paths, null arguments, missing files, invalid JSON).
-- **Desktop UI (`ui`):** headless TestFX suites drive `CreateQuizController` and `QuizPlayerController` through real FXML scenes, asserting dialog flow, file saving, and score feedback.
-- **REST backend (`rest`):** Spring Boot wiring is still smoke-tested manually (see "Manual regression").
-Every feature must land with either an automated regression or a documented manual check. See `docs/release3/work-practices.md` for the sign-off list.
+- **Domain logic (`core` + `ui-util`):** fast JUnit 6 unit tests cover validation rules, quiz question order, and timing-based scoring. A shared helper (`core/DummyQuizData.java`) builds reproducible sample quizzes.
+- **Persistence (`persistence`):** integration tests exercise `QuizStorage` against temporary files via `@TempDir`, checking happy paths and error handling (empty paths, null arguments, missing files, invalid JSON).
+- **Desktop UI (`ui`):** headless TestFX suites drive `CreateQuizController` and `QuizPlayerController` through real FXML scenes, asserting dialog flow and score feedback.
+- **REST backend (`rest`):** 
+
 ### Coverage Snapshot
-The latest successful `mvn verify` (see `quiz-app/jacoco/index.html`) produced the aggregated JaCoCo report below. Percentages already include the shared `ui-util` classes, because they are executed both by the unit tests and the TestFX flow tests.
+The latest successful `mvn verify` (see `jacoco/index.html` at the repository root) produced the aggregated JaCoCo report below. Percentages already include the shared `ui-util` classes, because they are executed both by the unit tests and the TestFX flow tests.
+
+Coverage policy: Minimum 80% line coverage per module at submission. This is a review gate; Maven does not enforce thresholds automatically.
 | Area | Line | Branch | Notes |
 | --- | --- | --- | --- |
 | Domain logic (core + ui-util) | 85% | 67% | `QuizFactory`/`QuizSession` stay above 80%, and constructor guards remain fully covered. |
 | Persistence | 83% | 50% | `FileQuizStorage` integration tests cover save/load plus all guard clauses. |
 | JavaFX UI | 77% | 65% | Create and play flows are exercised end-to-end; `HomeController` is intentionally low because it only wires FXML navigation. |
-| REST backend | 27% | 22% | Currently driven by manual smoke tests - automated coverage is planned for the next milestone. |
-Builds fail on regressions in the first three rows. The REST gap is tracked separately; see the issue "Add controller/service tests for quiz-backend".
+| REST backend | 27% | 22% | Currently driven by manual smoke tests - automated coverage is planned for the next milestone.  |
+Note: Maven does not enforce coverage thresholds. JaCoCo is attached during tests and reports are aggregated, but `mvn verify` does not fail on coverage regressions.
 ## Automated Test Suites
 - **`quiz-app/core/src/test/java/core`**  
   `OptionTest`, `QuestionTest`, and `QuizTest` verify constructor contracts, equality semantics, immutability, and iterator behaviour. The suite relies on `DummyQuizData` for reproducible quizzes.
 - **`quiz-app/ui-util/src/test/java/ui/util`**  
   `QuizFactoryTest` drives the editor workflow (index management, add/update/remove, illegal argument handling). `QuizSessionTest` resets the singleton between scenarios and asserts score progression, including the new `calculateScoreIncrement` timing curve.
-- **`quiz-app/persistence/src/test/java/persistence/FileQuizStorageTest.java`**  
-  Covers round-tripping quizzes to disk, null/empty argument validation, and verifies that unknown files raise `JacksonIOException`.
+- **`quiz-app/persistence/src/test/java/persistence/QuizStorageTest.java`**  
+  Covers round-tripping quizzes to disk, null/empty argument validation, and verifies that unknown or invalid files return `Optional.empty()` from `load`.
 - **`quiz-app/ui/src/test/java/ui`**  
   `CreateQuizTest` (TestFX) walks through the create-screen journey: validation alerts, editing existing questions, saving to disk, and checking the resulting file inside `FilePickerUtil.getSaveDir()`.  
   `QuizPlayerTest` loads the bundled `quiz.json` fixture, plays through all questions, and asserts per-question feedback plus the final score banner.
-TestFX runs headless by default (`headlessTest=true`), using Monocle to emulate a framebuffer. Mockito and Monocle agents are appended to the Surefire `argLine`, so the suite behaves reliably both locally and in CI.
+TestFX runs headless by default (`headlessTest=true`), using Monocle to emulate a framebuffer. Mockito and Monocle settings are appended to the UI module's Surefire `argLine`, so the suite runs headless locally.
 ## Test Data & Fixtures
-- `quiz-app/ui/src/test/resources/quiz.json` is the example file used by both the TestFX tests and the manual checks.
-- `quiz-app/persistence/src/test/resources/test.json` contains a persisted quiz for backward-compatibility checks.
-- `quiz-archive/test.json` mirrors the REST archive payload; keep it in sync with the persistence fixtures whenever the schema changes.
-- Temporary quizzes generated by tests are written to the default save directory returned from `FilePickerUtil.getSaveDir()`; the suite reuses the same filename so nothing accumulates between runs.
+- `quiz-app/persistence/src/test/resources/test.json` contains a persisted quiz used by the persistence tests.
+- UI tests generate data programmatically through the controllers; no standalone resource files are required.
 ## Quality Gates & Tooling
 - **JUnit 6 + Maven Surefire 3.5.4** execute all suites when running `mvn verify`.
-- **Spotless** (Google Java Format 1.31) and **Checkstyle** (`google_checks.xml`, `failsOnError=true`) enforce formatting and style.
-- **SpotBugs** runs in the `verify` phase with `config/spotbugs/exclude.xml` to silence intentional patterns in the UI.
-- **JaCoCo** attaches an agent in every module and aggregates the HTML report under `quiz-app/jacoco/`.
-- The root build is red on any failure above; pull requests cannot merge until `mvn verify` succeeds.
-## Manual Regression (current gaps)
-- **REST API:** Start the backend (`mvn spring-boot:run` inside `quiz-app/rest`), then:
-  1. `curl http://localhost:8080/quiz` -> expect the default quiz payload.
-  2. `curl http://localhost:8080/quiz/{filename}` with a file from `quiz-archive/` -> expect HTTP 200 and matching content.
-  3. `curl -X PUT http://localhost:8080/quiz -H 'Content-Type: application/json' -d @payload.json` -> expect HTTP 200 and verify that the archive file is updated.
-  Record the run in the linked issue until automated tests replace this checklist.
-- **End-to-end desktop validation:** Launch the packaged UI, build a quiz with at least three questions, play it, and confirm that the score increments follow the timing rules from `QuizSession`.
-- **Schema compatibility:** Whenever the quiz JSON structure changes, rerun the persistence tests manually with an older `quiz-archive/test.json` copy to ensure upgrades remain backward compatible.
+- **Code style & static analysis:** run during `verify` (Spotless, Checkstyle, SpotBugs); see `docs/release3/code-quality.md` for rules and fail conditions.
+- **JaCoCo** attaches an agent in every module and aggregates the HTML report under `jacoco/` at the repository root.
+- There is no active GitHub Actions workflow; planned steps are documented in `.github/workflows/cicd.txt`.
+- Review gate: 80% line coverage per module at submission (not enforced by Maven);
 ## Troubleshooting
-- **TestFX errors (`Toolkit not initialized`):** ensure you run on Java 23 with the Monocle jar (`org.testfx:openjfx-monocle`) available; missing the agent prevents headless mode from starting.
-- **Coverage report looks stale:** rerun `mvn verify`; the aggregated HTML is generated by the `report-aggregate` module and will not update until the full reactor completes.
-- **REST smoke tests return 404:** ensure `quiz-archive/` exists relative to the working directory - `QuizBackendService` climbs up to five directory levels to locate it.
+- **TestFX errors (`Toolkit not initialized`):** run on Java 23 and ensure the Monocle dependency (`org.testfx:openjfx-monocle`) is on the test classpath. Headless mode is enabled by the UI module's Surefire `argLine` when `-DheadlessTest=true` (default in the root POM).
+- **Coverage report looks stale:** rerun `mvn verify` from `quiz-app/`; the aggregated HTML is generated by the `report-aggregate` module under `jacoco/` at the repository root after the full reactor completes.
+
+// Chat-gpt end
