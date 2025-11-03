@@ -18,7 +18,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.function.Executable;
 import ui.util.RemoteQuizAccess;
 
-class RemoteQuizAccessIT {
+class RemoteQuizAccessIntegration {
 
   static RemoteQuizAccess remote;
   static List<String> originalState;
