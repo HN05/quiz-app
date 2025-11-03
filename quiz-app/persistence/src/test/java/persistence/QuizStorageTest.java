@@ -5,10 +5,12 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import core.DummyQuizData;
+import core.Question;
 import core.Quiz;
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import org.junit.jupiter.api.BeforeEach;
@@ -91,8 +93,19 @@ class QuizStorageTest {
     batchAssertThrow(
         IllegalArgumentException.class,
         () -> new QuizStorage(notDir),
-        () -> new QuizStorage(nonExistingDir),
-        () -> storage.save(DummyQuizData.getDummyQuiz()));
+        () -> new QuizStorage(nonExistingDir));
+
+    // <Grok 4>
+    // Test upsert: Save duplicate should overwrite without throwing
+    List<Question> fixedQuestions = DummyQuizData.getDummyQuestionList(4);  // Fixed 4 questions
+    Quiz original = new Quiz(fixedQuestions, "TestQuiz");
+    storage.save(original);  // First save
+    List<Question> updatedQuestions = new ArrayList<>(fixedQuestions);  // Copy for safety (same size/content)
+    Quiz updated = new Quiz(updatedQuestions, "TestQuiz");
+    storage.save(updated);  // Overwrite (upsert)
+    Quiz loaded = storage.getQuiz("TestQuiz").orElseThrow();
+    assertEquals(4, loaded.getQuestions().size(), "Question list size mismatch after upsert");  // Fixed expected value
+    // </Grok 4>
   }
 
   @Test

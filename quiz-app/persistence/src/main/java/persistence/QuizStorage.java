@@ -22,7 +22,8 @@ public class QuizStorage {
 
   /** QuizStorage constructor. */
   public QuizStorage(File savePath) {
-    Objects.requireNonNull(savePath);
+    Objects.requireNonNull(savePath, "Savepath must not be null");
+
     if (!savePath.isDirectory()) {
       throw new IllegalArgumentException("Savepath must be a directory");
     }
@@ -74,28 +75,22 @@ public class QuizStorage {
     Objects.requireNonNull(quiz);
 
     String quizName = quiz.getName();
-    String fileName = quizFileMap.get(quizName);
-    File filePath;
 
     Optional<Quiz> existingQuiz = getQuiz(quizName);
-    if (existingQuiz.isPresent()) {
-      // Update: Overwrite existing file and replace in list
-      if (fileName == null) {
-        throw new IllegalStateException("Existing quiz found but no file mapping");
-      }
-      filePath = new File(savePath, fileName);
-      // Replace the existing quiz in the list with the new one
-      quizList.removeIf(q -> q.getName().equals(quizName));
-      quizList.add(quiz);
-    } else {
-      // Insert: Generate new UUID filename
-      UUID id = UUID.randomUUID();
-      fileName = id + ".json";
-      filePath = new File(savePath, fileName);
-      quizList.add(quiz);
-      quizFileMap.put(quizName, fileName);
+
+    UUID id = UUID.randomUUID();
+    File filePath = new File(savePath, id + ".json");
+
+    try {
+      mapper.writeValue(filePath, quiz);
+    } catch (JacksonException e) {
+      throw new IOException(e);
     }
 
+    quizList.add(quiz);
+    quizFileMap.put(quizName, filePath.getName());
+
+    // <Grok 4>
     try {
       mapper.writeValue(filePath, quiz);
     } catch (JacksonException e) {
@@ -110,6 +105,7 @@ public class QuizStorage {
       }
       throw new IOException("Failed to save quiz: " + e.getMessage(), e);
     }
+    // </Grok 4>
   }
 
   /** Delete quiz file. */

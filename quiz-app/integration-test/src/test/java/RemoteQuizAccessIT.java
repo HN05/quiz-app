@@ -41,17 +41,17 @@ class RemoteQuizAccessIT {
   }
 
   private void testOneQuiz(Quiz quiz) throws IOException {
-    remote.addQuizRemote(quiz);
+    remote.putRemoteQuiz(quiz);
     assertTrue(getNewQuizNames().contains(quiz.getName()));
 
-    Quiz loadedQuiz = remote.getQuizRemote(quiz.getName());
+    Quiz loadedQuiz = remote.getRemoteQuiz(quiz.getName());
     assertEquals(quiz.getName(), loadedQuiz.getName());
     assertEquals(quiz.getQuestions(), loadedQuiz.getQuestions());
   }
 
   private void testDelete(String name) throws IOException {
     assertTrue(getNewQuizNames().contains(name));
-    remote.deleteQuizRemote(name);
+    remote.deleteRemoteQuiz(name);
     assertFalse(getNewQuizNames().contains(name));
   }
 
@@ -78,15 +78,15 @@ class RemoteQuizAccessIT {
   void testIllegalArgs() {
     batchAssertThrow(
         IllegalArgumentException.class,
-        () -> remote.deleteQuizRemote(""),
-        () -> remote.getQuizRemote(""));
+        () -> remote.deleteRemoteQuiz(""),
+        () -> remote.getRemoteQuiz(""));
   }
 
   @Test
   @DisplayName("Test non existing quiz")
   void testQuizNotExist() throws IOException {
-    assertThrows(IOException.class, () -> remote.getQuizRemote(UUID.randomUUID().toString()));
-    assertEquals(500, remote.deleteQuizRemote(UUID.randomUUID().toString()).get());
+    assertThrows(IOException.class, () -> remote.getRemoteQuiz(UUID.randomUUID().toString()));
+    assertEquals(500, remote.deleteRemoteQuiz(UUID.randomUUID().toString()).get());
   }
 
   @Test
@@ -94,15 +94,15 @@ class RemoteQuizAccessIT {
   void testNullArgs() {
     batchAssertThrow(
         NullPointerException.class,
-        () -> remote.deleteQuizRemote(null),
-        () -> remote.addQuizRemote(null),
-        () -> remote.getQuizRemote(null));
+        () -> remote.deleteRemoteQuiz(null),
+        () -> remote.putRemoteQuiz(null),
+        () -> remote.getRemoteQuiz(null));
   }
 
   @AfterAll
   static void cleanup() throws IOException {
     for (String quizName : getNewQuizNames()) {
-      remote.deleteQuizRemote(quizName);
+      remote.deleteRemoteQuiz(quizName);
     }
   }
 }
