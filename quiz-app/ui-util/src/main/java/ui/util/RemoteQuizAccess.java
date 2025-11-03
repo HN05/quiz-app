@@ -45,7 +45,7 @@ public class RemoteQuizAccess {
     return quizNames;
   }
 
-  public Quiz getQuizRemote(String quizName) throws IOException {
+  public Quiz getRemoteQuiz(String quizName) throws IOException {
     URL url = getQuizUrl(quizName);
     HttpURLConnection connection = openConnection(url, "GET");
 
@@ -59,7 +59,7 @@ public class RemoteQuizAccess {
     return quiz;
   }
 
-  public Optional<Integer> addQuizRemote(Quiz quiz) throws IOException {
+  public Optional<Integer> putRemoteQuiz(Quiz quiz) throws IOException {
     URL url = getQuizUrl(quiz.getName());
     HttpURLConnection connection = openConnection(url, "PUT");
 
@@ -68,7 +68,7 @@ public class RemoteQuizAccess {
     return closeConnection(connection);
   }
 
-  public Optional<Integer> deleteQuizRemote(String quizName) throws IOException {
+  public Optional<Integer> deleteRemoteQuiz(String quizName) throws IOException {
     URL url = getQuizUrl(quizName);
 
     HttpURLConnection connection = openConnection(url, "DELETE");

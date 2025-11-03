@@ -37,7 +37,7 @@ public class HomeController implements Controller {
   // <\Grok 4>
   @FXML
   public void handleLoadQuiz() {
-    Optional<Quiz> selectedQuiz = FilePickerUtil.getQuiz(loadButton.getScene().getWindow());
+    Optional<Quiz> selectedQuiz = QuizPickerUtil.getQuiz(loadButton.getScene().getWindow());
     if (selectedQuiz.isEmpty()) {
       return;
     }

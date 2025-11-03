@@ -185,7 +185,7 @@ public class CreateQuizController implements Controller, Initializable {
   @FXML
   public void handleSaveQuiz() throws IOException {
 
-    Boolean result = FilePickerUtil.createQuiz(saveButton.getScene().getWindow(), factory);
+    Boolean result = QuizPickerUtil.createQuiz(saveButton.getScene().getWindow(), factory);
     if (!result) {
       viewHelper.showAlert(Alert.AlertType.ERROR, "Error", "Failed to create quiz");
       return;

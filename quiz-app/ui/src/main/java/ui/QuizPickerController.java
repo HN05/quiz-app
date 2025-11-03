@@ -29,7 +29,7 @@ import ui.util.RemoteQuizAccess;
  * input) modes for selecting or creating JSON quiz files in the quiz-archive directory. Returns the
  * selected/created file via a quiz_name property after dialog close.
  */
-public class FilePickerController implements Initializable {
+public class QuizPickerController implements Initializable {
 
   @FXML private Label titleLabel;
   @FXML private VBox loadVbox;
@@ -99,7 +99,7 @@ public class FilePickerController implements Initializable {
   // </Grok 4>
   public Optional<Quiz> getRemoteQuiz() throws IOException {
     if (this.quiz_name.isPresent()) {
-      return Optional.ofNullable(this.remote.getQuizRemote(this.quiz_name.get()));
+      return Optional.ofNullable(this.remote.getRemoteQuiz(this.quiz_name.get()));
     } else {
       return Optional.empty();
     }
@@ -136,7 +136,7 @@ public class FilePickerController implements Initializable {
         }
       }
 
-      Optional<Integer> status = this.remote.addQuizRemote(quiz.get());
+      Optional<Integer> status = this.remote.putRemoteQuiz(quiz.get());
       if (status.isPresent()) {
         if (status.get() == 500) {
           // When server returns 500 it means it could not create the quiz because it already exists

@@ -1,12 +1,10 @@
 package ui;
 
+import core.Quiz;
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Paths;
 import java.util.Optional;
-
-import core.Quiz;
-
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
@@ -26,8 +24,8 @@ import ui.util.QuizFactory;
  * <p>Note: Assumes the quiz-archive directory exists relative to the project root.
  */
 // <\Grok 4>
-public class FilePickerUtil {
-  private FilePickerUtil() {}
+public class QuizPickerUtil {
+  private QuizPickerUtil() {}
 
   private static final String USER_DIR = System.getProperty("user.dir");
   private static final File SAVE_DIR =
@@ -68,19 +66,19 @@ public class FilePickerUtil {
    * @return the controller instance after dialog closes (use getResult() to retrieve selected file)
    * @throws IOException if FXML loading fails
    */
-  private static FilePickerController showCustomPicker(Window window, boolean isSave, String title)
+  private static QuizPickerController showCustomPicker(Window window, boolean isSave, String title)
       throws IOException {
     if (window == null) {
       throw new IllegalArgumentException("window is NULL");
     }
     String resource = "/FilePicker.fxml";
-    FXMLLoader fxmlLoader = new FXMLLoader(FilePickerUtil.class.getResource(resource));
+    FXMLLoader fxmlLoader = new FXMLLoader(QuizPickerUtil.class.getResource(resource));
     if (fxmlLoader.getLocation() == null) {
       throw new IOException("Custom FXML resource not found on classpath: " + resource);
     }
     // Manually create and set controller to avoid potential instantiation issues
     // via FXML
-    FilePickerController controller = new FilePickerController();
+    QuizPickerController controller = new QuizPickerController();
     fxmlLoader.setController(controller);
 
     Stage stage = new Stage();
@@ -110,7 +108,7 @@ public class FilePickerUtil {
     }
 
     try {
-      FilePickerController controller = showCustomPicker(window, false, "Load Quiz");
+      QuizPickerController controller = showCustomPicker(window, false, "Load Quiz");
       Optional<Quiz> quiz = controller.getRemoteQuiz();
       return quiz;
     } catch (IOException e) {
@@ -132,7 +130,7 @@ public class FilePickerUtil {
     if (window == null) {
       throw new IllegalArgumentException("window is NULL");
     }
-    FilePickerController controller = showCustomPicker(window, true, "Save Quiz");
+    QuizPickerController controller = showCustomPicker(window, true, "Save Quiz");
     Optional<String> quiz_name = controller.getQuizName();
     if (quiz_name.isEmpty()) {
       throw new IllegalStateException("quiz name is not set which should not be possible here after calling showCustomPicker");
