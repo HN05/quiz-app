@@ -10,7 +10,10 @@ import core.Option;
 import core.Question;
 import core.Quiz;
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Random;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.stage.Stage;
 import org.junit.jupiter.api.DisplayName;
@@ -24,9 +27,11 @@ class QuizPlayerTest extends ApplicationTest {
 
   Quiz dummyQuiz;
   Label feedbackLabel;
+  Button nextButton;
+  final List<Button> answerButtons = new ArrayList<>();
+  final Random rand = new Random();
   final String correctString = "Correct!";
   final String wrongString = "Wrong!";
-  final Random rand = new Random();
 
   @Override
   public void start(Stage stage) throws IOException {
@@ -41,6 +46,28 @@ class QuizPlayerTest extends ApplicationTest {
     assertInstanceOf(QuizPlayerController.class, controller);
   }
 
+  private void initFields() {
+    feedbackLabel = lookup("#feedback").query();
+    nextButton = lookup("#nextButton").query();
+    for (int i = 1; i < 5; i++) {
+      answerButtons.add(lookup("#answer" + i).query());
+    }
+  }
+
+  private void clickNext() {
+    interact(
+        () -> {
+          nextButton.fire();
+        });
+  }
+
+  private void clickAnswer(int index) {
+    interact(
+        () -> {
+          answerButtons.get(index).fire();
+        });
+  }
+
   private void click_answer(boolean correct) {
     Question question = QuizSession.getInstance().getCurrentQuestion();
     Option[] options = question.getOptions();
@@ -52,14 +79,15 @@ class QuizPlayerTest extends ApplicationTest {
         break;
       }
     }
-    clickOn("#answer" + (index + 1));
+    clickAnswer(index);
     assertEquals(correct ? correctString : wrongString, feedbackLabel.getText());
-    clickOn("#nextButton");
+
+    clickNext();
   }
 
   @Test
   void monotest() {
-    feedbackLabel = lookup("#feedback").query();
+    initFields();
     assertNotEquals(correctString, feedbackLabel.getText());
     assertNotEquals(wrongString, feedbackLabel.getText());
 
@@ -75,7 +103,7 @@ class QuizPlayerTest extends ApplicationTest {
     int correctScore = amountCorrect * 100;
     boolean correct = finalAnswer.getText().contains(correctScore + "/" + totalScore);
     assertTrue(correct);
-    clickOn("#nextButton");
+    clickNext();
 
     assertInstanceOf(HomeController.class, Main.getController());
   }
