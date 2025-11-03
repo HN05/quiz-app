@@ -7,6 +7,7 @@ import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import java.io.IOException;
 import java.net.URL;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.ResourceBundle;
 import javafx.fxml.FXML;
@@ -31,9 +32,9 @@ public class QuizPickerController implements Initializable {
 
   @FXML private Label titleLabel;
   @FXML private VBox loadVbox;
-  @FXML private ListView<String> filesList;
+  @FXML private ListView<String> quizList;
   @FXML private VBox saveVbox;
-  @FXML private TextField fileNameField;
+  @FXML private TextField quizNameField;
   @FXML private Button selectButton;
   @FXML private Button cancelButton;
 
@@ -69,21 +70,17 @@ public class QuizPickerController implements Initializable {
     // connect to remote
     this.remote = new RemoteQuizAccess();
     // Add listener for selection to prefill text field in save mode
-    filesList
+    quizList
         .getSelectionModel()
         .selectedItemProperty()
         .addListener(
             (observable, oldValue, newValue) -> {
               if (newValue != null && isSaveMode) {
-                fileNameField.setText(newValue);
+                quizNameField.setText(newValue);
               }
             });
-    // Default to load mode UI
-    try {
-      updateUi();
-    } catch (IOException e) {
-      e.printStackTrace();
-    }
+
+    updateUi();
   }
 
   /**
@@ -91,18 +88,17 @@ public class QuizPickerController implements Initializable {
    * the change.
    *
    * @param isSave true for save mode, false for load mode
-   * @throws IOException possibly throws IOException from updateUi
    */
-  public void setMode(boolean isSave) throws IOException {
-    this.isSaveMode = isSave;
+  public void setMode(boolean isSave) {
+    isSaveMode = isSave;
     updateUi();
   }
 
   // </Grok 4>
   /** Gets the quiz object from the server. */
   public Optional<Quiz> getRemoteQuiz() throws IOException {
-    if (this.quizName.isPresent()) {
-      return Optional.ofNullable(this.remote.getRemoteQuiz(this.quizName.get()));
+    if (quizName.isPresent()) {
+      return Optional.ofNullable(remote.getRemoteQuiz(quizName.get()));
     } else {
       return Optional.empty();
     }
@@ -113,56 +109,43 @@ public class QuizPickerController implements Initializable {
    *
    * @param quiz The Quiz you want to add. Cannot be empty
    * @return Returns true if successfull and false otherwise
-   * @throws IOException Possibly throws io exception from RemoteQuizAccess.putRemoteQuiz or
    */
-  public Boolean addRemoteQuiz(Optional<Quiz> quiz) throws IOException {
-
-    // if quiz is empty then its an invalid state
-    if (quiz.isEmpty()) {
-      throw new IllegalArgumentException("given quiz is empty");
-    }
+  public boolean addRemoteQuiz(Quiz quiz) {
+    Objects.requireNonNull(quiz);
 
     // if quizName is present it means the quizName is successfullt set
-    if (this.quizName.isPresent()) {
-      String quizName =
-          quiz.get().getName(); // Use quiz name to check if it already exists in the remote server
-      boolean exists = false;
-      try {
-        List<String> existingNames = this.remote.getQuizNamesRemote();
-        exists = existingNames.contains(quizName);
-      } catch (IOException e) {
-        // Log but assume non-existent (proceed to create)
-        e.printStackTrace();
-      }
-      if (exists) {
-        // Confirm overwrite
-        Alert confirmAlert = new Alert(AlertType.CONFIRMATION);
-        confirmAlert.setTitle("Overwrite Existing Quiz");
-        confirmAlert.setHeaderText(null);
-        confirmAlert.setContentText("Quiz '" + quizName + "' already exists. Overwrite it?");
-        confirmAlert.initOwner(stage); // Modal on dialog
-        Optional<ButtonType> result = confirmAlert.showAndWait();
-        if (result.isEmpty() || result.get() != ButtonType.OK) {
-          return false; // Canceled
-        }
-      }
-
-      Optional<Integer> status = this.remote.putRemoteQuiz(quiz.get());
-      if (status.isPresent()) {
-        if (status.get() == 500) {
-          // When server returns 500 it means it could not create the quiz because it already exists
-          showAlert(Alert.AlertType.ERROR, "Error", "Failed to create quiz. It already exists");
-        } else {
-          showAlert(Alert.AlertType.ERROR, "Error", "Failed to create quiz: " + status.get());
-        }
-        return false;
-      }
-      return true;
+    List<String> existingNames;
+    try {
+      existingNames = remote.getQuizNamesRemote();
+    } catch (IOException e) {
+      return false;
     }
 
-    // if quizName is not set then throw. It should not happen when calling this function
-    throw new IllegalStateException(
-        "quiz name is not set when calling addRemoteQuiz. This is not allowed");
+    boolean exists = existingNames.contains(quiz.getName());
+
+    if (exists) {
+      // Confirm overwrite
+      Alert confirmAlert = new Alert(AlertType.CONFIRMATION);
+      confirmAlert.setTitle("Overwrite Existing Quiz");
+      confirmAlert.setHeaderText(null);
+      confirmAlert.setContentText("Quiz '" + quizName + "' already exists. Overwrite it?");
+      confirmAlert.initOwner(stage); // Modal on dialog
+      Optional<ButtonType> result = confirmAlert.showAndWait();
+      if (result.isEmpty() || result.get() != ButtonType.OK) {
+        return false; // Canceled
+      }
+    }
+
+    Optional<Integer> status;
+    try {
+      status = remote.putRemoteQuiz(quiz);
+    } catch (IOException e) {
+      return false;
+    }
+    if (status.isPresent()) {
+      showAlert(Alert.AlertType.ERROR, "Error", "Failed to create quiz: " + status.get());
+    }
+    return status.isEmpty();
   }
 
   // <Grok 4>
@@ -173,14 +156,18 @@ public class QuizPickerController implements Initializable {
    *
    * @throws IOException possible throws IOException from getFileNames
    */
-  private void updateUi() throws IOException {
+  private void updateUi() {
     titleLabel.setText(isSaveMode ? "Save Quiz" : "Load Quiz");
     loadVbox.setVisible(true); // Always show list (for selection in load, browsing in save)
     saveVbox.setVisible(isSaveMode); // Text field only in save mode
     selectButton.setText(isSaveMode ? "Save" : "Open");
-    getFileNames(); // Always populate list
     if (isSaveMode) {
-      fileNameField.setText(""); // Start empty; selection will prefill
+      quizNameField.setText(""); // Start empty; selection will prefill
+    }
+    try {
+      updateQuizList();
+    } catch (IOException e) {
+      showAlert(AlertType.ERROR, "Could not fetch quizzes", "Check that the server is running");
     }
   }
 
@@ -225,7 +212,7 @@ public class QuizPickerController implements Initializable {
 
     // if add quiz mode
     if (isSaveMode) {
-      String name = fileNameField.getText().trim();
+      String name = quizNameField.getText().trim();
       if (name.isEmpty()) {
         showAlert(AlertType.ERROR, "Error", "File name cannot be empty.");
         return;
@@ -239,7 +226,7 @@ public class QuizPickerController implements Initializable {
 
     // if get quiz mode
     else {
-      String name = filesList.getSelectionModel().getSelectedItem();
+      String name = quizList.getSelectionModel().getSelectedItem();
       if (name == null) {
         showAlert(AlertType.ERROR, "Error", "No file selected.");
         return;
@@ -265,11 +252,11 @@ public class QuizPickerController implements Initializable {
    * @throws IOException possibly throws IOException from RemoteQuizAccess.getQuizNamesRemote
    */
   // </Grok 4>
-  private void getFileNames() throws IOException {
-    filesList.getItems().clear();
+  private void updateQuizList() throws IOException {
+    quizList.getItems().clear();
     List<String> quizNames = this.remote.getQuizNamesRemote();
     for (String name : quizNames) {
-      filesList.getItems().add(name);
+      quizList.getItems().add(name);
     }
   }
 
@@ -283,7 +270,7 @@ public class QuizPickerController implements Initializable {
    * @param title the title of the alert
    * @param content the content text to display
    */
-  private void showAlert(AlertType type, String title, String content) {
+  public void showAlert(AlertType type, String title, String content) {
     Alert alert = new Alert(type);
     alert.setTitle(title);
     alert.setHeaderText(null);

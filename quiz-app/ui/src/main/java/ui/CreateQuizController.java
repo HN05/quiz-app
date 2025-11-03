@@ -2,7 +2,6 @@
 
 package ui;
 
-import java.io.IOException;
 import java.net.URL;
 import java.util.Arrays;
 import java.util.ResourceBundle;
@@ -178,14 +177,12 @@ public class CreateQuizController implements Controller, Initializable {
    * Handles the "Save Quiz" button click. Validates the quiz name and ensures at least one question
    * exists, then prompts for a file location and saves the quiz as JSON using {@link
    * FileQuizStorage}. Shows success or error alerts accordingly.
-   *
-   * @throws IOException if saving fails (e.g., file write error)
    */
   // <\Grok 4>
   @FXML
-  public void handleSaveQuiz() throws IOException {
+  public void handleSaveQuiz() {
 
-    Boolean result = QuizPickerUtil.createQuiz(saveButton.getScene().getWindow(), factory);
+    boolean result = QuizPickerUtil.createQuiz(saveButton.getScene().getWindow(), factory);
     if (!result) {
       viewHelper.showAlert(Alert.AlertType.ERROR, "Error", "Failed to create quiz");
       return;
@@ -196,7 +193,7 @@ public class CreateQuizController implements Controller, Initializable {
   }
 
   @FXML
-  private void handleBack(ActionEvent event) {
+  public void handleBack(ActionEvent event) {
     Main.setPage(Main.Page.Home);
   }
 
