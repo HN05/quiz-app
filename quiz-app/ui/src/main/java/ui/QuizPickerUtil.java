@@ -118,24 +118,27 @@ public class QuizPickerUtil {
   }
 
   /**
-   * Opens the custom file picker dialog to create or overwrite quiz in ther server.
-   * The user must confirm the filename; if canceled, returns false
+   * Opens the custom file picker dialog to create or overwrite quiz in ther server. The user must
+   * confirm the filename; if canceled, returns false
    *
    * @param window the parent window for the dialog (non-null recommended to avoid errors)
-   * @param quiz_factory a complete factory for creating a quiz. Only needs the name of the quiz to be created, which will be provided by the QuizPicker
+   * @param quizFactory a complete factory for creating a quiz. Only needs the name of the quiz to
+   *     be created, which will be provided by the QuizPicker
    * @return Optional of File containing the saved file path, or empty if canceled
-   * @throws IOException 
+   * @throws IOException possibly throws io exception from showCustomPicker or
+   *     QuizPickerController.addRemoteQuiz
    */
-  public static Boolean createQuiz(Window window, QuizFactory quiz_factory) throws IOException {
+  public static Boolean createQuiz(Window window, QuizFactory quizFactory) throws IOException {
     if (window == null) {
       throw new IllegalArgumentException("window is NULL");
     }
     QuizPickerController controller = showCustomPicker(window, true, "Save Quiz");
-    Optional<String> quiz_name = controller.getQuizName();
-    if (quiz_name.isEmpty()) {
-      throw new IllegalStateException("quiz name is not set which should not be possible here after calling showCustomPicker");
+    Optional<String> quizName = controller.getQuizName();
+    if (quizName.isEmpty()) {
+      throw new IllegalStateException(
+          "quiz name is not set which should not be possible here after calling showCustomPicker");
     }
-    Optional<Quiz> quiz = quiz_factory.createQuiz(quiz_name.get());
+    Optional<Quiz> quiz = quizFactory.createQuiz(quizName.get());
     if (quiz.isEmpty()) {
       showAlert(Alert.AlertType.ERROR, "Error", "QuizFactory.createQuiz failed");
       return false;

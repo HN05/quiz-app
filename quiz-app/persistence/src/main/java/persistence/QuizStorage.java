@@ -20,6 +20,7 @@ public class QuizStorage {
   private final Map<String, String> quizFileMap;
   private final File savePath;
 
+  /** QuizStorage constructor. */
   public QuizStorage(File savePath) {
     Objects.requireNonNull(savePath);
     if (!savePath.isDirectory()) {
@@ -42,24 +43,36 @@ public class QuizStorage {
     }
   }
 
+  /**
+   * Gets the name of all quizzes
+   *
+   * @return list of names of all quizzes
+   */
   public List<String> getQuizNameList() {
     return quizList.stream().map(q -> q.getName()).toList();
   }
 
+  /**
+   * Get the Quiz object by name
+   *
+   * @param name Name of quiz you want
+   * @return returns the Quiz object if exists or empty Optional if it doenst exist
+   */
   public Optional<Quiz> getQuiz(String name) {
     Objects.requireNonNull(name);
     return quizList.stream().filter(q -> q.getName().equals(name)).findFirst();
   }
 
   /**
-   * Saves a Quiz to a file, upserting if it already exists by name (overwrites file and updates in-memory list/map).
+   * Saves a Quiz to a file, upserting if it already exists by name (overwrites file and updates
+   * in-memory list/map).
    *
    * @param quiz the Quiz to save
    * @throws IOException if an I/O error occurs
    */
   public void save(Quiz quiz) throws IOException {
     Objects.requireNonNull(quiz);
-    
+
     String quizName = quiz.getName();
     String fileName = quizFileMap.get(quizName);
     File filePath;

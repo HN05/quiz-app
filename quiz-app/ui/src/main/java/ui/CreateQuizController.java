@@ -197,7 +197,7 @@ public class CreateQuizController implements Controller, Initializable {
 
   @FXML
   private void handleBack(ActionEvent event) {
-      Main.setPage(Main.Page.Home);
+    Main.setPage(Main.Page.Home);
   }
 
   // <Grok 4>
