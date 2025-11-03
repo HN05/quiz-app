@@ -1,12 +1,10 @@
 package ui;
 
 import core.Quiz;
-import java.io.IOException;
 import java.util.Optional;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import ui.util.QuizSession;
-import ui.util.RemoteQuizAccess;
 
 // <Grok 4>
 /**
@@ -31,8 +29,6 @@ public class HomeController implements Controller {
   // <\Grok 4>
   private final QuizSession session = QuizSession.getInstance();
 
-  private final RemoteQuizAccess remote = new RemoteQuizAccess();
-
   // <Grok 4>
   /**
    * Handles the event when the user clicks the load quiz button. Opens a file dialog to select a
@@ -41,19 +37,11 @@ public class HomeController implements Controller {
   // <\Grok 4>
   @FXML
   public void handleLoadQuiz() {
-    Optional<String> selectedQuizName =
-        FilePickerUtil.getQuizName(loadButton.getScene().getWindow());
-    if (selectedQuizName.isEmpty()) {
+    Optional<Quiz> selectedQuiz = QuizPickerUtil.getQuiz(loadButton.getScene().getWindow());
+    if (selectedQuiz.isEmpty()) {
       return;
     }
-    Quiz quiz;
-    try {
-      quiz = remote.getQuizRemote(selectedQuizName.get());
-    } catch (IOException e) {
-      // TODO: Error handling
-      return;
-    }
-    session.setQuiz(quiz);
+    session.setQuiz(selectedQuiz.get());
     Main.setPage(Main.Page.QuizPlayer);
   }
 

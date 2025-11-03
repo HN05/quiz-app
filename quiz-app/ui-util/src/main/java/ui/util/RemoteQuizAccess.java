@@ -46,7 +46,7 @@ public class RemoteQuizAccess {
     return quizNames;
   }
 
-  public Quiz getQuizRemote(String quizName) throws IOException {
+  public Quiz getRemoteQuiz(String quizName) throws IOException {
     Objects.requireNonNull(quizName);
 
     if (quizName.isEmpty()) {
@@ -66,7 +66,7 @@ public class RemoteQuizAccess {
     return quiz;
   }
 
-  public Optional<Integer> addQuizRemote(Quiz quiz) throws IOException {
+  public Optional<Integer> putRemoteQuiz(Quiz quiz) throws IOException {
     Objects.requireNonNull(quiz);
 
     URL url = getQuizUrl(quiz.getName());
@@ -77,7 +77,7 @@ public class RemoteQuizAccess {
     return closeConnection(connection);
   }
 
-  public Optional<Integer> deleteQuizRemote(String quizName) throws IOException {
+  public Optional<Integer> deleteRemoteQuiz(String quizName) throws IOException {
     Objects.requireNonNull(quizName);
 
     if (quizName.isEmpty()) {
