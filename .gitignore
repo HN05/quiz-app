@@ -1,6 +1,6 @@
 # ignore all quizzes except for test one
 quiz-archive/*
-!quiz-archive/test.json
+quiz-app/rest/quiz-archive/*
 
 # ignore jacoco folder
 quiz-app/jacoco
@@ -15,6 +15,7 @@ core/target/
 # pom-derived eclipse jdt files
 .project
 .classpath
+.factorypath
 org.eclipse.*.prefs
 
 # for mac users
