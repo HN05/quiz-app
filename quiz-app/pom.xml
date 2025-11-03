@@ -161,6 +161,15 @@
               </goals>
             </execution>
           </executions>
+          <configuration>
+            <argLine>
+              ${jacocoArgLine}
+            </argLine>
+            <skipTests>${skipTests}</skipTests>
+            <!-- from here
+            https://maven.apache.org/surefire/maven-surefire-plugin/examples/fork-options-and-parallel-execution.html -->
+            <forkCount>1C</forkCount>
+          </configuration>
         </plugin>
         <plugin>
           <groupId>org.openjfx</groupId>
