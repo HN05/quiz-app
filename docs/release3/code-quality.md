@@ -22,12 +22,6 @@ Running `mvn verify` triggers the automated checks:
 - `spotbugs-maven-plugin` runs with HTML output and a narrow suppression list in `config/spotbugs/exclude.xml`. Remaining warnings must be addressed or suppressed with a clear justification.
 Spotless does not run automatically; developers are responsible for running `mvn spotless:apply` (or `mvn spotless:check`) before opening a pull request.
 
-## Testing and Coverage
-- JUnit Jupiter is the default test framework across modules. Mockito is available for isolation, and TestFX supports UI regression tests.
-- Each module keeps tests beside its source (`src/test/java`). `mvn test` exercises all modules; `mvn verify` adds the quality checks above.
-- JaCoCo is attached during the test phase. Each module writes a report under `target/site/jacoco/`, and the `report-aggregate` module collects them into the shared `jacoco/` folder at the repository root.
-- We review coverage reports manually for critical flows. No automatic coverage threshold is enforced yet; missing areas are logged as tasks or follow-up issues.
-
 ## Error Handling and API Behaviour
 - Input is validated as close as possible to the point it enters the system. Domain constructors in `core` reject null or empty values.
 - The REST API exposes `/quizzes` without versioning. `QuizBackendController` returns `ResponseStatusException` for missing resources (404) and propagates storage errors as 400 or 500 level responses. There is currently no global `@RestControllerAdvice`; improvements such as consistent error envelopes must be implemented explicitly when needed.
