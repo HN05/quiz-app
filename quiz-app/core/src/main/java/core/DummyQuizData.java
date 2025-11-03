@@ -16,7 +16,7 @@ public class DummyQuizData {
 
   public static final String optionPrefix = "This is option ";
   public static final String questionText = "Dummy question ";
-  public static final String quizName = "Dummy quiz";
+  public static final String quizName = "Dummy quiz 13292831";
 
   /**
    * Creates a dummy array of options with texts: `optionPrefix` + pos.

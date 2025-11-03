@@ -135,12 +135,42 @@
         <artifactId>quiz-ui-util</artifactId>
         <version>${project.version}</version>
       </dependency>
+      <dependency>
+        <groupId>it1901</groupId>
+        <artifactId>quiz-integration-test</artifactId>
+        <version>${project.version}</version>
+      </dependency>
     </dependencies>
   </dependencyManagement>
 
   <build>
     <pluginManagement>
       <plugins>
+        <!-- fetched from here:
+        https://maven.apache.org/surefire/maven-failsafe-plugin/usage.html-->
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-failsafe-plugin</artifactId>
+          <version>3.5.4</version>
+          <executions>
+            <execution>
+              <id>integration-test</id>
+              <goals>
+                <goal>integration-test</goal>
+                <goal>verify</goal>
+              </goals>
+            </execution>
+          </executions>
+          <configuration>
+            <argLine>
+              ${jacocoArgLine}
+            </argLine>
+            <skipTests>${skipTests}</skipTests>
+            <!-- from here
+            https://maven.apache.org/surefire/maven-surefire-plugin/examples/fork-options-and-parallel-execution.html -->
+            <forkCount>1C</forkCount>
+          </configuration>
+        </plugin>
         <plugin>
           <groupId>org.openjfx</groupId>
           <artifactId>javafx-maven-plugin</artifactId>
@@ -268,6 +298,7 @@
     <module>rest</module>
     <module>ui-util</module>
     <module>ui</module>
+    <module>integration-test</module>
     <module>report-aggregate</module>
     <module>make-package</module>
   </modules>
