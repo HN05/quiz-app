@@ -23,7 +23,7 @@ Running `mvn verify` triggers the automated checks:
 Spotless does not run automatically; developers are responsible for running `mvn spotless:apply` (or `mvn spotless:check`) before opening a pull request.
 
 ## Testing and Coverage
-- Coverage policy: Minimum 80% line coverage per module at submission. This is a review gate; the Maven build does not enforce thresholds automatically. Attach the aggregated JaCoCo report in the PR and call out any intentional gaps with a follow‑up task.
+- Coverage policy: Minimum 80% line coverage per module at submission. This is a review gate; the Maven build does not enforce thresholds automatically.
 - Scope: Unit tests (JUnit Jupiter) across all modules; TestFX for JavaFX flows; integration tests in `persistence`. Tests live under `src/test/java` in each module.
 - Execution: Run `mvn verify` at `quiz-app/` to execute tests and generate reports. Aggregated coverage is written to `jacoco/index.html` at the repository root.
 - See `docs/release3/tests.md` for execution details, report locations, and manual regression steps.
@@ -35,8 +35,7 @@ Spotless does not run automatically; developers are responsible for running `mvn
 
 ## Workflow and CI
 - Before pushing code, contributors run `mvn spotless:apply` and `mvn verify` (or `python3 verify.py`) to ensure formatting, static analysis, and tests all pass.
-- Merge readiness: `mvn verify` green, JaCoCo line coverage ≥ 80% per module (review gate) and the aggregated coverage report (`jacoco/index.html`) is attached or referenced in the PR.
-- CI status: There is no active GitHub Actions workflow. Planned steps are documented in `.github/workflows/cicd.txt`.
+- Merge readiness: `mvn verify` green
 
 ## Logging and Observability
 - We rely on the default logging supplied by Spring Boot and JavaFX modules. Additional logging is added case by case to aid debugging, and sensitive information (passwords, tokens, personal data) must never be logged.
