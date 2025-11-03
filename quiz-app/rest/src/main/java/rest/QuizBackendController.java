@@ -45,7 +45,7 @@ public class QuizBackendController {
   /** Upsert quiz by name. Upsert means to either create or update if allready existing. */
   @PutMapping("/{quizName}")
   @ResponseStatus(HttpStatus.NO_CONTENT)
-  public void updateQuiz(@PathVariable("quizName") String quizName, @RequestBody Quiz quiz) {
+  public void saveQuiz(@PathVariable("quizName") String quizName, @RequestBody Quiz quiz) {
     quizService.saveQuiz(quiz);
   }
 

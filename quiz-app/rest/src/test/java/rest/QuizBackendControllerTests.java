@@ -1,0 +1,55 @@
+package rest;
+
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.web.server.ResponseStatusException;
+import core.DummyQuizData;
+import core.Quiz;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+;
+
+@SpringBootTest
+class QuizBackendControllerTests {
+
+  private static QuizBackendController c;
+  
+  @BeforeAll
+  static void setUp(){
+    c = new QuizBackendController(new QuizBackendService
+      (new QuizBackendConfiguration().quizStorage()));
+  }
+
+  @AfterEach
+  void end(){
+    try{
+      c.deleteQuiz("Dummy quiz");
+    }
+    catch(ResponseStatusException e){}
+  }
+
+  @Test
+  void listQuizzesTest() {
+    
+    Quiz dummyQuiz = DummyQuizData.getDummyQuiz();
+    c.saveQuiz(dummyQuiz.getName(), dummyQuiz);    
+    assertEquals("Dummy quiz", c.listQuizzes().get(0));
+  }
+
+  @Test
+  void getQuizSaveQuizTest(){
+    Quiz dummyQuiz = DummyQuizData.getDummyQuiz();
+    c.saveQuiz(dummyQuiz.getName(), dummyQuiz);
+    assertEquals(dummyQuiz, c.getQuiz("Dummy quiz"));
+  }
+
+  @Test
+  void deleteQuiz(){
+    Quiz dummyQuiz = DummyQuizData.getDummyQuiz();
+    c.saveQuiz(dummyQuiz.getName(), dummyQuiz);
+    c.deleteQuiz(dummyQuiz.getName());
+    assertThrows(ResponseStatusException.class,() -> c.getQuiz(dummyQuiz.getName()));
+  }
+}
