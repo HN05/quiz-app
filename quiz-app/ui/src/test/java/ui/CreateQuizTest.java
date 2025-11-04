@@ -19,7 +19,6 @@ class CreateQuizTest extends ApplicationTest {
 
   Button addQuestionButton;
   Button removeButton;
-  TextField quizNameField;
   ListView<String> questionsList;
   TextArea questionTextArea;
   TextField optionField1;
@@ -45,7 +44,6 @@ class CreateQuizTest extends ApplicationTest {
   private void initFields() {
     removeButton = lookup("#removeButton").query();
     addQuestionButton = lookup("#addQuestionButton").query();
-    quizNameField = lookup("#quizNameField").query();
     questionsList = lookup("#questionsList").query();
     questionTextArea = lookup("#questionTextArea").query();
     optionField1 = lookup("#option1Field").query();
@@ -80,13 +78,6 @@ class CreateQuizTest extends ApplicationTest {
 
   private void fillOptions() {
     fillOptions(new String[] {"1", "2", "3", "4"});
-  }
-
-  private void fillQuizName(String text) {
-    interact(
-        () -> {
-          quizNameField.setText(text);
-        });
   }
 
   private void fillQuestion(String text) {
@@ -195,18 +186,12 @@ class CreateQuizTest extends ApplicationTest {
     //
     // assertEquals(1, questionsList.getItems().size());
     //
-    // interact(
-    //     () -> {
-    //       quizNameField.clear();
-    //     });
-    //
     // // Leave empty
     // clickOn("#saveButton");
     // clickOn("#cancelButton");
     // // Verify still in create mode
     // assertInstanceOf(CreateQuizController.class, Main.getController());
     // // Set title
-    // fillQuizName("Test");
     //
     // // Click save
     // clickOn("#saveButton");

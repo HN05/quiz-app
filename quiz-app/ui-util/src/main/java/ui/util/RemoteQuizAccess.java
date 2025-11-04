@@ -13,6 +13,7 @@ import java.net.URISyntaxException;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 import tools.jackson.databind.ObjectMapper;
 
@@ -20,12 +21,12 @@ public class RemoteQuizAccess {
 
   private static final String quizEndpoint = "quizzes";
 
-  private final URI baseURI;
+  private final URI baseUri;
   private final ObjectMapper mapper = new ObjectMapper();
 
   public RemoteQuizAccess() {
     try {
-      this.baseURI = new URI("http://localhost:8080/");
+      this.baseUri = new URI("http://localhost:8080/");
     } catch (URISyntaxException e) {
       throw new IllegalStateException("Error in config for base url");
     }
@@ -45,7 +46,13 @@ public class RemoteQuizAccess {
     return quizNames;
   }
 
-  public Quiz getQuizRemote(String quizName) throws IOException {
+  public Quiz getRemoteQuiz(String quizName) throws IOException {
+    Objects.requireNonNull(quizName);
+
+    if (quizName.isEmpty()) {
+      throw new IllegalArgumentException("Quiz name can't be empyt in request");
+    }
+
     URL url = getQuizUrl(quizName);
     HttpURLConnection connection = openConnection(url, "GET");
 
@@ -59,7 +66,9 @@ public class RemoteQuizAccess {
     return quiz;
   }
 
-  public Optional<Integer> addQuizRemote(Quiz quiz) throws IOException {
+  public Optional<Integer> putRemoteQuiz(Quiz quiz) throws IOException {
+    Objects.requireNonNull(quiz);
+
     URL url = getQuizUrl(quiz.getName());
     HttpURLConnection connection = openConnection(url, "PUT");
 
@@ -68,7 +77,13 @@ public class RemoteQuizAccess {
     return closeConnection(connection);
   }
 
-  public Optional<Integer> deleteQuizRemote(String quizName) throws IOException {
+  public Optional<Integer> deleteRemoteQuiz(String quizName) throws IOException {
+    Objects.requireNonNull(quizName);
+
+    if (quizName.isEmpty()) {
+      throw new IllegalArgumentException("Quiz name can't be empyt in request");
+    }
+
     URL url = getQuizUrl(quizName);
 
     HttpURLConnection connection = openConnection(url, "DELETE");
@@ -78,21 +93,19 @@ public class RemoteQuizAccess {
 
   private URL getQuizzesUrl() {
     try {
-      return baseURI.resolve(quizEndpoint).toURL();
+      return baseUri.resolve(quizEndpoint).toURL();
     } catch (MalformedURLException e) {
       throw new IllegalStateException("Error in config for quizzes endpoint");
     }
   }
 
   private URL getQuizUrl(String name) {
-    String path = baseURI.getPath() + quizEndpoint + "/" + name;
+    String path = baseUri.getPath() + quizEndpoint + "/" + name;
     try {
-      URI encoded = new URI(baseURI.getScheme(), baseURI.getAuthority(), path, null, null);
+      URI encoded = new URI(baseUri.getScheme(), baseUri.getAuthority(), path, null, null);
       return encoded.toURL();
-    } catch (MalformedURLException e) {
-      throw new IllegalStateException("Failed to construct valid quiz url");
-    } catch (URISyntaxException e) {
-      throw new IllegalStateException("Failed to construct valid quiz url");
+    } catch (MalformedURLException | URISyntaxException e) {
+      throw new IllegalStateException("Could not generate an url for: " + name);
     }
   }
 

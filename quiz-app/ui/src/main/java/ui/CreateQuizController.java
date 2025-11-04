@@ -2,11 +2,8 @@
 
 package ui;
 
-import core.Quiz;
-import java.io.IOException;
 import java.net.URL;
 import java.util.Arrays;
-import java.util.Optional;
 import java.util.ResourceBundle;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -19,7 +16,6 @@ import javafx.scene.control.RadioButton;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import ui.util.QuizFactory;
-import ui.util.RemoteQuizAccess;
 
 /**
  * Controller for the CreateQuiz.fxml view, responsible for handling user interactions during quiz
@@ -55,7 +51,6 @@ public class CreateQuizController implements Controller, Initializable {
 
   private CreateQuizViewHelper viewHelper;
   private QuizFactory factory;
-  private RemoteQuizAccess remote;
 
   /**
    * Initializes the controller after FXML injection. Sets default values, configures the view
@@ -68,7 +63,6 @@ public class CreateQuizController implements Controller, Initializable {
   // <\Grok 4>
   @Override
   public void initialize(URL location, ResourceBundle resources) {
-    quizNameField.setText("Untitled Quiz");
     removeButton.setVisible(false);
 
     var options = Arrays.asList(option1Field, option2Field, option3Field, option4Field);
@@ -76,7 +70,6 @@ public class CreateQuizController implements Controller, Initializable {
 
     viewHelper = new CreateQuizViewHelper(options, radioButtons, removeButton, addQuestionButton);
     factory = new QuizFactory();
-    remote = new RemoteQuizAccess();
     var selection = questionsList.getSelectionModel();
     selection
         .selectedItemProperty()
@@ -184,39 +177,21 @@ public class CreateQuizController implements Controller, Initializable {
    * Handles the "Save Quiz" button click. Validates the quiz name and ensures at least one question
    * exists, then prompts for a file location and saves the quiz as JSON using {@link
    * FileQuizStorage}. Shows success or error alerts accordingly.
-   *
-   * @throws IOException if saving fails (e.g., file write error)
    */
   // <\Grok 4>
   @FXML
   public void handleSaveQuiz() {
 
-    String name = quizNameField.getText().trim();
-    if (name.isEmpty()) {
-      name = "Untitled Quiz";
-    }
-    Optional<Quiz> quiz = factory.createQuiz(name);
-    if (quiz.isEmpty()) {
-      viewHelper.showAlert(Alert.AlertType.ERROR, "Error", "No questions added.");
+    boolean result = QuizPickerUtil.createQuiz(saveButton.getScene().getWindow(), factory);
+    if (!result) {
+      viewHelper.showAlert(Alert.AlertType.ERROR, "Error", "Failed to create quiz");
       return;
     }
 
-    try {
-      Optional<Integer> status = remote.addQuizRemote(quiz.get());
-      if (status.isPresent()) {
-        throw new IOException("Failed with status: " + status);
-      }
-    } catch (IOException e) {
-      viewHelper.showAlert(
-          Alert.AlertType.ERROR, "Error", "Failed to save quiz: " + e.getMessage());
-      e.printStackTrace();
-      return;
-    }
     viewHelper.showAlert(Alert.AlertType.INFORMATION, "Success", "Quiz saved successfully!");
     handleBack();
   }
 
-  /** Handles back button, goes back to home page. */
   @FXML
   public void handleBack() {
     Main.setPage(Main.Page.Home);
@@ -240,8 +215,6 @@ public class CreateQuizController implements Controller, Initializable {
    * Updates the questions list view by clearing it and repopulating with current questions from the
    * factory.
    */
-  // <\Grok 4>
-  // <Grok 4>
   private void updateListView() {
     questionsList.getItems().clear();
     // <\Grok 4>
