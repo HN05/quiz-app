@@ -2,6 +2,7 @@ package rest;
 
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.web.server.ResponseStatusException;
@@ -34,6 +35,7 @@ class QuizBackendControllerTests {
   }
 
   @Test
+  @DisplayName("listQuizzesTest")
   void listQuizzesTest() {
     
     Quiz dummyQuiz = DummyQuizData.getDummyQuiz();
@@ -43,6 +45,7 @@ class QuizBackendControllerTests {
   }
 
   @Test
+  @DisplayName("getQuizSaveQuizTest")
   void getQuizSaveQuizTest(){
     Quiz dummyQuiz = DummyQuizData.getDummyQuiz();
     c.saveQuiz(dummyQuiz.getName(), dummyQuiz);
@@ -50,6 +53,7 @@ class QuizBackendControllerTests {
   }
 
   @Test
+  @DisplayName("deleteQuizTest")
   void deleteQuiz(){
     Quiz dummyQuiz = DummyQuizData.getDummyQuiz();
     c.saveQuiz(dummyQuiz.getName(), dummyQuiz);
