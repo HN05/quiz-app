@@ -27,7 +27,6 @@ class QuizBackendControllerTests {
   }
 
   void end(String nameToDelete){
-  void end(String nameToDelete){
     try{
       c.deleteQuiz(nameToDelete);
       c.deleteQuiz(nameToDelete);
