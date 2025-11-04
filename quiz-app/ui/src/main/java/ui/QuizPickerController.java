@@ -222,10 +222,7 @@ public class QuizPickerController implements Initializable {
         return;
       }
       setQuizName(Optional.of(name));
-    }
-
-    // if get quiz mode
-    else {
+    } else { // if get quiz mode
       String name = quizList.getSelectionModel().getSelectedItem();
       if (name == null) {
         showAlert(AlertType.ERROR, "Error", "No file selected.");
