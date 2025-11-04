@@ -189,7 +189,7 @@ public class CreateQuizController implements Controller, Initializable {
     }
 
     viewHelper.showAlert(Alert.AlertType.INFORMATION, "Success", "Quiz saved successfully!");
-    handleBack(null);
+    handleBack();
   }
 
   @FXML
