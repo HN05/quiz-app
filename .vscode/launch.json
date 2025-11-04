@@ -6,12 +6,6 @@
   "configurations": [
     {
       "type": "java",
-      "name": "Current File",
-      "request": "launch",
-      "mainClass": "${file}"
-    },
-    {
-      "type": "java",
       "name": "Launch quiz-app",
       "request": "launch",
       "mainClass": "quiz.ui/ui.Main",

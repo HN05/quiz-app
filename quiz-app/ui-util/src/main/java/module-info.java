@@ -3,4 +3,5 @@ module quiz.ui.util {
 
   requires quiz.core;
   requires static com.github.spotbugs.annotations;
+  requires tools.jackson.databind;
 }

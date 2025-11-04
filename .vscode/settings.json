@@ -27,6 +27,11 @@
 	"conventionalCommits.gitmoji": true,
 	"conventionalCommits.promptFooter": true,
 	"conventionalCommits.promptBody": true,
-	"conventionalCommits.scopes": ["core", "persistence", "ui"]
+	"conventionalCommits.scopes": [
+		"core",
+		"persistence",
+		"ui",
+		"rest"
+	]
 }
 

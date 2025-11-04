@@ -1,12 +1,9 @@
 package ui;
 
 import core.Quiz;
-import java.io.File;
-import java.io.IOException;
 import java.util.Optional;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
-import persistence.FileQuizStorage;
 import ui.util.QuizSession;
 
 // <Grok 4>
@@ -40,21 +37,11 @@ public class HomeController implements Controller {
   // <\Grok 4>
   @FXML
   public void handleLoadQuiz() {
-    Optional<File> selectedFile = FilePickerUtil.getQuizFile(loadButton.getScene().getWindow());
-    if (selectedFile.isEmpty()) {
+    Optional<Quiz> selectedQuiz = QuizPickerUtil.getQuiz(loadButton.getScene().getWindow());
+    if (selectedQuiz.isEmpty()) {
       return;
     }
-
-    String filePath = selectedFile.get().getPath();
-    FileQuizStorage storage = new FileQuizStorage();
-    Quiz quiz;
-    try {
-      quiz = storage.load(filePath);
-    } catch (IOException e) {
-      throw new RuntimeException("Failed to load quiz from file: " + filePath, e);
-    }
-    session.setQuiz(quiz);
-
+    session.setQuiz(selectedQuiz.get());
     Main.setPage(Main.Page.QuizPlayer);
   }
 

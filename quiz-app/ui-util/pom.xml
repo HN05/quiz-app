@@ -16,6 +16,10 @@
       <groupId>it1901</groupId>
       <artifactId>quiz-core</artifactId>
     </dependency>
+    <dependency>
+      <groupId>tools.jackson.core</groupId>
+      <artifactId>jackson-databind</artifactId>
+    </dependency>
     <!-- For supressing spotbugs errors -->
     <dependency>
       <groupId>com.github.spotbugs</groupId>
