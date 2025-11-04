@@ -27,7 +27,9 @@ class QuizBackendControllerTests {
   }
 
   void end(String nameToDelete){
+  void end(String nameToDelete){
     try{
+      c.deleteQuiz(nameToDelete);
       c.deleteQuiz(nameToDelete);
     }
     catch(ResponseStatusException e){}
@@ -40,7 +42,7 @@ class QuizBackendControllerTests {
     Quiz dummyQuiz = DummyQuizData.getDummyQuiz();
     c.saveQuiz(dummyQuiz.getName(), dummyQuiz);   
      
-    assertTrue(c.listQuizzes().stream().anyMatch( x -> x.equals("Dummy quiz")));
+    assertTrue(c.listQuizzes().stream().anyMatch( x -> x.equals(dummyQuiz.getName())));
     end(dummyQuiz.getName());
   }
 
@@ -49,7 +51,7 @@ class QuizBackendControllerTests {
   void getQuizSaveQuizTest(){
     Quiz dummyQuiz = DummyQuizData.getDummyQuiz();
     c.saveQuiz(dummyQuiz.getName(), dummyQuiz);
-    assertEquals(dummyQuiz, c.getQuiz("Dummy quiz"));
+    assertEquals(dummyQuiz, c.getQuiz(dummyQuiz.getName()));
     end(dummyQuiz.getName());
   }
 
