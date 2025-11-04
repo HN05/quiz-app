@@ -17,8 +17,8 @@ public class QuizBackendConfiguration {
   @Bean
   public QuizStorage quizStorage() {
     AppDirs appDirs = AppDirsFactory.getInstance();
-    String app_dir = appDirs.getUserDataDir(APP_NAME, null, null);
-    File dir = new File(app_dir + "/" + SAVE_DIR);
+    String appDir = appDirs.getUserDataDir(APP_NAME, null, null);
+    File dir = new File(appDir + "/" + SAVE_DIR);
     if (!dir.exists()) {
       boolean success = dir.mkdirs();
       if (!success) {
