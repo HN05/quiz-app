@@ -20,6 +20,10 @@ public class QuizStorage {
   private final Map<String, String> quizFileMap;
   private final File savePath;
 
+  /**
+   * Class for loading and saving Quiz objects to/from JSON files.
+   * @param savePath
+   */
   public QuizStorage(File savePath) {
     Objects.requireNonNull(savePath);
     if (!savePath.isDirectory()) {
@@ -42,10 +46,19 @@ public class QuizStorage {
     }
   }
 
+  /**
+   * Returns a list of the json filenames in the save dir.
+   * @return {@link List}&lt;{@link String}&gt;
+   */
   public List<String> getQuizNameList() {
     return quizList.stream().map(q -> q.getName()).toList();
   }
 
+  /**
+   * Gets a specific quiz by name.
+   * @param name
+   * @return
+   */
   public Optional<Quiz> getQuiz(String name) {
     Objects.requireNonNull(name);
     return quizList.stream().filter(q -> q.getName().equals(name)).findFirst();
@@ -78,7 +91,9 @@ public class QuizStorage {
     quizFileMap.put(quiz.getName(), filePath.getName());
   }
 
-  /** Delete quiz file. */
+  /** 
+   * Delete quiz file. 
+   */
   public void delete(String name) throws IOException {
     Optional<Quiz> quiz = getQuiz(name);
     if (quiz.isEmpty()) {
