@@ -193,7 +193,7 @@ public class CreateQuizController implements Controller, Initializable {
   }
 
   @FXML
-  public void handleBack(ActionEvent event) {
+  public void handleBack() {
     Main.setPage(Main.Page.Home);
   }
 
