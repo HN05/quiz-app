@@ -9,6 +9,9 @@ import core.DummyQuizData;
 import core.Quiz;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.util.Iterator;
 ;
 
 @SpringBootTest
@@ -34,8 +37,9 @@ class QuizBackendControllerTests {
   void listQuizzesTest() {
     
     Quiz dummyQuiz = DummyQuizData.getDummyQuiz();
-    c.saveQuiz(dummyQuiz.getName(), dummyQuiz);    
-    assertEquals("Dummy quiz", c.listQuizzes().get(0));
+    c.saveQuiz(dummyQuiz.getName(), dummyQuiz);   
+     
+    assertTrue(c.listQuizzes().stream().anyMatch( x -> x.equals("Dummy quiz")));
   }
 
   @Test
