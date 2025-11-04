@@ -29,6 +29,7 @@ class QuizBackendControllerTests {
       c.deleteQuiz(nameToDelete);
       c.deleteQuiz(nameToDelete);
     } catch (ResponseStatusException e) {
+      return;
     }
   }
 
