@@ -7,6 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import core.DummyQuizData;
 import core.Quiz;
 import java.io.File;
+import java.io.FileWriter;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.util.List;
@@ -120,5 +121,52 @@ class QuizStorageTest {
     String randString = UUID.randomUUID().toString();
     assertTrue(storage.getQuiz(randString).isEmpty());
     assertThrows(IOException.class, () -> storage.delete(randString));
+  }
+
+  @Test
+  @DisplayName("Test protected load method")
+  void testLoadMethod() throws IOException {
+    File notExist = new File(UUID.randomUUID().toString() + ".json");
+    assertTrue(storage.load(notExist).isEmpty());
+
+    File directory = tempDir.toFile();
+    assertTrue(storage.load(directory).isEmpty());
+
+    File hidden = new File(directory, ".hidden.json");
+    hidden.createNewFile();
+    assertTrue(storage.load(hidden).isEmpty());
+
+    File notJson = new File(directory, "file.jso");
+    notJson.createNewFile();
+    assertTrue(storage.load(notJson).isEmpty());
+
+    File incorrectJson = new File(directory, "incorrect.json");
+    incorrectJson.createNewFile();
+    try (FileWriter writer = new FileWriter(incorrectJson)) {
+      // <Chatgpt-4>
+      writer.write("{\"key\": \"value\"}");
+      // </Chatgpt-4>
+    }
+    assertTrue(storage.load(incorrectJson).isEmpty());
+  }
+
+  @Test
+  @DisplayName("Test initing from existing data")
+  void testInitData() throws IOException {
+    Quiz dummyQuiz1 = DummyQuizData.getDummyQuiz();
+    Quiz dummyQuiz2 = DummyQuizData.getDummyQuiz();
+
+    storage.save(dummyQuiz1);
+    storage.save(dummyQuiz2);
+
+    QuizStorage newStorage = new QuizStorage(tempDir.toFile());
+
+    Quiz loadQuiz1 = newStorage.getQuiz(dummyQuiz1.getName()).get();
+    assertEquals(dummyQuiz1.getName(), loadQuiz1.getName());
+    assertEquals(dummyQuiz1.getQuestions(), loadQuiz1.getQuestions());
+
+    Quiz loadQuiz2 = newStorage.getQuiz(dummyQuiz2.getName()).get();
+    assertEquals(dummyQuiz2.getName(), loadQuiz2.getName());
+    assertEquals(dummyQuiz2.getQuestions(), loadQuiz2.getQuestions());
   }
 }
