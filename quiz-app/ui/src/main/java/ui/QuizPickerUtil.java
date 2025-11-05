@@ -61,19 +61,18 @@ public class QuizPickerUtil {
   }
 
   // <\Grok 4>
+  /**
+   * Will open a quiz picker dialog and when you sellect a quiz and enter ok it will fetch that quiz
+   * and return it.
+   */
   public static Optional<Quiz> getQuiz(Window window) {
     if (window == null) {
       throw new IllegalArgumentException("window is NULL");
     }
 
-    try {
-      QuizPickerController controller = showCustomPicker(window, false, "Load Quiz");
-      Optional<Quiz> quiz = controller.getRemoteQuiz();
-      return quiz;
-    } catch (IOException e) {
-      e.printStackTrace();
-      return Optional.empty();
-    }
+    QuizPickerController controller = showCustomPicker(window, false, "Load Quiz");
+    Optional<Quiz> quiz = controller.getRemoteQuiz();
+    return quiz;
   }
 
   /**
@@ -104,5 +103,25 @@ public class QuizPickerUtil {
     }
 
     return controller.addRemoteQuiz(quiz.get());
+  }
+
+  /**
+   * Opens Quiz Picker dialog and after you have sellected a quiz and pressed OK it will deleted the
+   * quiz
+   */
+  public static boolean deleteQuiz(Window window) {
+    if (window == null) {
+      throw new IllegalArgumentException("window is NULL");
+    }
+
+    QuizPickerController controller = showCustomPicker(window, false, "Delete Quiz");
+    Optional<String> quizName = controller.getQuizName();
+    if (quizName.isEmpty()) {
+      System.out.println("No quiz selected in Quiz Picker popup");
+      return false;
+    } else {
+      boolean status = controller.deleteRemoteQuiz();
+      return status;
+    }
   }
 }

@@ -96,12 +96,16 @@ public class QuizPickerController implements Initializable {
 
   // </Grok 4>
   /** Gets the quiz object from the server. */
-  public Optional<Quiz> getRemoteQuiz() throws IOException {
+  public Optional<Quiz> getRemoteQuiz() {
     if (quizName.isPresent()) {
-      return Optional.ofNullable(remote.getRemoteQuiz(quizName.get()));
-    } else {
-      return Optional.empty();
+      try {
+        Optional<Quiz> optionalQuiz = Optional.ofNullable(remote.getRemoteQuiz(quizName.get()));
+        return optionalQuiz;
+      } catch (IOException e) {
+        showAlert(AlertType.ERROR, "RemoteQuizAccess.getRemoteQuiz Failed", "Unknown error");
+      }
     }
+    return Optional.empty();
   }
 
   /**
@@ -113,7 +117,7 @@ public class QuizPickerController implements Initializable {
   public boolean addRemoteQuiz(Quiz quiz) {
     Objects.requireNonNull(quiz);
 
-    // if quizName is present it means the quizName is successfullt set
+    // if quizName is present it means it will be overwritten by this new quiz
     List<String> existingNames;
     try {
       existingNames = remote.getQuizNamesRemote();
@@ -145,7 +149,31 @@ public class QuizPickerController implements Initializable {
     if (status.isPresent()) {
       showAlert(Alert.AlertType.ERROR, "Error", "Failed to create quiz: " + status.get());
     }
+    showAlert(AlertType.INFORMATION, "Create Quiz Status", "Success! Quiz created");
     return status.isEmpty();
+  }
+
+  public boolean deleteRemoteQuiz() {
+    if (this.quizName.isEmpty()) {
+      throw new IllegalStateException(
+          "QuizPickerController.quizName is empty when calling QuizPickerController.deleteRemoteQuiz");
+    }
+
+    Optional<Integer> status = Optional.empty();
+    try {
+      remote.deleteRemoteQuiz(quizName.get());
+    } catch (IOException e) {
+      return false;
+    }
+    if (status.isPresent()) {
+      showAlert(
+          AlertType.WARNING,
+          "QuizPickerController.deleteRemoteQuiz Failed",
+          "Failed to delete quiz with HTTP kode: " + status.get());
+      return false;
+    }
+    showAlert(AlertType.INFORMATION, "Delete Quiz Status", "Success! Quiz deleted");
+    return true;
   }
 
   // <Grok 4>
@@ -160,7 +188,6 @@ public class QuizPickerController implements Initializable {
     titleLabel.setText(isSaveMode ? "Save Quiz" : "Load Quiz");
     loadVbox.setVisible(true); // Always show list (for selection in load, browsing in save)
     saveVbox.setVisible(isSaveMode); // Text field only in save mode
-    selectButton.setText(isSaveMode ? "Save" : "Open");
     if (isSaveMode) {
       quizNameField.setText(""); // Start empty; selection will prefill
     }

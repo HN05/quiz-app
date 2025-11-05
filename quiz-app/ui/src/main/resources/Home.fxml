@@ -23,6 +23,8 @@
                  styleClass="answer-button" />
          <Button fx:id="createButton" text="Create Quiz" onAction="#handleCreateQuiz"
                  styleClass="answer-button" />
+         <Button fx:id="deleteButton" text="Delete Quiz" onAction="#handleDeleteQuiz"
+                 styleClass="answer-button" />
       </VBox>
    </children>
 </AnchorPane>
