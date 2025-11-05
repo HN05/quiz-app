@@ -30,8 +30,10 @@ Content-Type: `application/json`
 ```
 
 **Possible Status Codes**
-- `200 OK` – Successfully retrieved quiz list  
-- `500 Internal Server Error` – Server error retrieving list  
+- `200 OK` – Successfully retrieved list of quizzes  
+- `500 Internal Server Error` – Server error retrieving quiz list 
+
+<br>
 
 **Example Request (curl)**
 ```bash
@@ -58,7 +60,6 @@ Content-type: application/json
 **Example Respons**
 ```json
 {
-  "name": "GeneralKnowledgeQuiz",
   "questions": [
     {
       "questionText": "What is the capital of France?",
@@ -78,14 +79,16 @@ Content-type: application/json
         {"text": "Jupiter", "id": "f6789012-3456-7890-ab12-cd34ef567890"}
       ]
     }
-  ]
+  ], "name": "GeneralKnowledgeQuiz"
 }
 ```
 
 **Possible Status Codes**
-- `200 OK` – Quiz retrieved successfully
-- `404 Not Found` – Quiz not found on server
-- `500 Internal Server Error` – Unexpected server error 
+- `200 OK` – Quiz retrieved successfully  
+- `404 Not Found` – Quiz not found on server  
+- `500 Internal Server Error` – Unexpected server error   
+
+<br>
 
 **Example Request**
 ```Bash
@@ -115,13 +118,14 @@ Content-Type: `application/json; charset=UTF-8`
 - `400 Bad Request` – Invalid quiz data or failed to save  
 - `500 Internal Server Error` – Unexpected server error  
 
+<br>
+
 **Example Request (curl)**
 ```bash
 ```bash
 curl -X PUT http://localhost:8080/quizzes/ScienceAndHistoryQuiz \
   -H "Content-Type: application/json" \
   -d '{
-        "name": "ScienceAndHistoryQuiz",
         "questions": [
           {
             "questionText": "What is the chemical symbol for water?",
@@ -141,7 +145,7 @@ curl -X PUT http://localhost:8080/quizzes/ScienceAndHistoryQuiz \
               {"text": "Abraham Lincoln", "id": "6666fff6-aaaa-7777-bbbb-8888cccc9999"}
             ]
           }
-        ]
+        ], "name": "ScienceAndHistoryQuiz"
       }'
 ```
 
@@ -162,12 +166,14 @@ Deletes a quiz from the server using its name.
 **Returns:**  
 No content in the response body.
 
-### Possible Status Codes
+**Possible Status Codes**
 - `204 No Content` – Quiz successfully deleted  
 - `404 Not Found` – Quiz does not exist  
-- `500 Internal Server Error` – Could not delete quiz  
+- `500 Internal Server Error` – Unexpected server error
 
-### Example Request (curl)
+<br>
+
+**Example Request (curl)**
 ```bash
 curl -X DELETE http://localhost:8080/quizzes/HistoryQuiz
 ```
