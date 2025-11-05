@@ -68,7 +68,7 @@ public class QuizPickerUtil {
     if (window == null) {
       throw new IllegalArgumentException("window is NULL");
     }
-    
+
     QuizPickerController controller = showCustomPicker(window, false, "Load Quiz");
     Optional<Quiz> quiz = controller.getRemoteQuiz();
     return quiz;
@@ -113,7 +113,13 @@ public class QuizPickerUtil {
     }
 
     QuizPickerController controller = showCustomPicker(window, false, "Delete Quiz");
-    boolean status = controller.deleteRemoteQuiz();
-    return status;
+    Optional<String> quizName = controller.getQuizName();
+    if (quizName.isEmpty()) {
+      System.out.println("quiz to delete was not sellected in Quiz Picker poppup");
+      return false;
+    } else {
+      boolean status = controller.deleteRemoteQuiz();
+      return status;
+    }
   }
 }
