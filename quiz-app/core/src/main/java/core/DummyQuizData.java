@@ -77,7 +77,7 @@ public class DummyQuizData {
   }
 
   /**
-   * Creates a dummy quiz with 1-20 questions with `quizName` as name.
+   * Creates a dummy quiz with 1-20 questions with random name.
    *
    * @return a Quiz
    */

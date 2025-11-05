@@ -148,4 +148,24 @@ class QuizStorageTest {
       // </Chatgpt-4>
     }
   }
+
+  @Test
+  @DisplayName("Test initing from existing data")
+  void testInitData() throws IOException {
+    Quiz dummyQuiz1 = DummyQuizData.getDummyQuiz();
+    Quiz dummyQuiz2 = DummyQuizData.getDummyQuiz();
+
+    storage.save(dummyQuiz1);
+    storage.save(dummyQuiz2);
+
+    QuizStorage newStorage = new QuizStorage(tempDir.toFile());
+
+    Quiz loadQuiz1 = newStorage.getQuiz(dummyQuiz1.getName()).get();
+    assertEquals(dummyQuiz1.getName(), loadQuiz1.getName());
+    assertEquals(dummyQuiz1.getQuestions(), loadQuiz1.getQuestions());
+
+    Quiz loadQuiz2 = newStorage.getQuiz(dummyQuiz2.getName()).get();
+    assertEquals(dummyQuiz2.getName(), loadQuiz2.getName());
+    assertEquals(dummyQuiz2.getQuestions(), loadQuiz2.getQuestions());
+  }
 }
