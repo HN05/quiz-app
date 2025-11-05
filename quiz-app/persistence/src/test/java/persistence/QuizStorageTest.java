@@ -7,6 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import core.DummyQuizData;
 import core.Quiz;
 import java.io.File;
+import java.io.FileWriter;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.util.List;
@@ -120,5 +121,27 @@ class QuizStorageTest {
     String randString = UUID.randomUUID().toString();
     assertTrue(storage.getQuiz(randString).isEmpty());
     assertThrows(IOException.class, () -> storage.delete(randString));
+  }
+
+  @Test
+  @DisplayName("Test protected load method")
+  void testLoadMethod() throws IOException {
+    File notExist = new File(UUID.randomUUID().toString() + ".json");
+    assertTrue(storage.load(notExist).isEmpty());
+
+    File directory = tempDir.toFile();
+    assertTrue(storage.load(directory).isEmpty());
+
+    File hidden = new File(directory.toString() + ".hidden.json");
+    hidden.createNewFile();
+    assertTrue(storage.load(hidden).isEmpty());
+
+    File notJson = new File(directory.toString() + "file.jso");
+    notJson.createNewFile();
+    assertTrue(storage.load(notJson).isEmpty());
+
+    File incorrectJson = new File(directory.toString() + "incorrect.json");
+    incorrectJson.createNewFile();
+    try (FileWriter writer = new FileWriter(incorrectJson)) {}
   }
 }
