@@ -127,8 +127,6 @@ public class QuizStorage {
     try {
       return Optional.of(mapper.readValue(file, Quiz.class));
     } catch (JacksonException e) {
-      System.out.println("Could not fetch file " + file.getName());
-      e.printStackTrace();
       return Optional.empty();
     }
   }
