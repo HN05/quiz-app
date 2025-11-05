@@ -61,6 +61,9 @@ public class QuizPickerUtil {
   }
 
   // <\Grok 4>
+  /**
+   * Will open a quiz picker dialog and when you sellect a quiz and enter ok it will fetch that quiz and return it.
+   */
   public static Optional<Quiz> getQuiz(Window window) {
     if (window == null) {
       throw new IllegalArgumentException("window is NULL");
@@ -104,5 +107,23 @@ public class QuizPickerUtil {
     }
 
     return controller.addRemoteQuiz(quiz.get());
+  }
+
+  /**
+   * 
+   */
+  public static boolean deleteQuiz(Window window) {
+    if (window == null) {
+      throw new IllegalArgumentException("window is NULL");
+    }
+
+    try {
+      QuizPickerController controller = showCustomPicker(window, false, "Delete Quiz");
+      boolean status = controller.deleteRemoteQuiz();
+      return status;
+    } catch (IOException e) {
+      e.printStackTrace();
+      return false;
+    }
   }
 }

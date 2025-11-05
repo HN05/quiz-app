@@ -55,4 +55,13 @@ public class HomeController implements Controller {
   public void handleCreateQuiz() {
     Main.setPage(Main.Page.CreateQuiz);
   }
+
+  @FXML
+  public void handleDeleteQuiz() {
+    boolean status = QuizPickerUtil.deleteQuiz(loadButton.getScene().getWindow());
+    if (!status) {
+      System.err.println("QuizPickerUtil.deleteQuiz failed to delete quiz");
+      return;
+    }
+  }
 }

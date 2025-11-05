@@ -113,7 +113,7 @@ public class QuizPickerController implements Initializable {
   public boolean addRemoteQuiz(Quiz quiz) {
     Objects.requireNonNull(quiz);
 
-    // if quizName is present it means the quizName is successfullt set
+    // if quizName is present it means it will be overwritten by this new quiz
     List<String> existingNames;
     try {
       existingNames = remote.getQuizNamesRemote();
@@ -145,7 +145,27 @@ public class QuizPickerController implements Initializable {
     if (status.isPresent()) {
       showAlert(Alert.AlertType.ERROR, "Error", "Failed to create quiz: " + status.get());
     }
+    showAlert(AlertType.INFORMATION, "Create Quiz Status", "Success! Quiz created");
     return status.isEmpty();
+  }
+
+  public boolean deleteRemoteQuiz() throws IOException {
+    if (this.quizName.isEmpty()) {
+      throw new IllegalStateException("QuizPickerController.quizName is empty when calling QuizPickerController.deleteRemoteQuiz");
+    }
+
+    Optional<Integer> status = java.util.Optional.empty();
+    try {
+      remote.deleteRemoteQuiz(quizName.get());
+    } catch (IOException e) {
+      return false;
+    }
+    if (status.isPresent()) {
+      showAlert(AlertType.WARNING, "QuizPickerController.deleteRemoteQuiz Failed", "Failed to delete quiz with HTTP kode: " + status.get());
+      return false;
+    }
+    showAlert(AlertType.INFORMATION, "Delete Quiz Status", "Success! Quiz deleted");
+    return true;
   }
 
   // <Grok 4>
