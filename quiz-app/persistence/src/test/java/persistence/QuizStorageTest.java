@@ -142,6 +142,10 @@ class QuizStorageTest {
 
     File incorrectJson = new File(directory.toString() + "incorrect.json");
     incorrectJson.createNewFile();
-    try (FileWriter writer = new FileWriter(incorrectJson)) {}
+    try (FileWriter writer = new FileWriter(incorrectJson)) {
+      // <Chatgpt-4>
+      writer.write("{\"key\": \"value\"}");
+      // </Chatgpt-4>
+    }
   }
 }
