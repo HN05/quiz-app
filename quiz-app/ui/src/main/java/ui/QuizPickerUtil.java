@@ -68,15 +68,10 @@ public class QuizPickerUtil {
     if (window == null) {
       throw new IllegalArgumentException("window is NULL");
     }
-
-    try {
-      QuizPickerController controller = showCustomPicker(window, false, "Load Quiz");
-      Optional<Quiz> quiz = controller.getRemoteQuiz();
-      return quiz;
-    } catch (IOException e) {
-      e.printStackTrace();
-      return Optional.empty();
-    }
+    
+    QuizPickerController controller = showCustomPicker(window, false, "Load Quiz");
+    Optional<Quiz> quiz = controller.getRemoteQuiz();
+    return quiz;
   }
 
   /**
@@ -110,20 +105,15 @@ public class QuizPickerUtil {
   }
 
   /**
-   * 
+   * Opens Quiz Picker dialog and after you have sellected a quiz and pressed OK it will deleted the quiz
    */
   public static boolean deleteQuiz(Window window) {
     if (window == null) {
       throw new IllegalArgumentException("window is NULL");
     }
 
-    try {
-      QuizPickerController controller = showCustomPicker(window, false, "Delete Quiz");
-      boolean status = controller.deleteRemoteQuiz();
-      return status;
-    } catch (IOException e) {
-      e.printStackTrace();
-      return false;
-    }
+    QuizPickerController controller = showCustomPicker(window, false, "Delete Quiz");
+    boolean status = controller.deleteRemoteQuiz();
+    return status;
   }
 }

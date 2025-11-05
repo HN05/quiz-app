@@ -96,12 +96,16 @@ public class QuizPickerController implements Initializable {
 
   // </Grok 4>
   /** Gets the quiz object from the server. */
-  public Optional<Quiz> getRemoteQuiz() throws IOException {
+  public Optional<Quiz> getRemoteQuiz() {
     if (quizName.isPresent()) {
-      return Optional.ofNullable(remote.getRemoteQuiz(quizName.get()));
-    } else {
-      return Optional.empty();
-    }
+      try {
+        Optional<Quiz> optionalQuiz = Optional.ofNullable(remote.getRemoteQuiz(quizName.get()));
+        return optionalQuiz;
+      } catch (IOException e) {
+        showAlert(AlertType.ERROR,"RemoteQuizAccess.getRemoteQuiz Failed", "Unknown error");
+      }
+    } 
+    return Optional.empty();
   }
 
   /**
@@ -149,12 +153,12 @@ public class QuizPickerController implements Initializable {
     return status.isEmpty();
   }
 
-  public boolean deleteRemoteQuiz() throws IOException {
+  public boolean deleteRemoteQuiz() {
     if (this.quizName.isEmpty()) {
       throw new IllegalStateException("QuizPickerController.quizName is empty when calling QuizPickerController.deleteRemoteQuiz");
     }
 
-    Optional<Integer> status = java.util.Optional.empty();
+    Optional<Integer> status = Optional.empty();
     try {
       remote.deleteRemoteQuiz(quizName.get());
     } catch (IOException e) {
@@ -180,7 +184,6 @@ public class QuizPickerController implements Initializable {
     titleLabel.setText(isSaveMode ? "Save Quiz" : "Load Quiz");
     loadVbox.setVisible(true); // Always show list (for selection in load, browsing in save)
     saveVbox.setVisible(isSaveMode); // Text field only in save mode
-    selectButton.setText(isSaveMode ? "Save" : "Open");
     if (isSaveMode) {
       quizNameField.setText(""); // Start empty; selection will prefill
     }

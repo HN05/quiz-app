@@ -28,7 +28,7 @@
          <HBox spacing="10.0" alignment="CENTER_RIGHT" VBox.vgrow="NEVER">
             <children>
                <Region HBox.hgrow="ALWAYS" />
-               <Button fx:id="selectButton" mnemonicParsing="false" onAction="#handleSelect" text="Select" />
+               <Button fx:id="selectButton" mnemonicParsing="false" onAction="#handleSelect" text="Ok" />
                <Button fx:id="cancelButton" mnemonicParsing="false" onAction="#handleCancel" text="Cancel" />
             </children>
          </HBox>
