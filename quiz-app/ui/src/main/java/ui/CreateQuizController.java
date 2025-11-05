@@ -4,7 +4,10 @@ package ui;
 
 import java.net.URL;
 import java.util.Arrays;
+import java.util.HashSet;
 import java.util.ResourceBundle;
+import java.util.Set;
+
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -148,6 +151,13 @@ public class CreateQuizController implements Controller, Initializable {
     int correctIndex = viewHelper.getCorrectIndex();
     if (optionTexts[correctIndex].equals("")) {
       viewHelper.showAlert(AlertType.WARNING, "Answer cannot be empty", "Answer cannot be empty");
+      return;
+    }
+
+    // Checkes if two option texts are identical
+    Set<String> uniqueOptions = new HashSet<>(Arrays.asList(cleanedOptions)); 
+    if (uniqueOptions.size() != cleanedOptions.length) {
+      viewHelper.showAlert(AlertType.WARNING, "Error", "Two options cannot be identical");
       return;
     }
 
