@@ -34,8 +34,12 @@ We have used the models Grok 4, ChatGPT 5, ChatGPT (free) and Gemini 2.5 flash. 
 ### Release 2
 None
 
+### Release 3
+1. bb382642b154e3de79dd5c9df0edcd5f0b0648bb
+
 ### Reasoning
 - The reason for using AI for commit 1 is that it is just tedious and meaningless to write a whole json file full of dummy data (especially the ids), and i was familiar with the format of the json anyways
+- The reason for using AI for commit 2 is that i don't want to figure out how to write and escape the correct chars for json
 - I prefer to write the code myself, rather than letting an ai do it. I do use ai to understand errors and frameworks, but just as pointers for what i could do, i always try to write the actual code myself, as i feel i learn a lot more from it, and i avoid ai hallucinations
 
 ## Jonas ai commits (GPT-5)
