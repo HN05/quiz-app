@@ -147,6 +147,7 @@ class QuizStorageTest {
       writer.write("{\"key\": \"value\"}");
       // </Chatgpt-4>
     }
+    assertTrue(storage.load(incorrectJson).isEmpty());
   }
 
   @Test
