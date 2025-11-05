@@ -102,9 +102,9 @@ public class QuizPickerController implements Initializable {
         Optional<Quiz> optionalQuiz = Optional.ofNullable(remote.getRemoteQuiz(quizName.get()));
         return optionalQuiz;
       } catch (IOException e) {
-        showAlert(AlertType.ERROR,"RemoteQuizAccess.getRemoteQuiz Failed", "Unknown error");
+        showAlert(AlertType.ERROR, "RemoteQuizAccess.getRemoteQuiz Failed", "Unknown error");
       }
-    } 
+    }
     return Optional.empty();
   }
 
@@ -155,7 +155,8 @@ public class QuizPickerController implements Initializable {
 
   public boolean deleteRemoteQuiz() {
     if (this.quizName.isEmpty()) {
-      throw new IllegalStateException("QuizPickerController.quizName is empty when calling QuizPickerController.deleteRemoteQuiz");
+      throw new IllegalStateException(
+          "QuizPickerController.quizName is empty when calling QuizPickerController.deleteRemoteQuiz");
     }
 
     Optional<Integer> status = Optional.empty();
@@ -165,7 +166,10 @@ public class QuizPickerController implements Initializable {
       return false;
     }
     if (status.isPresent()) {
-      showAlert(AlertType.WARNING, "QuizPickerController.deleteRemoteQuiz Failed", "Failed to delete quiz with HTTP kode: " + status.get());
+      showAlert(
+          AlertType.WARNING,
+          "QuizPickerController.deleteRemoteQuiz Failed",
+          "Failed to delete quiz with HTTP kode: " + status.get());
       return false;
     }
     showAlert(AlertType.INFORMATION, "Delete Quiz Status", "Success! Quiz deleted");
