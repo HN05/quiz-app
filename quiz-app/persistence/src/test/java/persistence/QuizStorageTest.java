@@ -132,15 +132,15 @@ class QuizStorageTest {
     File directory = tempDir.toFile();
     assertTrue(storage.load(directory).isEmpty());
 
-    File hidden = new File(directory.toString() + ".hidden.json");
+    File hidden = new File(directory, ".hidden.json");
     hidden.createNewFile();
     assertTrue(storage.load(hidden).isEmpty());
 
-    File notJson = new File(directory.toString() + "file.jso");
+    File notJson = new File(directory, "file.jso");
     notJson.createNewFile();
     assertTrue(storage.load(notJson).isEmpty());
 
-    File incorrectJson = new File(directory.toString() + "incorrect.json");
+    File incorrectJson = new File(directory, "incorrect.json");
     incorrectJson.createNewFile();
     try (FileWriter writer = new FileWriter(incorrectJson)) {
       // <Chatgpt-4>
