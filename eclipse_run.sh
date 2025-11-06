@@ -18,7 +18,7 @@ sdk env install >/dev/null
 
 cd quiz-app
 
-mvn -T 1C clean install -DskipTests
+mvn -T 1C clean install
 
 # <Chat-gpt 5>
 # start rest api in background and kill it when done
