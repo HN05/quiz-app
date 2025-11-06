@@ -193,11 +193,9 @@ public class CreateQuizController implements Controller, Initializable {
 
     boolean result = QuizPickerUtil.createQuiz(saveButton.getScene().getWindow(), factory);
     if (!result) {
-      viewHelper.showAlert(Alert.AlertType.ERROR, "Error", "Failed to create quiz");
       return;
     }
-
-    viewHelper.showAlert(Alert.AlertType.INFORMATION, "Success", "Quiz saved successfully!");
+    
     handleBack();
   }
 
