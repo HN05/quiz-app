@@ -11,20 +11,37 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 import persistence.QuizStorage;
 
+/** Backendservice for rest api. */
 @Service
 public class QuizBackendService {
   private final QuizStorage quizStorage;
 
+  /**
+   * Constructs a QuizBackendService that uses supplied quizStorage object.
+   *
+   * @param quizStorage
+   */
   @SuppressFBWarnings(value = "EI_EXPOSE_REP2", justification = "Is injected by springboot")
   public QuizBackendService(QuizStorage quizStorage) {
     Objects.requireNonNull(quizStorage);
     this.quizStorage = quizStorage;
   }
 
+  /**
+   * Retuns a list of the names of all saved quizes.
+   *
+   * @return list of quiz names.
+   */
   public List<String> listQuizzes() {
     return quizStorage.getQuizNameList();
   }
 
+  /**
+   * Returns the requested quiz by name.
+   *
+   * @param quizName name of quiz.
+   * @return the quiz object requested.
+   */
   public Quiz getQuiz(String quizName) {
     Objects.requireNonNull(quizName);
     Optional<Quiz> quiz = quizStorage.getQuiz(quizName);
@@ -34,6 +51,11 @@ public class QuizBackendService {
     throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Quiz not found");
   }
 
+  /**
+   * Saves the submitted quiz.
+   *
+   * @param quiz
+   */
   public void saveQuiz(Quiz quiz) {
     Objects.requireNonNull(quiz);
     try {
@@ -43,6 +65,11 @@ public class QuizBackendService {
     }
   }
 
+  /**
+   * Deletes any quiz from database that mathces submitted string.
+   *
+   * @param quizName name of quiz to be removed.
+   */
   public void deleteQuiz(String quizName) {
     Objects.requireNonNull(quizName);
     try {

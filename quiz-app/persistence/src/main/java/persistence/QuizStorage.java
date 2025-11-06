@@ -45,16 +45,16 @@ public class QuizStorage {
   }
 
   /**
-   * Gets the name of all quizzes
+   * Returns a list of the json filenames in the save dir.
    *
-   * @return list of names of all quizzes
+   * @return {@link List}&lt;{@link String}&gt;
    */
   public List<String> getQuizNameList() {
     return quizList.stream().map(q -> q.getName()).toList();
   }
 
   /**
-   * Get the Quiz object by name
+   * Get the Quiz object by name.
    *
    * @param name Name of quiz you want
    * @return returns the Quiz object if exists or empty Optional if it doenst exist
