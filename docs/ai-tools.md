@@ -54,6 +54,7 @@ None
 7. 3d2924c36e5829664fe950922f56d71fccbc847c
 ### Release 3
 8. f2f210f1d0e93762e076330ce191fa8051583c77
+9. 68d84b0aeca6fe1020218ff7166d855dd70223a0
 
 ### Reasoning
 - The reason for using AI for commit 1 and 2 is that its faster and the code gets more structured
@@ -63,6 +64,7 @@ None
 - The reason for using AI for commit 6 is that Jonas needed to translate the teamwork.md from norwegian to english and he isn't really good at that.
 - The reason for using AI for commit 7 is that Jonas and Sivert needed help to get overview over hte project and translate from norwegian to english.
 - The reason for using AI for commit 8 is to help Jonas and Erlend speed up the learning and implementation process of the REST API, ensuring both faster progress and a deeper understanding of the underlying concepts.
+- The reason for using AI for commit 9 was that the team repeatedly experienced issues with background server processes and wanted to ensure the server shut down properly. Jonas had limited experience with shell scripting and therefore used AI to assist in writing the code.
 
 ## Erlend and Jonathan ai commits (GPT-5):
 ### Release 2
