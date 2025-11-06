@@ -3,7 +3,7 @@ This document evaluates the sustainability aspects of our offline quiz applicati
 
 Our analysis focuses on nine key effects that best represent the app’s long-term educational, environmental, and technical impact.
 
-![susAD](images/image.png)
+![susAD](images/susAD.png)
 
 ### Key effects
 
