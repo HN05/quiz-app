@@ -19,7 +19,7 @@ public class QuizBackendService {
   /**
    * Constructs a QuizBackendService that uses supplied quizStorage object.
    *
-   * @param quizStorage
+   * @param quizStorage object
    */
   @SuppressFBWarnings(value = "EI_EXPOSE_REP2", justification = "Is injected by springboot")
   public QuizBackendService(QuizStorage quizStorage) {
@@ -54,7 +54,7 @@ public class QuizBackendService {
   /**
    * Saves the submitted quiz.
    *
-   * @param quiz
+   * @param quiz object
    */
   public void saveQuiz(Quiz quiz) {
     Objects.requireNonNull(quiz);
