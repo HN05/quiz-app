@@ -92,8 +92,7 @@ public class QuizPickerUtil {
 
     Optional<String> quizName = controller.getQuizName();
     if (quizName.isEmpty()) {
-      throw new IllegalStateException(
-          "quiz name is not set which should not be possible here after calling showCustomPicker");
+      return false;
     }
 
     Optional<Quiz> quiz = quizFactory.createQuiz(quizName.get());
