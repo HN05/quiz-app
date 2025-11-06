@@ -20,12 +20,10 @@ public class QuizStorage {
   private final Map<String, String> quizFileMap;
   private final File savePath;
 
-  /**
-   * Class for loading and saving Quiz objects to/from JSON files.
-   * @param savePath
-   */
+  /** QuizStorage constructor. */
   public QuizStorage(File savePath) {
     Objects.requireNonNull(savePath);
+
     if (!savePath.isDirectory()) {
       throw new IllegalArgumentException("Savepath must be a directory");
     }
@@ -48,6 +46,7 @@ public class QuizStorage {
 
   /**
    * Returns a list of the json filenames in the save dir.
+   *
    * @return {@link List}&lt;{@link String}&gt;
    */
   public List<String> getQuizNameList() {
@@ -55,9 +54,10 @@ public class QuizStorage {
   }
 
   /**
-   * Gets a specific quiz by name.
-   * @param name
-   * @return
+   * Get the Quiz object by name.
+   *
+   * @param name Name of quiz you want
+   * @return returns the Quiz object if exists or empty Optional if it doenst exist
    */
   public Optional<Quiz> getQuiz(String name) {
     Objects.requireNonNull(name);
@@ -65,18 +65,14 @@ public class QuizStorage {
   }
 
   /**
-   * Saves a Quiz to a file with the specified filename.
+   * Saves a Quiz to a file, upserting if it already exists by name (overwrites file and updates
+   * in-memory list/map).
    *
    * @param quiz the Quiz to save
-   * @param filename the name of the file to save to
    * @throws IOException if an I/O error occurs
    */
   public void save(Quiz quiz) throws IOException {
     Objects.requireNonNull(quiz);
-
-    if (getQuizNameList().contains(quiz.getName())) {
-      throw new IllegalArgumentException("Quiz already exists");
-    }
 
     UUID id = UUID.randomUUID();
     File filePath = new File(savePath, id + ".json");
@@ -87,13 +83,17 @@ public class QuizStorage {
       throw new IOException(e);
     }
 
+    String quizName = quiz.getName();
+    Optional<Quiz> existingQuiz = getQuiz(quizName);
+    if (existingQuiz.isPresent()) {
+      delete(quizName);
+    }
+
+    quizFileMap.put(quizName, filePath.getName());
     quizList.add(quiz);
-    quizFileMap.put(quiz.getName(), filePath.getName());
   }
 
-  /** 
-   * Delete quiz file. 
-   */
+  /** Delete quiz file. */
   public void delete(String name) throws IOException {
     Optional<Quiz> quiz = getQuiz(name);
     if (quiz.isEmpty()) {

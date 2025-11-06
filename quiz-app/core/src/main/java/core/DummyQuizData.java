@@ -16,7 +16,6 @@ public class DummyQuizData {
 
   public static final String optionPrefix = "This is option ";
   public static final String questionText = "Dummy question ";
-  public static final String quizName = "Dummy quiz";
 
   /**
    * Creates a dummy array of options with texts: `optionPrefix` + pos.
@@ -83,6 +82,7 @@ public class DummyQuizData {
    * @return a Quiz
    */
   public static Quiz getDummyQuiz() {
+    String quizName = UUID.randomUUID().toString();
     return new Quiz(getDummyQuestionList(), quizName);
   }
 }

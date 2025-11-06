@@ -13,14 +13,12 @@ public class QuizBackendConfiguration {
   private static final String APP_NAME = "QuizApp";
   private static final String SAVE_DIR = "quiz-archive";
 
-  /** 
-   * Creates and manages a singleton bean for file based storage. 
-   */
+  /** Creates and manages a singleton bean for file based storage. */
   @Bean
   public QuizStorage quizStorage() {
     AppDirs appDirs = AppDirsFactory.getInstance();
-    String app_dir = appDirs.getUserDataDir(APP_NAME, null, null);
-    File dir = new File(app_dir + "/" + SAVE_DIR);
+    String appDir = appDirs.getUserDataDir(APP_NAME, null, null);
+    File dir = new File(appDir + "/" + SAVE_DIR);
     if (!dir.exists()) {
       boolean success = dir.mkdirs();
       if (!success) {

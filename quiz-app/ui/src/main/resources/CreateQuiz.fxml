@@ -15,9 +15,6 @@
             <Insets top="20" right="20" bottom="20" left="20" />
          </padding>
          <Label text="Create New Quiz" id="title" />
-         <!-- Quiz name input -->
-         <Label text="Quiz Name:" />
-         <TextField fx:id="quizNameField" prefWidth="Infinity" text="Untitled Quiz" />
          <!-- Question input -->
          <Label text="Question:" />
          <TextArea fx:id="questionTextArea" prefRowCount="3" wrapText="true" VBox.vgrow="NEVER" />

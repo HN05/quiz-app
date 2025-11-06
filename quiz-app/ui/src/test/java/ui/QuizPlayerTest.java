@@ -61,14 +61,14 @@ class QuizPlayerTest extends ApplicationTest {
         });
   }
 
-  private void clickAnswer(int index) {
+  private void clickAnswerElement(int index) {
     interact(
         () -> {
           answerButtons.get(index).fire();
         });
   }
 
-  private void click_answer(boolean correct) {
+  private void clickAnswer(boolean correct) {
     Question question = QuizSession.getInstance().getCurrentQuestion();
     Option[] options = question.getOptions();
     Option correctOption = question.getCorrectOption();
@@ -79,7 +79,7 @@ class QuizPlayerTest extends ApplicationTest {
         break;
       }
     }
-    clickAnswer(index);
+    clickAnswerElement(index);
     assertEquals(correct ? correctString : wrongString, feedbackLabel.getText());
 
     clickNext();
@@ -95,7 +95,7 @@ class QuizPlayerTest extends ApplicationTest {
     int amount = QuizSession.getInstance().getTotalQuestions();
     int amountCorrect = (int) (amount * correctPercent);
     for (int i = 0; i < amount; i++) {
-      click_answer(i < amountCorrect);
+      clickAnswer(i < amountCorrect);
     }
 
     Label finalAnswer = lookup("#questionHeader").query();

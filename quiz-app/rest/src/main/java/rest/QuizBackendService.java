@@ -11,16 +11,14 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 import persistence.QuizStorage;
 
-/**
- * Backendservice for rest api.
- */
+/** Backendservice for rest api. */
 @Service
 public class QuizBackendService {
   private final QuizStorage quizStorage;
-  
+
   /**
    * Constructs a QuizBackendService that uses supplied quizStorage object.
-   * 
+   *
    * @param quizStorage
    */
   @SuppressFBWarnings(value = "EI_EXPOSE_REP2", justification = "Is injected by springboot")
@@ -28,9 +26,10 @@ public class QuizBackendService {
     Objects.requireNonNull(quizStorage);
     this.quizStorage = quizStorage;
   }
+
   /**
    * Retuns a list of the names of all saved quizes.
-   * 
+   *
    * @return list of quiz names.
    */
   public List<String> listQuizzes() {
@@ -39,9 +38,8 @@ public class QuizBackendService {
 
   /**
    * Returns the requested quiz by name.
-   * 
+   *
    * @param quizName name of quiz.
-   * 
    * @return the quiz object requested.
    */
   public Quiz getQuiz(String quizName) {
@@ -55,7 +53,7 @@ public class QuizBackendService {
 
   /**
    * Saves the submitted quiz.
-   * 
+   *
    * @param quiz
    */
   public void saveQuiz(Quiz quiz) {
@@ -69,7 +67,7 @@ public class QuizBackendService {
 
   /**
    * Deletes any quiz from database that mathces submitted string.
-   * 
+   *
    * @param quizName name of quiz to be removed.
    */
   public void deleteQuiz(String quizName) {

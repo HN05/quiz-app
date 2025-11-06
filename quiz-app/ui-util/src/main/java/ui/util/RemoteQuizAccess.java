@@ -16,19 +16,20 @@ import java.util.List;
 import java.util.Optional;
 import tools.jackson.databind.ObjectMapper;
 
+/**
+ * Class for making requests to server.
+ */
 public class RemoteQuizAccess {
 
   private static final String quizEndpoint = "quizzes";
 
-  private final URI baseURI;
+  private final URI baseUri;
   private final ObjectMapper mapper = new ObjectMapper();
 
-  /**
-   * Class for communicating with the rest api.
-   */
+  /** Class for communicating with the rest api. */
   public RemoteQuizAccess() {
     try {
-      this.baseURI = new URI("http://localhost:8080/");
+      this.baseUri = new URI("http://localhost:8080/");
     } catch (URISyntaxException e) {
       throw new IllegalStateException("Error in config for base url");
     }
@@ -36,10 +37,9 @@ public class RemoteQuizAccess {
 
   /**
    * Makes request to server for a list of names.
-   * 
+   *
    * @return {@link List}&lt;{@link String}&gt;, of quiz names.
-   * 
-   * @throws IOException
+   * @throws IOException if http status not OK
    */
   public List<String> getQuizNamesRemote() throws IOException {
     URL url = getQuizzesUrl();
@@ -57,12 +57,10 @@ public class RemoteQuizAccess {
 
   /**
    * Make a request to server for a quiz with the supplied name.
-   * 
-   * @param quizName
-   * 
+   *
+   * @param quizName name of quiz
    * @return {@Link core.Quiz}
-   * 
-   * @throws IOException
+   * @throws IOException if http status not OK
    */
   public Quiz getQuizRemote(String quizName) throws IOException {
     URL url = getQuizUrl(quizName);
@@ -80,12 +78,10 @@ public class RemoteQuizAccess {
 
   /**
    * Sends quiz object to be saved to server.
-   * 
-   * @param quiz
-   * 
+   *
+   * @param quiz quiz object
    * @return an {@link Optional}&lt;{@link Integer}&gt;, HTTP response code.
-   * 
-   * @throws IOException
+   * @throws IOException if opening connection fails
    */
   public Optional<Integer> addQuizRemote(Quiz quiz) throws IOException {
     URL url = getQuizUrl(quiz.getName());
@@ -98,12 +94,10 @@ public class RemoteQuizAccess {
 
   /**
    * Makes request to server to delete the specified quiz.
-   * 
-   * @param quizName
-   * 
+   *
+   * @param quizName name of quiz
    * @return an {@link Optional}&lt;{@link Integer}&gt;, HTTP response code.
-   * 
-   * @throws IOException
+   * @throws IOException if opening connection fails
    */
   public Optional<Integer> deleteQuizRemote(String quizName) throws IOException {
     URL url = getQuizUrl(quizName);
@@ -115,12 +109,12 @@ public class RemoteQuizAccess {
 
   /**
    * URL for request for request for names.
-   * 
-   * @return {@Link java.net.URL}
+   *
+   * @return {@Link java.net.URL} 
    */
   private URL getQuizzesUrl() {
     try {
-      return baseURI.resolve(quizEndpoint).toURL();
+      return baseUri.resolve(quizEndpoint).toURL();
     } catch (MalformedURLException e) {
       throw new IllegalStateException("Error in config for quizzes endpoint");
     }
@@ -128,31 +122,26 @@ public class RemoteQuizAccess {
 
   /**
    * Returns URL for the quiz with the supplied name.
-   * 
-   * @param name
-   * 
+   *
+   * @param name name of quiz
    * @return {@Link java.net.URL}
    */
   private URL getQuizUrl(String name) {
-    String path = baseURI.getPath() + quizEndpoint + "/" + name;
+    String path = baseUri.getPath() + quizEndpoint + "/" + name;
     try {
-      URI encoded = new URI(baseURI.getScheme(), baseURI.getAuthority(), path, null, null);
+      URI encoded = new URI(baseUri.getScheme(), baseUri.getAuthority(), path, null, null);
       return encoded.toURL();
-    } catch (MalformedURLException e) {
-      throw new IllegalStateException("Failed to construct valid quiz url");
-    } catch (URISyntaxException e) {
-      throw new IllegalStateException("Failed to construct valid quiz url");
+    } catch (MalformedURLException | URISyntaxException e) {
+      throw new IllegalStateException("Could not generate an url for: " + name);
     }
   }
 
   /**
    * Sends supplied data over HTTP connection.
-   * 
-   * @param connection
-   * 
-   * @param data
-   * 
-   * @throws IOException
+   *
+   * @param connection http connection
+   * @param data object to transmit
+   * @throws IOException if IOException caused by outputstream
    */
   private void sendData(HttpURLConnection connection, Object data) throws IOException {
     connection.setDoOutput(true);
@@ -166,16 +155,12 @@ public class RemoteQuizAccess {
 
   /**
    * Reads data from HTTP connection.
-   * 
-   * @param <T>
-   * 
-   * @param connection
-   * 
-   * @param type
-   * 
-   * @return type
-   * 
-   * @throws IOException
+   *
+   * @param <T> class of object to make
+   * @param connection http connection
+   * @param type request types
+   * @return <T> Object instance
+   * @throws IOException if reading fails.
    */
   private <T> T readData(HttpURLConnection connection, Class<T> type) throws IOException {
     Reader reader = new InputStreamReader(connection.getInputStream(), StandardCharsets.UTF_8);
@@ -186,14 +171,11 @@ public class RemoteQuizAccess {
 
   /**
    * Opens a HTTP conncetion to URL, using supplied method.
-   * 
-   * @param url
-   * 
-   * @param method
-   * 
+   *
+   * @param url url to open connection with
+   * @param method http method
    * @return {@Link java.net.HttpURLConnection}
-   * 
-   * @throws IOException
+   * @throws IOException if an I/O exception occurs
    */
   private HttpURLConnection openConnection(URL url, String method) throws IOException {
     HttpURLConnection connection = (HttpURLConnection) url.openConnection();
@@ -203,12 +185,10 @@ public class RemoteQuizAccess {
 
   /**
    * Closes the supplied HTTP connection.
-   * 
-   * @param connection
-   * 
+   *
+   * @param connection connection to close
    * @return @return an {@link Optional}&lt;{@link Integer}&gt;, HTTP response code.
-   * 
-   * @throws IOException
+   * @throws IOException if I/O exception occurs
    */
   private Optional<Integer> closeConnection(HttpURLConnection connection) throws IOException {
     try {
