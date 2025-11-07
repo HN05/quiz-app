@@ -47,7 +47,7 @@ public class QuizStorage {
   /**
    * Gets the name of all quizzes.
    *
-   * @return list of names of all quizzes
+   * @return {@link List}&lt;{@link String}&gt;
    */
   public List<String> getQuizNameList() {
     return quizList.stream().map(q -> q.getName()).toList();
@@ -127,8 +127,6 @@ public class QuizStorage {
     try {
       return Optional.of(mapper.readValue(file, Quiz.class));
     } catch (JacksonException e) {
-      System.out.println("Could not fetch file " + file.getName());
-      e.printStackTrace();
       return Optional.empty();
     }
   }

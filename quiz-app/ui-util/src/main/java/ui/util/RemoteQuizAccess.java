@@ -75,7 +75,6 @@ public class RemoteQuizAccess {
     if (quizName.isEmpty()) {
       throw new IllegalArgumentException("Quiz name can't be empyt in request");
     }
-
     URL url = getQuizUrl(quizName);
     HttpURLConnection connection = openConnection(url, "GET");
 
