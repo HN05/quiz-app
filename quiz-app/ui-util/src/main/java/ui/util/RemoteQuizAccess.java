@@ -13,6 +13,7 @@ import java.net.URISyntaxException;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 import tools.jackson.databind.ObjectMapper;
 
@@ -53,16 +54,22 @@ public class RemoteQuizAccess {
     List<String> quizNames = readData(connection, List.class);
     connection.disconnect();
     return quizNames;
-  }
+  }  
 
   /**
    * Make a request to server for a quiz with the supplied name.
    *
-   * @param quizName name of quiz
+   * @param quizName name of quiz to rerieve
    * @return {@Link core.Quiz}
    * @throws IOException if http status not OK
+   * @throws IllegalArgumentException if quizName is empty  
    */
-  public Quiz getQuizRemote(String quizName) throws IOException {
+  public Quiz getRemoteQuiz(String quizName) throws IOException {
+    Objects.requireNonNull(quizName);
+    if (quizName.isEmpty()) {
+      throw new IllegalArgumentException("Quiz name can't be empyt in request");
+    }
+
     URL url = getQuizUrl(quizName);
     HttpURLConnection connection = openConnection(url, "GET");
 
@@ -83,7 +90,12 @@ public class RemoteQuizAccess {
    * @return an {@link Optional}&lt;{@link Integer}&gt;, HTTP response code.
    * @throws IOException if opening connection fails
    */
-  public Optional<Integer> addQuizRemote(Quiz quiz) throws IOException {
+  public Optional<Integer> saveRemoteQuiz(Quiz quiz) throws IOException {
+    Objects.requireNonNull(quiz, "quiz cannot be null");
+    if (quiz.getName() == null || quiz.getName().isEmpty()) {
+        throw new IllegalArgumentException("Quiz name cannot be null or empty");
+    }
+
     URL url = getQuizUrl(quiz.getName());
     HttpURLConnection connection = openConnection(url, "PUT");
 
@@ -99,9 +111,13 @@ public class RemoteQuizAccess {
    * @return an {@link Optional}&lt;{@link Integer}&gt;, HTTP response code.
    * @throws IOException if opening connection fails
    */
-  public Optional<Integer> deleteQuizRemote(String quizName) throws IOException {
-    URL url = getQuizUrl(quizName);
+  public Optional<Integer> deleteRemoteQuiz(String quizName) throws IOException {
+    Objects.requireNonNull(quizName, "quizName cannot be null");
+    if (quizName.isEmpty()) {
+        throw new IllegalArgumentException("quizName cannot be empty");
+    }
 
+    URL url = getQuizUrl(quizName);
     HttpURLConnection connection = openConnection(url, "DELETE");
 
     return closeConnection(connection);
