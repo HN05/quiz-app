@@ -41,7 +41,7 @@ class RemoteQuizAccessIntegration {
   }
 
   private void testOneQuiz(Quiz quiz) throws IOException {
-    remote.putRemoteQuiz(quiz);
+    remote.saveRemoteQuiz(quiz);
     assertTrue(getNewQuizNames().contains(quiz.getName()));
 
     Quiz loadedQuiz = remote.getRemoteQuiz(quiz.getName());
@@ -95,7 +95,7 @@ class RemoteQuizAccessIntegration {
     batchAssertThrow(
         NullPointerException.class,
         () -> remote.deleteRemoteQuiz(null),
-        () -> remote.putRemoteQuiz(null),
+        () -> remote.saveRemoteQuiz(null),
         () -> remote.getRemoteQuiz(null));
   }
 
