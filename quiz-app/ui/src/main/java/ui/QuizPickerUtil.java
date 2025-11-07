@@ -101,7 +101,7 @@ public class QuizPickerUtil {
       return false;
     }
 
-    return controller.addRemoteQuiz(quiz.get());
+    return controller.saveRemoteQuiz(quiz.get());
   }
 
   /**
