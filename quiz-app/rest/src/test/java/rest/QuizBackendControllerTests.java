@@ -23,7 +23,7 @@ class QuizBackendControllerTests {
         new QuizBackendController(
             new QuizBackendService(new QuizBackendConfiguration().quizStorage()));
   }
-  
+
   void end(String nameToDelete) {
     try {
       c.deleteQuiz(nameToDelete);

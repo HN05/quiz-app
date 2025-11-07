@@ -2,8 +2,14 @@ package ui;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
 
 import java.io.IOException;
+import java.lang.reflect.Field;
+import java.util.List;
+import java.util.Optional;
 import javafx.scene.control.Button;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextArea;
@@ -12,11 +18,13 @@ import javafx.stage.Stage;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.testfx.framework.junit5.ApplicationTest;
+import ui.util.RemoteQuizAccess;
 
 /** Tests the CreateQuiz.fxml + CreateQuizController.java + CreateQuizViewHelper.java. */
 @DisplayName("CreateQuizTest")
 class CreateQuizTest extends ApplicationTest {
 
+  RemoteQuizAccess remote;
   Button addQuestionButton;
   Button removeButton;
   ListView<String> questionsList;
@@ -34,6 +42,18 @@ class CreateQuizTest extends ApplicationTest {
     stage.show();
     Controller controller = Main.getController();
     assertInstanceOf(HomeController.class, controller);
+  }
+
+  private void mockRemote() throws Exception {
+    // Create mock
+    remote = mock(RemoteQuizAccess.class);
+    when(remote.putRemoteQuiz(any())).thenReturn(Optional.empty());
+    when(remote.getQuizNamesRemote()).thenReturn(List.of("Quiz1", "Quiz2", "Quiz3"));
+    // Inspired by this:
+    // https://stackoverflow.com/questions/1196192/how-to-read-the-value-of-a-private-field-from-a-different-class-in-java
+    Field field = QuizPickerUtil.class.getDeclaredField("remote");
+    field.setAccessible(true);
+    field.set(null, remote);
   }
 
   private void navigateToScreen() {
@@ -89,10 +109,12 @@ class CreateQuizTest extends ApplicationTest {
 
   @Test
   @DisplayName("monotest")
-  void monotest() {
+  void monotest() throws Exception {
     navigateToScreen();
 
     initFields();
+
+    mockRemote();
 
     // try to add empty question
     clickAddQuestion();

@@ -12,9 +12,12 @@ import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.Window;
 import ui.util.QuizFactory;
+import ui.util.RemoteQuizAccess;
 
 public class QuizPickerUtil {
   private QuizPickerUtil() {}
+
+  private static RemoteQuizAccess remote = new RemoteQuizAccess();
 
   // <Grok 4>
   /**
@@ -35,7 +38,7 @@ public class QuizPickerUtil {
 
     // Manually create and set controller to avoid potential instantiation issues
     // via FXML
-    QuizPickerController controller = new QuizPickerController();
+    QuizPickerController controller = new QuizPickerController(remote);
     fxmlLoader.setController(controller);
 
     Stage stage = new Stage();
