@@ -45,7 +45,7 @@ public class QuizStorage {
   }
 
   /**
-   * Gets the name of all quizzes
+   * Gets the name of all quizzes.
    *
    * @return list of names of all quizzes
    */
@@ -54,7 +54,7 @@ public class QuizStorage {
   }
 
   /**
-   * Get the Quiz object by name
+   * Get the Quiz object by name.
    *
    * @param name Name of quiz you want
    * @return returns the Quiz object if exists or empty Optional if it doenst exist

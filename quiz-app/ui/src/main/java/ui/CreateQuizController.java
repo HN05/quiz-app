@@ -195,7 +195,7 @@ public class CreateQuizController implements Controller, Initializable {
     if (!result) {
       return;
     }
-    
+
     handleBack();
   }
 

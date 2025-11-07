@@ -153,6 +153,9 @@ public class QuizPickerController implements Initializable {
     return status.isEmpty();
   }
 
+  /**
+   * @return boolean true when successfully deleted and false
+   */
   public boolean deleteRemoteQuiz() {
     if (this.quizName.isEmpty()) {
       throw new IllegalStateException(

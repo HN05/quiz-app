@@ -56,6 +56,10 @@ public class HomeController implements Controller {
     Main.setPage(Main.Page.CreateQuiz);
   }
 
+  /**
+   * Delete Quiz button. It will open a quiz picker window so that you can choose which you want to
+   * delete.
+   */
   @FXML
   public void handleDeleteQuiz() {
     QuizPickerUtil.deleteQuiz(loadButton.getScene().getWindow());
