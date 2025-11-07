@@ -13,6 +13,10 @@ import javafx.stage.Stage;
 import javafx.stage.Window;
 import ui.util.QuizFactory;
 
+/**
+ * The interface for other code sections to open the Quiz picker. There are three modes: Create, Get
+ * and Delete.
+ */
 public class QuizPickerUtil {
   private QuizPickerUtil() {}
 
@@ -106,7 +110,7 @@ public class QuizPickerUtil {
 
   /**
    * Opens Quiz Picker dialog and after you have sellected a quiz and pressed OK it will deleted the
-   * quiz
+   * quiz.
    */
   public static boolean deleteQuiz(Window window) {
     if (window == null) {
