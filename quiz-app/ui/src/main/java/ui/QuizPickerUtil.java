@@ -102,13 +102,13 @@ public class QuizPickerUtil {
       return false;
     }
 
-    Optional<Quiz> quiz = quizFactory.createQuiz(quizName.get());
-    if (quiz.isEmpty()) {
-      controller.showAlert(Alert.AlertType.ERROR, "Error", "QuizFactory.createQuiz failed");
+    try {
+      Optional<Quiz> quiz = quizFactory.createQuiz(quizName.get());
+      return controller.saveRemoteQuiz(quiz.get());
+    } catch (IllegalArgumentException e) {
+      controller.showAlert(Alert.AlertType.ERROR, "Error", "QuizFactory.createQuiz failed: " + e.getMessage());
       return false;
     }
-
-    return controller.saveRemoteQuiz(quiz.get());
   }
 
   /**

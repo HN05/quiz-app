@@ -47,7 +47,7 @@ class CreateQuizTest extends ApplicationTest {
   private void mockRemote() throws Exception {
     // Create mock
     remote = mock(RemoteQuizAccess.class);
-    when(remote.putRemoteQuiz(any())).thenReturn(Optional.empty());
+    when(remote.saveRemoteQuiz(any())).thenReturn(Optional.empty());
     when(remote.getQuizNamesRemote()).thenReturn(List.of("Quiz1", "Quiz2", "Quiz3"));
     // Inspired by this:
     // https://stackoverflow.com/questions/1196192/how-to-read-the-value-of-a-private-field-from-a-different-class-in-java
@@ -56,7 +56,7 @@ class CreateQuizTest extends ApplicationTest {
     field.set(null, remote);
   }
 
-  private void navigateToScreen() {
+  private void navigateToCreateQuizScreen() {
     clickOn("#createButton");
     assertInstanceOf(CreateQuizController.class, Main.getController());
   }
@@ -110,7 +110,7 @@ class CreateQuizTest extends ApplicationTest {
   @Test
   @DisplayName("monotest")
   void monotest() throws Exception {
-    navigateToScreen();
+    navigateToCreateQuizScreen();
 
     initFields();
 
@@ -195,54 +195,42 @@ class CreateQuizTest extends ApplicationTest {
     clickOn(questionsList.getItems().get(0));
     clickRemoveButton();
     assertEquals(0, questionsList.getItems().size());
-    // clickOn("#saveButton");
-    // clickOn("OK");
-    // // Verify still in create mode
-    // assertInstanceOf(CreateQuizController.class, Main.getController());
-    //
-    // // 3. tries to save quiz with empty title
-    // // Add a question
-    // fillQuestion("T");
-    // fillOptions();
-    // clickAddQuestion();
-    //
-    // assertEquals(1, questionsList.getItems().size());
-    //
-    // // Leave empty
-    // clickOn("#saveButton");
-    // clickOn("#cancelButton");
-    // // Verify still in create mode
-    // assertInstanceOf(CreateQuizController.class, Main.getController());
-    // // Set title
-    //
-    // // Click save
-    // clickOn("#saveButton");
-    // TextField fileNameField = lookup("#fileNameField").query();
-    // // Verify in save mode
-    // assertEquals("NewQuiz.json", fileNameField.getText());
-    //
-    // // 5. try to set the file name field to emtpy when saving quiz
-    // interact(
-    //     () -> {
-    //       fileNameField.clear();
-    //     });
-    // // Leave empty
-    // clickOn("#selectButton");
-    // clickOn("OK");
-    // // Verify dialog still open
-    // assertInstanceOf(CreateQuizController.class, Main.getController());
-    //
-    // // Then trying to set it to something valid
-    // interact(
-    //     () -> {
-    //       fileNameField.clear();
-    //     });
-    // clickOn("#fileNameField");
-    // write("quiz");
-    // clickOn("#selectButton");
-    // clickOn("OK"); // Dismiss the "Quiz saved successfully!" alert
-    //
-    // // Verify back to home after save
-    // assertInstanceOf(HomeController.class, Main.getController());
+    clickOn("#saveButton");
+    clickOn("#quizNameField");
+    write("test");
+    clickOn("#selectButton");
+    clickOn("OK");
+    // Verify still in create mode
+    assertInstanceOf(CreateQuizController.class, Main.getController());
+
+    // 3. tries to save quiz with questions but cancel
+    // Add a question
+    fillQuestion("T");
+    fillOptions();
+    clickOn("#rb1");
+    clickAddQuestion();
+
+    assertEquals(1, questionsList.getItems().size());
+
+    // Leave empty (test cancel)
+    clickOn("#saveButton");
+    clickOn("#cancelButton");
+    // Verify still in create mode
+    assertInstanceOf(CreateQuizController.class, Main.getController());
+
+    // Click save again to test empty name
+    clickOn("#saveButton");
+    clickOn("#selectButton");
+    clickOn("OK");
+    // Verify still in create mode (implicit, dialog open but main controller unchanged)
+
+    // Then trying to set it to something valid
+    clickOn("#quizNameField");
+    write("quiz");
+    clickOn("#selectButton");
+    clickOn("OK"); // Dismiss the "Quiz saved successfully!" alert
+
+    // Verify back to home after save
+    assertInstanceOf(HomeController.class, Main.getController());
   }
 }

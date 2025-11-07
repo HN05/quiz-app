@@ -97,7 +97,7 @@ public class RemoteQuizAccess {
    * @throws IllegalArgumentException If quiz is null.
    * @throws IOException If an I/O error occurs.
    */
-  public Optional<Integer> putRemoteQuiz(Quiz quiz) throws IOException {
+  public Optional<Integer> saveRemoteQuiz(Quiz quiz) throws IOException {
     Objects.requireNonNull(quiz, "quiz cannot be null");
     if (quiz.getName() == null || quiz.getName().isEmpty()) {
         throw new IllegalArgumentException("Quiz name cannot be null or empty");
