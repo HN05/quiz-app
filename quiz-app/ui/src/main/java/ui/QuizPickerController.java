@@ -124,7 +124,7 @@ public class QuizPickerController implements Initializable {
    * @param quiz The Quiz you want to add. Cannot be empty
    * @return Returns true if successfull and false otherwise
    */
-  public boolean addRemoteQuiz(Quiz quiz) {
+  public boolean saveRemoteQuiz(Quiz quiz) {
     Objects.requireNonNull(quiz);
 
     // if quizName is present it means it will be overwritten by this new quiz
@@ -152,7 +152,7 @@ public class QuizPickerController implements Initializable {
 
     Optional<Integer> status;
     try {
-      status = remote.putRemoteQuiz(quiz);
+      status = remote.saveRemoteQuiz(quiz);
     } catch (IOException e) {
       return false;
     }
