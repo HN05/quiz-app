@@ -47,7 +47,7 @@ public class QuizStorage {
   /**
    * Gets the name of all quizzes.
    *
-   * @return {@link List}&lt;{@link String}&gt;
+   * @return list of all quiz names
    */
   public List<String> getQuizNameList() {
     return quizList.stream().map(q -> q.getName()).toList();

@@ -59,7 +59,7 @@ public class RemoteQuizAccess {
     List<String> quizNames = readData(connection, List.class);
     connection.disconnect();
     return quizNames;
-  }
+  }  
 
   /**
    * Fetches a specific quiz from the remote server by its name.
@@ -75,6 +75,7 @@ public class RemoteQuizAccess {
     if (quizName.isEmpty()) {
       throw new IllegalArgumentException("Quiz name can't be empyt in request");
     }
+
     URL url = getQuizUrl(quizName);
     HttpURLConnection connection = openConnection(url, "GET");
 
@@ -97,8 +98,11 @@ public class RemoteQuizAccess {
    * @throws IllegalArgumentException If quiz is null.
    * @throws IOException If an I/O error occurs.
    */
-  public Optional<Integer> putRemoteQuiz(Quiz quiz) throws IOException {
-    Objects.requireNonNull(quiz);
+  public Optional<Integer> saveRemoteQuiz(Quiz quiz) throws IOException {
+    Objects.requireNonNull(quiz, "quiz cannot be null");
+    if (quiz.getName().isEmpty()) {
+        throw new IllegalArgumentException("Quiz name cannot be null or empty");
+    }
 
     URL url = getQuizUrl(quiz.getName());
     HttpURLConnection connection = openConnection(url, "PUT");
@@ -125,7 +129,6 @@ public class RemoteQuizAccess {
     }
 
     URL url = getQuizUrl(quizName);
-
     HttpURLConnection connection = openConnection(url, "DELETE");
 
     return closeConnection(connection);
