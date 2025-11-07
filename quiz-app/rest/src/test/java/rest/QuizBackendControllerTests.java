@@ -20,6 +20,7 @@ import persistence.QuizStorage;
 @SpringBootTest
 class QuizBackendControllerTests {
 
+  private static QuizBackendService service;
   private static QuizBackendController controller;
   private static QuizStorage storage;
   private static List<String> keepQuizes;
@@ -28,7 +29,7 @@ class QuizBackendControllerTests {
   static void setUp() {
     storage = new QuizBackendConfiguration().quizStorage();
     keepQuizes = storage.getQuizNameList();
-    QuizBackendService service = new QuizBackendService(storage);
+    service = new QuizBackendService(storage);
     controller = new QuizBackendController(service);
   }
 
@@ -59,6 +60,8 @@ class QuizBackendControllerTests {
     Quiz dummyQuiz = DummyQuizData.getDummyQuiz();
     controller.saveQuiz(dummyQuiz.getName(), dummyQuiz);
     assertEquals(dummyQuiz, controller.getQuiz(dummyQuiz.getName()));
+    Quiz dunmQuiz2 = new Quiz(dummyQuiz.getQuestions(), " ");
+    assertThrows(ResponseStatusException.class, () -> service.saveQuiz(dunmQuiz2));
   }
 
   @Test
@@ -66,6 +69,9 @@ class QuizBackendControllerTests {
   void deleteQuiz() {
     Quiz dummyQuiz = DummyQuizData.getDummyQuiz();
     controller.saveQuiz(dummyQuiz.getName(), dummyQuiz);
+    assertThrows(ResponseStatusException.class, () -> controller.saveQuiz(" ", dummyQuiz));
+    Quiz dummyQuiz2 = new Quiz(dummyQuiz.getQuestions(), " ");
+    assertThrows(ResponseStatusException.class, () -> controller.saveQuiz(" ", dummyQuiz2));
     controller.deleteQuiz(dummyQuiz.getName());
     assertThrows(ResponseStatusException.class, () -> controller.getQuiz(dummyQuiz.getName()));
     assertThrows(ResponseStatusException.class, () -> controller.deleteQuiz(dummyQuiz.getName()));
