@@ -24,6 +24,9 @@ public class RemoteQuizAccess {
   private final URI baseUri;
   private final ObjectMapper mapper = new ObjectMapper();
 
+  /**
+   * Class for communicating with the rest api.
+   */
   public RemoteQuizAccess() {
     try {
       this.baseUri = new URI("http://localhost:8080/");
@@ -32,6 +35,13 @@ public class RemoteQuizAccess {
     }
   }
 
+  /**
+   * Makes request to server for a list of names.
+   * 
+   * @return {@link List}&lt;{@link String}&gt;, of quiz names.
+   * 
+   * @throws IOException
+   */
   public List<String> getQuizNamesRemote() throws IOException {
     URL url = getQuizzesUrl();
     HttpURLConnection connection = openConnection(url, "GET");
@@ -45,7 +55,16 @@ public class RemoteQuizAccess {
     connection.disconnect();
     return quizNames;
   }
-
+  
+  /**
+   * Make a request to server for a quiz with the supplied name.
+   * 
+   * @param quizName
+   * 
+   * @return {@Link core.Quiz}
+   * 
+   * @throws IOException
+   */
   public Quiz getRemoteQuiz(String quizName) throws IOException {
     Objects.requireNonNull(quizName);
 
@@ -66,9 +85,17 @@ public class RemoteQuizAccess {
     return quiz;
   }
 
+  /**
+   * Sends quiz object to be saved to server.
+   * 
+   * @param quiz
+   * 
+   * @return an {@link Optional}&lt;{@link Integer}&gt;, HTTP response code.
+   * 
+   * @throws IOException
+   */
   public Optional<Integer> putRemoteQuiz(Quiz quiz) throws IOException {
     Objects.requireNonNull(quiz);
-
     URL url = getQuizUrl(quiz.getName());
     HttpURLConnection connection = openConnection(url, "PUT");
 
@@ -77,6 +104,15 @@ public class RemoteQuizAccess {
     return closeConnection(connection);
   }
 
+  /**
+   * Makes request to server to delete the specified quiz.
+   * 
+   * @param quizName
+   * 
+   * @return an {@link Optional}&lt;{@link Integer}&gt;, HTTP response code.
+   * 
+   * @throws IOException
+   */
   public Optional<Integer> deleteRemoteQuiz(String quizName) throws IOException {
     Objects.requireNonNull(quizName);
 
@@ -91,6 +127,11 @@ public class RemoteQuizAccess {
     return closeConnection(connection);
   }
 
+  /**
+   * URL for request for request for names.
+   * 
+   * @return {@Link java.net.URL}
+   */
   private URL getQuizzesUrl() {
     try {
       return baseUri.resolve(quizEndpoint).toURL();
@@ -99,6 +140,13 @@ public class RemoteQuizAccess {
     }
   }
 
+  /**
+   * Returns URL for the quiz with the supplied name.
+   * 
+   * @param name
+   * 
+   * @return {@Link java.net.URL}
+   */
   private URL getQuizUrl(String name) {
     String path = baseUri.getPath() + quizEndpoint + "/" + name;
     try {
@@ -109,6 +157,15 @@ public class RemoteQuizAccess {
     }
   }
 
+  /**
+   * Sends supplied data over HTTP connection.
+   * 
+   * @param connection
+   * 
+   * @param data
+   * 
+   * @throws IOException
+   */
   private void sendData(HttpURLConnection connection, Object data) throws IOException {
     connection.setDoOutput(true);
     connection.setRequestProperty("Content-Type", "application/json; charset=UTF-8");
@@ -119,6 +176,19 @@ public class RemoteQuizAccess {
     }
   }
 
+  /**
+   * Reads data from HTTP connection.
+   * 
+   * @param <T>
+   * 
+   * @param connection
+   * 
+   * @param type
+   * 
+   * @return type
+   * 
+   * @throws IOException
+   */
   private <T> T readData(HttpURLConnection connection, Class<T> type) throws IOException {
     Reader reader = new InputStreamReader(connection.getInputStream(), StandardCharsets.UTF_8);
     try (BufferedReader bufferedReader = new BufferedReader(reader)) {
@@ -126,12 +196,32 @@ public class RemoteQuizAccess {
     }
   }
 
+  /**
+   * Opens a HTTP conncetion to URL, using supplied method.
+   * 
+   * @param url
+   * 
+   * @param method
+   * 
+   * @return {@Link java.net.HttpURLConnection}
+   * 
+   * @throws IOException
+   */
   private HttpURLConnection openConnection(URL url, String method) throws IOException {
     HttpURLConnection connection = (HttpURLConnection) url.openConnection();
     connection.setRequestMethod(method);
     return connection;
   }
 
+  /**
+   * Closes the supplied HTTP connection.
+   * 
+   * @param connection
+   * 
+   * @return @return an {@link Optional}&lt;{@link Integer}&gt;, HTTP response code.
+   * 
+   * @throws IOException
+   */
   private Optional<Integer> closeConnection(HttpURLConnection connection) throws IOException {
     try {
       int status = connection.getResponseCode();
