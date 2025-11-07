@@ -57,10 +57,10 @@ public class QuizStorage {
   }
 
   /**
-   * Gets a specific quiz by name.
-   * 
-   * @param name
-   * @return
+   * Get the Quiz object by name.
+   *
+   * @param name Name of quiz you want
+   * @return returns the Quiz object if exists or empty Optional if it doenst exist
    */
   public Optional<Quiz> getQuiz(String name) {
     Objects.requireNonNull(name);

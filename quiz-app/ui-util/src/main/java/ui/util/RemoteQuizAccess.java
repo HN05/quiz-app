@@ -17,6 +17,11 @@ import java.util.Objects;
 import java.util.Optional;
 import tools.jackson.databind.ObjectMapper;
 
+/**
+ * A utility class for remote access to quizzes via HTTP. This class handles CRUD operations
+ * (Create, Read, Update, Delete) for quizzes by making HTTP requests to a backend server at the
+ * configured base URI. It uses Jackson for JSON serialization/deserialization.
+ */
 public class RemoteQuizAccess {
 
   private static final String quizEndpoint = "quizzes";
@@ -25,7 +30,8 @@ public class RemoteQuizAccess {
   private final ObjectMapper mapper = new ObjectMapper();
 
   /**
-   * Class for communicating with the rest api.
+   * Constructs a new RemoteQuizAccess instance with the default base URI. The default URI is
+   * http://localhost:8080/. If the URI is invalid, an IllegalStateException is thrown.
    */
   public RemoteQuizAccess() {
     try {
@@ -36,11 +42,10 @@ public class RemoteQuizAccess {
   }
 
   /**
-   * Makes request to server for a list of names.
-   * 
-   * @return {@link List}&lt;{@link String}&gt;, of quiz names.
-   * 
-   * @throws IOException
+   * Retrieves a list of all quiz names available on the remote server.
+   *
+   * @return A list of quiz names as strings.
+   * @throws IOException If an I/O error occurs, including HTTP errors.
    */
   public List<String> getQuizNamesRemote() throws IOException {
     URL url = getQuizzesUrl();
@@ -57,12 +62,12 @@ public class RemoteQuizAccess {
   }  
 
   /**
-   * Make a request to server for a quiz with the supplied name.
+   * Fetches a specific quiz from the remote server by its name.
    *
-   * @param quizName name of quiz to rerieve
-   * @return {@Link core.Quiz}
-   * @throws IOException if http status not OK
-   * @throws IllegalArgumentException if quizName is empty  
+   * @param quizName The name of the quiz to retrieve. Must not be null or empty.
+   * @return The Quiz object if found.
+   * @throws IllegalArgumentException If quizName is null or empty.
+   * @throws IOException If an I/O error occurs, including HTTP errors.
    */
   public Quiz getRemoteQuiz(String quizName) throws IOException {
     Objects.requireNonNull(quizName);
@@ -84,15 +89,15 @@ public class RemoteQuizAccess {
   }
 
   /**
-   * Sends quiz object to be saved to server.
-   * 
-   * @param quiz
-   * 
-   * @return an {@link Optional}&lt;{@link Integer}&gt;, HTTP response code.
-   * 
-   * @throws IOException
+   * Updates or creates a quiz on the remote server using a PUT request.
+   *
+   * @param quiz The Quiz object to send. Must not be null.
+   * @return An Optional containing the HTTP status code if the request failed (non-2xx), or empty
+   *     if successful.
+   * @throws IllegalArgumentException If quiz is null.
+   * @throws IOException If an I/O error occurs.
    */
-  public Optional<Integer> saveRemoteQuiz(Quiz quiz) throws IOException {
+  public Optional<Integer> putRemoteQuiz(Quiz quiz) throws IOException {
     Objects.requireNonNull(quiz, "quiz cannot be null");
     if (quiz.getName() == null || quiz.getName().isEmpty()) {
         throw new IllegalArgumentException("Quiz name cannot be null or empty");
@@ -107,13 +112,13 @@ public class RemoteQuizAccess {
   }
 
   /**
-   * Makes request to server to delete the specified quiz.
-   * 
-   * @param quizName
-   * 
-   * @return an {@link Optional}&lt;{@link Integer}&gt;, HTTP response code.
-   * 
-   * @throws IOException
+   * Deletes a quiz from the remote server by its name using a DELETE request.
+   *
+   * @param quizName The name of the quiz to delete. Must not be null or empty.
+   * @return An Optional containing the HTTP status code if the request failed (non-2xx), or empty
+   *     if successful.
+   * @throws IllegalArgumentException If quizName is null or empty.
+   * @throws IOException If an I/O error occurs.
    */
   public Optional<Integer> deleteRemoteQuiz(String quizName) throws IOException {
     Objects.requireNonNull(quizName, "quizName cannot be null");
@@ -128,9 +133,10 @@ public class RemoteQuizAccess {
   }
 
   /**
-   * URL for request for request for names.
-   * 
-   * @return {@Link java.net.URL}
+   * Constructs the URL for the quizzes endpoint (list of quizzes).
+   *
+   * @return The full URL for the quizzes endpoint.
+   * @throws IllegalStateException If URL construction fails due to configuration issues.
    */
   private URL getQuizzesUrl() {
     try {
@@ -141,11 +147,11 @@ public class RemoteQuizAccess {
   }
 
   /**
-   * Returns URL for the quiz with the supplied name.
-   * 
-   * @param name
-   * 
-   * @return {@Link java.net.URL}
+   * Constructs the URL for a specific quiz by name.
+   *
+   * @param name The name of the quiz.
+   * @return The full URL for the specific quiz.
+   * @throws IllegalStateException If URL construction fails.
    */
   private URL getQuizUrl(String name) {
     String path = baseUri.getPath() + quizEndpoint + "/" + name;
@@ -158,13 +164,11 @@ public class RemoteQuizAccess {
   }
 
   /**
-   * Sends supplied data over HTTP connection.
-   * 
-   * @param connection
-   * 
-   * @param data
-   * 
-   * @throws IOException
+   * Sends JSON data to the HTTP connection via the output stream.
+   *
+   * @param connection The HTTP connection to write to.
+   * @param data The object to serialize to JSON.
+   * @throws IOException If an I/O error occurs during writing.
    */
   private void sendData(HttpURLConnection connection, Object data) throws IOException {
     connection.setDoOutput(true);
@@ -177,17 +181,13 @@ public class RemoteQuizAccess {
   }
 
   /**
-   * Reads data from HTTP connection.
-   * 
-   * @param <T>
-   * 
-   * @param connection
-   * 
-   * @param type
-   * 
-   * @return type
-   * 
-   * @throws IOException
+   * Reads JSON data from the HTTP connection's input stream and deserializes it.
+   *
+   * @param <T> The type to deserialize to.
+   * @param connection The HTTP connection to read from.
+   * @param type The class type for deserialization.
+   * @return The deserialized object of type T.
+   * @throws IOException If an I/O error occurs during reading or deserialization.
    */
   private <T> T readData(HttpURLConnection connection, Class<T> type) throws IOException {
     Reader reader = new InputStreamReader(connection.getInputStream(), StandardCharsets.UTF_8);
@@ -197,15 +197,12 @@ public class RemoteQuizAccess {
   }
 
   /**
-   * Opens a HTTP conncetion to URL, using supplied method.
-   * 
-   * @param url
-   * 
-   * @param method
-   * 
-   * @return {@Link java.net.HttpURLConnection}
-   * 
-   * @throws IOException
+   * Opens an HTTP connection to the specified URL with the given method.
+   *
+   * @param url The URL to connect to.
+   * @param method The HTTP method (e.g., "GET", "PUT").
+   * @return The opened HttpURLConnection.
+   * @throws IOException If an I/O error occurs opening the connection.
    */
   private HttpURLConnection openConnection(URL url, String method) throws IOException {
     HttpURLConnection connection = (HttpURLConnection) url.openConnection();
@@ -214,13 +211,13 @@ public class RemoteQuizAccess {
   }
 
   /**
-   * Closes the supplied HTTP connection.
-   * 
-   * @param connection
-   * 
-   * @return @return an {@link Optional}&lt;{@link Integer}&gt;, HTTP response code.
-   * 
-   * @throws IOException
+   * Closes the HTTP connection and checks the response status. Disconnects the connection in a
+   * finally block to ensure it's always closed.
+   *
+   * @param connection The HTTP connection to close.
+   * @return An Optional containing the HTTP status code if not successful (non-2xx), or empty if
+   *     successful (200 or 204).
+   * @throws IOException If an I/O error occurs getting the response code.
    */
   private Optional<Integer> closeConnection(HttpURLConnection connection) throws IOException {
     try {
