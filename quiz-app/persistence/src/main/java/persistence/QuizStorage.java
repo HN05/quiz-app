@@ -49,8 +49,8 @@ public class QuizStorage {
 
   /**
    * Returns a list of the json filenames in the save dir.
-   * 
-   * @return {@link List}&lt;{@link String}&gt;
+   *
+   * @return list of all quiz names
    */
   public List<String> getQuizNameList() {
     return quizList.stream().map(q -> q.getName()).toList();

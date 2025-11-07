@@ -54,20 +54,18 @@ public class RemoteQuizAccess {
     List<String> quizNames = readData(connection, List.class);
     connection.disconnect();
     return quizNames;
-  }
-  
+  }  
+
   /**
    * Make a request to server for a quiz with the supplied name.
-   * 
-   * @param quizName
-   * 
+   *
+   * @param quizName name of quiz to rerieve
    * @return {@Link core.Quiz}
-   * 
-   * @throws IOException
+   * @throws IOException if http status not OK
+   * @throws IllegalArgumentException if quizName is empty  
    */
   public Quiz getRemoteQuiz(String quizName) throws IOException {
     Objects.requireNonNull(quizName);
-
     if (quizName.isEmpty()) {
       throw new IllegalArgumentException("Quiz name can't be empyt in request");
     }
@@ -94,8 +92,12 @@ public class RemoteQuizAccess {
    * 
    * @throws IOException
    */
-  public Optional<Integer> putRemoteQuiz(Quiz quiz) throws IOException {
-    Objects.requireNonNull(quiz);
+  public Optional<Integer> saveRemoteQuiz(Quiz quiz) throws IOException {
+    Objects.requireNonNull(quiz, "quiz cannot be null");
+    if (quiz.getName() == null || quiz.getName().isEmpty()) {
+        throw new IllegalArgumentException("Quiz name cannot be null or empty");
+    }
+
     URL url = getQuizUrl(quiz.getName());
     HttpURLConnection connection = openConnection(url, "PUT");
 
@@ -114,14 +116,12 @@ public class RemoteQuizAccess {
    * @throws IOException
    */
   public Optional<Integer> deleteRemoteQuiz(String quizName) throws IOException {
-    Objects.requireNonNull(quizName);
-
+    Objects.requireNonNull(quizName, "quizName cannot be null");
     if (quizName.isEmpty()) {
-      throw new IllegalArgumentException("Quiz name can't be empyt in request");
+        throw new IllegalArgumentException("quizName cannot be empty");
     }
 
     URL url = getQuizUrl(quizName);
-
     HttpURLConnection connection = openConnection(url, "DELETE");
 
     return closeConnection(connection);
