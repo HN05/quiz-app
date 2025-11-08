@@ -24,9 +24,9 @@ import javafx.stage.Stage;
 import ui.util.RemoteQuizAccess;
 
 /**
- * Controller for the custom FilePicker.fxml dialog. Handles load (list selection) and save (name
- * input) modes for selecting or creating JSON quiz files in the quiz-archive directory. Returns the
- * selected/created file via a quizName property after dialog close.
+ * Controller for the custom QuizPicker.fxml dialog. Handles load, delete (list selection) and save
+ * (name input) modes for selecting or creating quizzes in the remote. Returns the selected/created
+ * quiz via a quizName property after dialog close.
  */
 public class QuizPickerController implements Initializable {
 
@@ -49,10 +49,7 @@ public class QuizPickerController implements Initializable {
 
   // <Grok 4>
 
-  /**
-   * The quizName of the file selection, containing the selected or created file, or empty if
-   * canceled.
-   */
+  /** The quizName of the quiz selected, containing the selected or empty if canceled. */
   private Optional<String> quizName = Optional.empty();
 
   /**
@@ -122,7 +119,7 @@ public class QuizPickerController implements Initializable {
    * Puts the Quiz object in the server.
    *
    * @param quiz The Quiz you want to add. Cannot be empty
-   * @return Returns true if successfull and false otherwise
+   * @return true if successful and false otherwise
    */
   public boolean saveRemoteQuiz(Quiz quiz) {
     Objects.requireNonNull(quiz);
@@ -194,8 +191,6 @@ public class QuizPickerController implements Initializable {
   /**
    * Updates the UI elements based on the current mode (save or load). Configures visibility of
    * load/save sections, button texts, and initializes mode-specific content.
-   *
-   * @throws IOException possible throws IOException from getFileNames
    */
   private void updateUi() {
     titleLabel.setText(isSaveMode ? "Save Quiz" : "Load Quiz");
@@ -226,7 +221,7 @@ public class QuizPickerController implements Initializable {
   /**
    * Retrieves the quizName of the file selection after the dialog is closed.
    *
-   * @return an Optional containing the selected or created File, or empty if the operation was
+   * @return an Optional containing the selected or created Quiz, or empty if the operation was
    *     canceled
    */
   public Optional<String> getQuizName() {
@@ -234,9 +229,9 @@ public class QuizPickerController implements Initializable {
   }
 
   /**
-   * Sets the quizName of the file selection.
+   * Sets the quizName of the quiz selection.
    *
-   * @param newResult the Optional containing the File to set, or empty for no quizName
+   * @param newResult the Optional containing the Quiz to set, or empty for no quizName
    */
   private void setQuizName(Optional<String> newResult) {
     this.quizName = newResult;
@@ -244,8 +239,7 @@ public class QuizPickerController implements Initializable {
 
   /**
    * Handles the selection action (Open in load mode, Save in save mode). Validates input based on
-   * mode, constructs the File, sets the quizName, and closes the dialog. Shows an error alert if
-   * validation fails.
+   * mode, sets the quizName, and closes the dialog. Shows an error alert if validation fails.
    */
   @FXML
   private void handleSelect() {
@@ -254,18 +248,14 @@ public class QuizPickerController implements Initializable {
     if (isSaveMode) {
       String name = quizNameField.getText().trim();
       if (name.isEmpty()) {
-        showAlert(AlertType.ERROR, "Error", "File name cannot be empty.");
-        return;
-      }
-      if (name.toLowerCase().endsWith(".json")) {
-        showAlert(AlertType.ERROR, "Error", "File name should not end with '.json'");
+        showAlert(AlertType.ERROR, "Error", "Quiz name cannot be empty.");
         return;
       }
       setQuizName(Optional.of(name));
     } else { // if get quiz mode
       String name = quizList.getSelectionModel().getSelectedItem();
       if (name == null) {
-        showAlert(AlertType.ERROR, "Error", "No file selected.");
+        showAlert(AlertType.ERROR, "Error", "No quiz selected.");
         return;
       }
       setQuizName(Optional.of(name));
@@ -281,10 +271,7 @@ public class QuizPickerController implements Initializable {
   }
 
   /**
-   * Gets all file names stored on the remote.
-   *
-   * <p>Loads the list of existing JSON files in the save directory into the filesList ListView.
-   * Creates the directory if it does not exist and shows a warning if creation fails.
+   * Gets all quizzes stored on the remote, and loads them into the listView.
    *
    * @throws IOException possibly throws IOException from RemoteQuizAccess.getQuizNamesRemote
    */
