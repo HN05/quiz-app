@@ -106,7 +106,8 @@ public class QuizPickerUtil {
       Optional<Quiz> quiz = quizFactory.createQuiz(quizName.get());
       return controller.saveRemoteQuiz(quiz.get());
     } catch (IllegalArgumentException e) {
-      controller.showAlert(Alert.AlertType.ERROR, "Error", "QuizFactory.createQuiz failed: " + e.getMessage());
+      controller.showAlert(
+          Alert.AlertType.ERROR, "Error", "QuizFactory.createQuiz failed: " + e.getMessage());
       return false;
     }
   }
