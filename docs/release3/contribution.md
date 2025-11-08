@@ -1,6 +1,9 @@
 # Contributions
 
 ## Henrik Nordvik
+I was one of the more experienced members of the group, but i still learned a lot from the project. I tried to pair program a bit, but I found it difficult since if there is an experience gap in the pair it becomes very one sided and goes too fast for the other person. I tried a bit with Thobias, but he likes to use AI while I prefer to write it myself, so that did not work great either. We had very frequent meetings though that enabled me to help the others if they got stuck on something. I showed up for most of the meetings, missed 2-3 due to illness and did some extra work in my spare time
+
+I did most of the project related work like maven, jlink, jpackage, jacaco, scripts and github. I wrote most of the tests except for those in ui, where Thobias wrote a lot. I wrote most of the rest server logic including QuizStorage in persistence and RemoteQuizAccess in ui-util. I also did a lot of refactoring in the codebase like with QuizPlayer. I also wrote quite a bit of the technical documentation like the uml class diagram.
 
 ## Sivert Vårum
 
