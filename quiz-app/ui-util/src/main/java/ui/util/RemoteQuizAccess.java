@@ -71,7 +71,6 @@ public class RemoteQuizAccess {
    */
   public Quiz getRemoteQuiz(String quizName) throws IOException {
     Objects.requireNonNull(quizName);
-
     if (quizName.isEmpty()) {
       throw new IllegalArgumentException("Quiz name can't be empyt in request");
     }
@@ -100,7 +99,7 @@ public class RemoteQuizAccess {
    */
   public Optional<Integer> saveRemoteQuiz(Quiz quiz) throws IOException {
     Objects.requireNonNull(quiz, "quiz cannot be null");
-    if (quiz.getName().isEmpty()) {
+    if (quiz.getName() == null || quiz.getName().isEmpty()) {
         throw new IllegalArgumentException("Quiz name cannot be null or empty");
     }
 
@@ -122,10 +121,9 @@ public class RemoteQuizAccess {
    * @throws IOException If an I/O error occurs.
    */
   public Optional<Integer> deleteRemoteQuiz(String quizName) throws IOException {
-    Objects.requireNonNull(quizName);
-
+    Objects.requireNonNull(quizName, "quizName cannot be null");
     if (quizName.isEmpty()) {
-      throw new IllegalArgumentException("Quiz name can't be empyt in request");
+        throw new IllegalArgumentException("quizName cannot be empty");
     }
 
     URL url = getQuizUrl(quizName);

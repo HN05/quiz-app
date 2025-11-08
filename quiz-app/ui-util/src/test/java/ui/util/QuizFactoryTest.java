@@ -65,7 +65,7 @@ class QuizFactoryTest {
   @DisplayName("adds no questions to factory")
   void testEmptyQuestionList() {
     QuizFactory empty = new QuizFactory();
-    assertTrue(empty.createQuiz("My quiz").isEmpty());
+    assertThrows(IllegalArgumentException.class, () -> empty.createQuiz("My quiz"));
   }
 
   @Test

@@ -12,6 +12,7 @@ import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.Window;
 import ui.util.QuizFactory;
+import ui.util.RemoteQuizAccess;
 
 /**
  * The interface for other code sections to open the Quiz picker. There are three modes: Create, Get
@@ -19,6 +20,8 @@ import ui.util.QuizFactory;
  */
 public class QuizPickerUtil {
   private QuizPickerUtil() {}
+
+  private static RemoteQuizAccess remote = new RemoteQuizAccess();
 
   // <Grok 4>
   /**
@@ -39,7 +42,7 @@ public class QuizPickerUtil {
 
     // Manually create and set controller to avoid potential instantiation issues
     // via FXML
-    QuizPickerController controller = new QuizPickerController();
+    QuizPickerController controller = new QuizPickerController(remote);
     fxmlLoader.setController(controller);
 
     Stage stage = new Stage();
@@ -96,6 +99,7 @@ public class QuizPickerUtil {
 
     Optional<String> quizName = controller.getQuizName();
     if (quizName.isEmpty()) {
+<<<<<<< HEAD
       return false;
     }
 
@@ -106,6 +110,18 @@ public class QuizPickerUtil {
     }
 
     return controller.saveRemoteQuiz(quiz.get());
+=======
+      return false;
+    }
+
+    try {
+      Optional<Quiz> quiz = quizFactory.createQuiz(quizName.get());
+      return controller.saveRemoteQuiz(quiz.get());
+    } catch (IllegalArgumentException e) {
+      controller.showAlert(Alert.AlertType.ERROR, "Error", "QuizFactory.createQuiz failed: " + e.getMessage());
+      return false;
+    }
+>>>>>>> 317-implement-better-ui-tests
   }
 
   /**

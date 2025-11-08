@@ -2,8 +2,14 @@ package ui;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
 
 import java.io.IOException;
+import java.lang.reflect.Field;
+import java.util.List;
+import java.util.Optional;
 import javafx.scene.control.Button;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextArea;
@@ -12,11 +18,13 @@ import javafx.stage.Stage;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.testfx.framework.junit5.ApplicationTest;
+import ui.util.RemoteQuizAccess;
 
 /** Tests the CreateQuiz.fxml + CreateQuizController.java + CreateQuizViewHelper.java. */
 @DisplayName("CreateQuizTest")
 class CreateQuizTest extends ApplicationTest {
 
+  RemoteQuizAccess remote;
   Button addQuestionButton;
   Button removeButton;
   ListView<String> questionsList;
@@ -36,7 +44,19 @@ class CreateQuizTest extends ApplicationTest {
     assertInstanceOf(HomeController.class, controller);
   }
 
-  private void navigateToScreen() {
+  private void mockRemote() throws Exception {
+    // Create mock
+    remote = mock(RemoteQuizAccess.class);
+    when(remote.saveRemoteQuiz(any())).thenReturn(Optional.empty());
+    when(remote.getQuizNamesRemote()).thenReturn(List.of("Quiz1", "Quiz2", "Quiz3"));
+    // Inspired by this:
+    // https://stackoverflow.com/questions/1196192/how-to-read-the-value-of-a-private-field-from-a-different-class-in-java
+    Field field = QuizPickerUtil.class.getDeclaredField("remote");
+    field.setAccessible(true);
+    field.set(null, remote);
+  }
+
+  private void navigateToCreateQuizScreen() {
     clickOn("#createButton");
     assertInstanceOf(CreateQuizController.class, Main.getController());
   }
@@ -89,10 +109,12 @@ class CreateQuizTest extends ApplicationTest {
 
   @Test
   @DisplayName("monotest")
-  void monotest() {
-    navigateToScreen();
+  void monotest() throws Exception {
+    navigateToCreateQuizScreen();
 
     initFields();
+
+    mockRemote();
 
     // try to add empty question
     clickAddQuestion();
@@ -173,54 +195,42 @@ class CreateQuizTest extends ApplicationTest {
     clickOn(questionsList.getItems().get(0));
     clickRemoveButton();
     assertEquals(0, questionsList.getItems().size());
-    // clickOn("#saveButton");
-    // clickOn("OK");
-    // // Verify still in create mode
-    // assertInstanceOf(CreateQuizController.class, Main.getController());
-    //
-    // // 3. tries to save quiz with empty title
-    // // Add a question
-    // fillQuestion("T");
-    // fillOptions();
-    // clickAddQuestion();
-    //
-    // assertEquals(1, questionsList.getItems().size());
-    //
-    // // Leave empty
-    // clickOn("#saveButton");
-    // clickOn("#cancelButton");
-    // // Verify still in create mode
-    // assertInstanceOf(CreateQuizController.class, Main.getController());
-    // // Set title
-    //
-    // // Click save
-    // clickOn("#saveButton");
-    // TextField fileNameField = lookup("#fileNameField").query();
-    // // Verify in save mode
-    // assertEquals("NewQuiz.json", fileNameField.getText());
-    //
-    // // 5. try to set the file name field to emtpy when saving quiz
-    // interact(
-    //     () -> {
-    //       fileNameField.clear();
-    //     });
-    // // Leave empty
-    // clickOn("#selectButton");
-    // clickOn("OK");
-    // // Verify dialog still open
-    // assertInstanceOf(CreateQuizController.class, Main.getController());
-    //
-    // // Then trying to set it to something valid
-    // interact(
-    //     () -> {
-    //       fileNameField.clear();
-    //     });
-    // clickOn("#fileNameField");
-    // write("quiz");
-    // clickOn("#selectButton");
-    // clickOn("OK"); // Dismiss the "Quiz saved successfully!" alert
-    //
-    // // Verify back to home after save
-    // assertInstanceOf(HomeController.class, Main.getController());
+    clickOn("#saveButton");
+    clickOn("#quizNameField");
+    write("test");
+    clickOn("#selectButton");
+    clickOn("OK");
+    // Verify still in create mode
+    assertInstanceOf(CreateQuizController.class, Main.getController());
+
+    // 3. tries to save quiz with questions but cancel
+    // Add a question
+    fillQuestion("T");
+    fillOptions();
+    clickOn("#rb1");
+    clickAddQuestion();
+
+    assertEquals(1, questionsList.getItems().size());
+
+    // Leave empty (test cancel)
+    clickOn("#saveButton");
+    clickOn("#cancelButton");
+    // Verify still in create mode
+    assertInstanceOf(CreateQuizController.class, Main.getController());
+
+    // Click save again to test empty name
+    clickOn("#saveButton");
+    clickOn("#selectButton");
+    clickOn("OK");
+    // Verify still in create mode (implicit, dialog open but main controller unchanged)
+
+    // Then trying to set it to something valid
+    clickOn("#quizNameField");
+    write("quiz");
+    clickOn("#selectButton");
+    clickOn("OK"); // Dismiss the "Quiz saved successfully!" alert
+
+    // Verify back to home after save
+    assertInstanceOf(HomeController.class, Main.getController());
   }
 }

@@ -56,6 +56,18 @@ public class QuizPickerController implements Initializable {
   private Optional<String> quizName = Optional.empty();
 
   /**
+   * Constructs controller with remote object
+   *
+   * @param remote the remote access object used for calling server
+   */
+  @SuppressFBWarnings(
+      value = "EI_EXPOSE_REP2",
+      justification = "It is fine, no way to copy the remote")
+  public QuizPickerController(RemoteQuizAccess remote) {
+    this.remote = remote;
+  }
+
+  /**
    * {@inheritDoc}
    *
    * <p>Initializes the controller after FXML injection. Defaults to load mode and updates the UI
@@ -67,8 +79,6 @@ public class QuizPickerController implements Initializable {
    */
   @Override
   public void initialize(URL location, ResourceBundle resources) {
-    // connect to remote
-    this.remote = new RemoteQuizAccess();
     // Add listener for selection to prefill text field in save mode
     quizList
         .getSelectionModel()
