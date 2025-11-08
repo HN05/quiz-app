@@ -1,12 +1,12 @@
 package ui;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+import core.DummyQuizData;
 import java.io.IOException;
 import java.lang.reflect.Field;
 import java.util.List;
@@ -19,8 +19,6 @@ import javafx.stage.Stage;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.testfx.framework.junit5.ApplicationTest;
-
-import core.DummyQuizData;
 import ui.util.RemoteQuizAccess;
 
 /** Tests the QuizPicker.fxml + QuizPickerController.java + QuizPickerUtil.java. */
@@ -124,7 +122,7 @@ class QuizPickerTest extends ApplicationTest {
     clickOn("#saveButton");
     clickOn("#quizNameField");
     write("Quiz1");
-    clickOn("#selectButton"); 
+    clickOn("#selectButton");
     clickOn("Cancel"); // Dissaprove the "Overwrite Quiz" alert
     clickOn("#saveButton");
     clickOn("#quizNameField");

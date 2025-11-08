@@ -199,6 +199,7 @@ public class CreateQuizController implements Controller, Initializable {
     handleBack();
   }
 
+  /** back to homepage button. */
   @FXML
   public void handleBack() {
     Main.setPage(Main.Page.Home);

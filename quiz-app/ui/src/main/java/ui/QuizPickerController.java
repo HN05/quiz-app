@@ -56,7 +56,7 @@ public class QuizPickerController implements Initializable {
   private Optional<String> quizName = Optional.empty();
 
   /**
-   * Constructs controller with remote object
+   * Constructs controller with remote object.
    *
    * @param remote the remote access object used for calling server
    */
@@ -164,12 +164,13 @@ public class QuizPickerController implements Initializable {
   }
 
   /**
+   * delete a quiz on the server.
+   *
    * @return boolean true when successfully deleted and false
    */
   public boolean deleteRemoteQuiz() {
     if (this.quizName.isEmpty()) {
-      throw new IllegalStateException(
-          "QuizPickerController.quizName is empty when calling QuizPickerController.deleteRemoteQuiz");
+      throw new IllegalStateException("this.quizName is empty when calling this.deleteRemoteQuiz");
     }
 
     Optional<Integer> status = Optional.empty();
@@ -190,7 +191,6 @@ public class QuizPickerController implements Initializable {
   }
 
   // <Grok 4>
-
   /**
    * Updates the UI elements based on the current mode (save or load). Configures visibility of
    * load/save sections, button texts, and initializes mode-specific content.

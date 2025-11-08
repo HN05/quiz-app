@@ -59,7 +59,7 @@ public class RemoteQuizAccess {
     List<String> quizNames = readData(connection, List.class);
     connection.disconnect();
     return quizNames;
-  }  
+  }
 
   /**
    * Fetches a specific quiz from the remote server by its name.
@@ -100,7 +100,7 @@ public class RemoteQuizAccess {
   public Optional<Integer> saveRemoteQuiz(Quiz quiz) throws IOException {
     Objects.requireNonNull(quiz, "quiz cannot be null");
     if (quiz.getName() == null || quiz.getName().isEmpty()) {
-        throw new IllegalArgumentException("Quiz name cannot be null or empty");
+      throw new IllegalArgumentException("Quiz name cannot be null or empty");
     }
 
     URL url = getQuizUrl(quiz.getName());
@@ -123,7 +123,7 @@ public class RemoteQuizAccess {
   public Optional<Integer> deleteRemoteQuiz(String quizName) throws IOException {
     Objects.requireNonNull(quizName, "quizName cannot be null");
     if (quizName.isEmpty()) {
-        throw new IllegalArgumentException("quizName cannot be empty");
+      throw new IllegalArgumentException("quizName cannot be empty");
     }
 
     URL url = getQuizUrl(quizName);

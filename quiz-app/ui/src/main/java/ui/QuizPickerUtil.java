@@ -99,18 +99,6 @@ public class QuizPickerUtil {
 
     Optional<String> quizName = controller.getQuizName();
     if (quizName.isEmpty()) {
-<<<<<<< HEAD
-      return false;
-    }
-
-    Optional<Quiz> quiz = quizFactory.createQuiz(quizName.get());
-    if (quiz.isEmpty()) {
-      controller.showAlert(Alert.AlertType.ERROR, "Error", "QuizFactory.createQuiz failed");
-      return false;
-    }
-
-    return controller.saveRemoteQuiz(quiz.get());
-=======
       return false;
     }
 
@@ -118,10 +106,10 @@ public class QuizPickerUtil {
       Optional<Quiz> quiz = quizFactory.createQuiz(quizName.get());
       return controller.saveRemoteQuiz(quiz.get());
     } catch (IllegalArgumentException e) {
-      controller.showAlert(Alert.AlertType.ERROR, "Error", "QuizFactory.createQuiz failed: " + e.getMessage());
+      controller.showAlert(
+          Alert.AlertType.ERROR, "Error", "QuizFactory.createQuiz failed: " + e.getMessage());
       return false;
     }
->>>>>>> 317-implement-better-ui-tests
   }
 
   /**

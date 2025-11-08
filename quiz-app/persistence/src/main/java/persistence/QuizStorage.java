@@ -22,7 +22,8 @@ public class QuizStorage {
 
   /**
    * Class for loading and saving Quiz objects to/from JSON files.
-   * @param savePath
+   *
+   * @param savePath path to save file
    */
   public QuizStorage(File savePath) {
     Objects.requireNonNull(savePath);
@@ -96,9 +97,7 @@ public class QuizStorage {
     quizList.add(quiz);
   }
 
-  /** 
-   * Delete quiz file. 
-   */
+  /** Delete quiz file. */
   public void delete(String name) throws IOException {
     Optional<Quiz> quiz = getQuiz(name);
     if (quiz.isEmpty()) {
