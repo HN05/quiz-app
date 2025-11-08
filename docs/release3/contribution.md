@@ -1,5 +1,13 @@
 # Contributions
 
+## Henrik Nordvik
+
+## Sivert Vårum
+
+## Thobias Knudsen
+
+## Jonas Kristiansen
+
 ## Jonathan Müller-Grud
 
 I was one of the less experienced members of the group, which limited the parts of the
@@ -23,19 +31,19 @@ the group wherever possible.
 
 ## Erlend Samset
 
-I was one of the less experienced members of the group, which limited the tasks I could 
-take on. For the first delivery, Jonathan and I primarily worked on documentation, 
-making sure our writing accurately reflected the substance of the project. After 
-completing the documentation, we focused on creating tests for the core module. Although 
-this was a challenging task for us, we managed to write several tests with 
-the help of ChatGPT. Our main priority was to learn, so we made sure not to write any 
-code we didn’t understand. This made progress slower, but the understanding we gained 
-through writing the tests likely improved our overall grasp of the project’s code, 
+I was one of the less experienced members of the group, which limited the tasks I could
+take on. For the first delivery, Jonathan and I primarily worked on documentation,
+making sure our writing accurately reflected the substance of the project. After
+completing the documentation, we focused on creating tests for the core module. Although
+this was a challenging task for us, we managed to write several tests with
+the help of ChatGPT. Our main priority was to learn, so we made sure not to write any
+code we didn’t understand. This made progress slower, but the understanding we gained
+through writing the tests likely improved our overall grasp of the project’s code,
 allowing us to contribute more effectively later on.
 
-For the final delivery, we switched pairs, and I worked with Jonas. 
-There was definitely a skill gap between us, but with his additional competence we took 
-on the challenge of implementing the REST API. As our understanding grew, we managed to 
-get the API fully working after a few tweaks, from other members to, the QuizStorage file. 
-Towards the end, I mainly focused on writing and reviewing documentation to best reflect 
+For the final delivery, we switched pairs, and I worked with Jonas.
+There was definitely a skill gap between us, but with his additional competence we took
+on the challenge of implementing the REST API. As our understanding grew, we managed to
+get the API fully working after a few tweaks, from other members to, the QuizStorage file.
+Towards the end, I mainly focused on writing and reviewing documentation to best reflect
 the project and our teamwork.
