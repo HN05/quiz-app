@@ -73,9 +73,7 @@ public class QuizPickerUtil {
    * and return it.
    */
   public static Optional<Quiz> getQuiz(Window window) {
-    if (window == null) {
-      throw new IllegalArgumentException("window is NULL");
-    }
+    Objects.requireNonNull(window);
 
     QuizPickerController controller = showCustomPicker(window, false, "Load Quiz");
     Optional<Quiz> quiz = controller.getRemoteQuiz();
@@ -117,9 +115,7 @@ public class QuizPickerUtil {
    * quiz.
    */
   public static boolean deleteQuiz(Window window) {
-    if (window == null) {
-      throw new IllegalArgumentException("window is NULL");
-    }
+    Objects.requireNonNull(window);
 
     QuizPickerController controller = showCustomPicker(window, false, "Delete Quiz");
     Optional<String> quizName = controller.getQuizName();

@@ -1,6 +1,7 @@
 package ui;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
@@ -17,6 +18,7 @@ import javafx.stage.Stage;
 import javafx.stage.Window;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.function.Executable;
 import org.testfx.framework.junit5.ApplicationTest;
 import org.testfx.util.WaitForAsyncUtils;
 import ui.util.QuizFactory;
@@ -35,20 +37,6 @@ class QuizPickerTest extends ApplicationTest {
     stage.setScene(Main.getScene());
     stage.show();
     window = stage;
-  }
-
-  private void mockRemote() throws Exception {
-    // Create mock
-    remote = mock(RemoteQuizAccess.class);
-    when(remote.saveRemoteQuiz(any())).thenReturn(Optional.empty());
-    when(remote.getQuizNamesRemote()).thenReturn(List.of("Quiz1", "Quiz2", "Quiz3"));
-    when(remote.getRemoteQuiz(null)).thenReturn(DummyQuizData.getDummyQuiz());
-    when(remote.deleteRemoteQuiz(null)).thenReturn(Optional.empty());
-    // Inspired by this:
-    // https://stackoverflow.com/questions/1196192/how-to-read-the-value-of-a-private-field-from-a-different-class-in-java
-    Field field = QuizPickerUtil.class.getDeclaredField("remote");
-    field.setAccessible(true);
-    field.set(null, remote);
   }
 
   @Test
@@ -96,5 +84,36 @@ class QuizPickerTest extends ApplicationTest {
     clickOn("Quiz2");
     clickOn("#selectButton");
     verify(remote).getRemoteQuiz("Quiz2");
+  }
+
+  @Test
+  @DisplayName("Test passing null args")
+  void testNullArgs() {
+    batchAssertThrow(
+        NullPointerException.class,
+        () -> QuizPickerUtil.createQuiz(window, null),
+        () -> QuizPickerUtil.createQuiz(null, new QuizFactory()),
+        () -> QuizPickerUtil.deleteQuiz(null),
+        () -> QuizPickerUtil.getQuiz(null));
+  }
+
+  private void mockRemote() throws Exception {
+    // Create mock
+    remote = mock(RemoteQuizAccess.class);
+    when(remote.saveRemoteQuiz(any())).thenReturn(Optional.empty());
+    when(remote.getQuizNamesRemote()).thenReturn(List.of("Quiz1", "Quiz2", "Quiz3"));
+    when(remote.getRemoteQuiz(null)).thenReturn(DummyQuizData.getDummyQuiz());
+    when(remote.deleteRemoteQuiz(null)).thenReturn(Optional.empty());
+    // Inspired by this:
+    // https://stackoverflow.com/questions/1196192/how-to-read-the-value-of-a-private-field-from-a-different-class-in-java
+    Field field = QuizPickerUtil.class.getDeclaredField("remote");
+    field.setAccessible(true);
+    field.set(null, remote);
+  }
+
+  private <T extends Throwable> void batchAssertThrow(Class<T> exception, Executable... actions) {
+    for (Executable action : actions) {
+      assertThrows(exception, action);
+    }
   }
 }
