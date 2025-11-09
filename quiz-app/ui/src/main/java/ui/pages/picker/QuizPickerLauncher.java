@@ -34,7 +34,7 @@ public class QuizPickerLauncher {
    * @return the controller instance after dialog closes (use getResult() to retrieve selected file)
    */
   private static QuizPickerController showCustomPicker(
-      Window window, boolean isSave, String title) {
+      Window window, QuizPickerController.Mode mode, String title) {
     Objects.requireNonNull(window);
     Objects.requireNonNull(title);
 
@@ -43,7 +43,7 @@ public class QuizPickerLauncher {
 
     // Manually create and set controller to avoid potential instantiation issues
     // via FXML
-    QuizPickerController controller = new QuizPickerController(remote);
+    QuizPickerController controller = new QuizPickerController(remote, mode);
     fxmlLoader.setController(controller);
 
     Stage stage = new Stage();
@@ -57,8 +57,6 @@ public class QuizPickerLauncher {
     } catch (IOException e) {
       throw new RuntimeException("Fxml file not found, app is corrupt");
     }
-
-    controller.setMode(isSave);
 
     Scene scene = new Scene(root, 400, 300);
     stage.setScene(scene);
@@ -76,7 +74,8 @@ public class QuizPickerLauncher {
   public static Optional<Quiz> getQuiz(Window window) {
     Objects.requireNonNull(window);
 
-    QuizPickerController controller = showCustomPicker(window, false, "Load Quiz");
+    QuizPickerController controller =
+        showCustomPicker(window, QuizPickerController.Mode.GET, "Load Quiz");
     Optional<Quiz> quiz = controller.getRemoteQuiz();
     return quiz;
   }
@@ -94,7 +93,8 @@ public class QuizPickerLauncher {
     Objects.requireNonNull(window);
     Objects.requireNonNull(quizFactory);
 
-    QuizPickerController controller = showCustomPicker(window, true, "Save Quiz");
+    QuizPickerController controller =
+        showCustomPicker(window, QuizPickerController.Mode.CREATE, "Save Quiz");
 
     Optional<String> quizName = controller.getQuizName();
     if (quizName.isEmpty()) {
@@ -118,7 +118,8 @@ public class QuizPickerLauncher {
   public static boolean deleteQuiz(Window window) {
     Objects.requireNonNull(window);
 
-    QuizPickerController controller = showCustomPicker(window, false, "Delete Quiz");
+    QuizPickerController controller =
+        showCustomPicker(window, QuizPickerController.Mode.DELETE, "Delete Quiz");
     Optional<String> quizName = controller.getQuizName();
     if (quizName.isEmpty()) {
       System.out.println("No quiz selected in Quiz Picker popup");

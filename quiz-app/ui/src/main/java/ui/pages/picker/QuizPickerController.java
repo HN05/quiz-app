@@ -39,8 +39,19 @@ public class QuizPickerController implements Initializable {
   @FXML private Button selectButton;
   @FXML private Button cancelButton;
 
-  /** Flag indicating whether the dialog is in save mode (true) or load mode (false). */
-  private boolean isSaveMode = false;
+  /** The mode that the picker is in. */
+  public enum Mode {
+    CREATE,
+    GET,
+    DELETE;
+
+    public boolean isCreateMode() {
+      return this == CREATE;
+    }
+  }
+
+  /** Indicating whether the dialog is in save mode, get mode or delete mode . */
+  private Mode mode;
 
   /** The dialog stage for setting owner and modality. */
   private Stage stage;
@@ -61,8 +72,9 @@ public class QuizPickerController implements Initializable {
   @SuppressFBWarnings(
       value = "EI_EXPOSE_REP2",
       justification = "It is fine, no way to copy the remote")
-  public QuizPickerController(RemoteQuizAccess remote) {
+  public QuizPickerController(RemoteQuizAccess remote, Mode mode) {
     this.remote = remote;
+    this.mode = mode;
   }
 
   /**
@@ -83,22 +95,11 @@ public class QuizPickerController implements Initializable {
         .selectedItemProperty()
         .addListener(
             (observable, oldValue, newValue) -> {
-              if (newValue != null && isSaveMode) {
+              if (newValue != null && mode == Mode.CREATE) {
                 quizNameField.setText(newValue);
               }
             });
 
-    updateUi();
-  }
-
-  /**
-   * Sets the mode of the dialog to either save (true) or load (false) and updates the UI to reflect
-   * the change.
-   *
-   * @param isSave true for save mode, false for load mode
-   */
-  public void setMode(boolean isSave) {
-    isSaveMode = isSave;
     updateUi();
   }
 
@@ -190,16 +191,29 @@ public class QuizPickerController implements Initializable {
     return true;
   }
 
+  private String getTitle() {
+    switch (mode) {
+      case CREATE:
+        return "Create Quiz";
+      case DELETE:
+        return "Delete Quiz";
+      case GET:
+        return "Get Quiz";
+      default:
+        throw new IllegalStateException("Not all modes are covered");
+    }
+  }
+
   // <Grok 4>
   /**
    * Updates the UI elements based on the current mode (save or load). Configures visibility of
    * load/save sections, button texts, and initializes mode-specific content.
    */
   private void updateUi() {
-    titleLabel.setText(isSaveMode ? "Save Quiz" : "Load Quiz");
+    titleLabel.setText(getTitle());
     loadVbox.setVisible(true); // Always show list (for selection in load, browsing in save)
-    saveVbox.setVisible(isSaveMode); // Text field only in save mode
-    if (isSaveMode) {
+    saveVbox.setVisible(mode.isCreateMode()); // Text field only in save mode
+    if (mode.isCreateMode()) {
       quizNameField.setText(""); // Start empty; selection will prefill
     }
     try {
@@ -249,14 +263,14 @@ public class QuizPickerController implements Initializable {
   private void handleSelect() {
 
     // if add quiz mode
-    if (isSaveMode) {
+    if (mode == Mode.CREATE) {
       String name = quizNameField.getText().trim();
       if (name.isEmpty()) {
         DialogUtil.showAlert(AlertType.ERROR, "Error", "Quiz name cannot be empty.");
         return;
       }
       setQuizName(Optional.of(name));
-    } else { // if get quiz mode
+    } else {
       String name = quizList.getSelectionModel().getSelectedItem();
       if (name == null) {
         DialogUtil.showAlert(AlertType.ERROR, "Error", "No quiz selected.");

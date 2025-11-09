@@ -3,6 +3,7 @@ package ui;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
 
+/** Static helper class for displaying alerts. */
 public class DialogUtil {
   private DialogUtil() {}
 
