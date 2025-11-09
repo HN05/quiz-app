@@ -21,6 +21,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.function.Executable;
 import org.testfx.framework.junit5.ApplicationTest;
 import org.testfx.util.WaitForAsyncUtils;
+import ui.pages.picker.QuizPickerUtil;
 import ui.util.QuizFactory;
 import ui.util.RemoteQuizAccess;
 

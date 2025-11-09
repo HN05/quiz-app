@@ -1,6 +1,6 @@
 // <Grok 4>
 
-package ui;
+package ui.pages.picker;
 
 import core.Quiz;
 import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;

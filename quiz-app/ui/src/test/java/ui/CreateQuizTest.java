@@ -18,6 +18,9 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.mockito.MockedStatic;
 import org.testfx.framework.junit5.ApplicationTest;
+import ui.pages.HomeController;
+import ui.pages.create.CreateQuizController;
+import ui.pages.picker.QuizPickerUtil;
 
 /** Tests the CreateQuiz.fxml + CreateQuizController.java + CreateQuizViewHelper.java. */
 @DisplayName("CreateQuizTest")

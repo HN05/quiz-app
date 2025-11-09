@@ -1,4 +1,4 @@
-package ui;
+package ui.pages.picker;
 
 import core.Quiz;
 import java.io.IOException;
