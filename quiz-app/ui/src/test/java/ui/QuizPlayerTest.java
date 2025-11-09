@@ -4,6 +4,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.mockStatic;
 
 import core.DummyQuizData;
 import core.Option;
@@ -12,19 +14,23 @@ import core.Quiz;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.Random;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.stage.Stage;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.mockito.MockedStatic;
 import org.testfx.framework.junit5.ApplicationTest;
 import ui.util.QuizSession;
 
 /** Tests the QuizPlayer.fxml + QuizPlayerController.java + QuizPlayerViewHelper.java. */
 @DisplayName("QuizPlayerTest")
 class QuizPlayerTest extends ApplicationTest {
-
+  MockedStatic<QuizPickerUtil> quizPicker;
   Quiz dummyQuiz;
   Label feedbackLabel;
   Button nextButton;
@@ -35,15 +41,49 @@ class QuizPlayerTest extends ApplicationTest {
 
   @Override
   public void start(Stage stage) throws IOException {
-    Main.setup();
     dummyQuiz = DummyQuizData.getDummyQuiz();
-    QuizSession session = QuizSession.getInstance();
-    session.setQuiz(dummyQuiz);
-    Main.setPage(Main.Page.QuizPlayer);
+    quizPicker = mockStatic(QuizPickerUtil.class);
+    quizPicker.when(() -> QuizPickerUtil.getQuiz(any())).thenReturn(Optional.of(dummyQuiz));
+
+    Main.setup();
     stage.setScene(Main.getScene());
     stage.show();
     Controller controller = Main.getController();
-    assertInstanceOf(QuizPlayerController.class, controller);
+    assertInstanceOf(HomeController.class, controller);
+  }
+
+  @BeforeEach
+  void navigateToPlayQuiz() {
+    clickOn("#loadButton");
+    assertInstanceOf(QuizPlayerController.class, Main.getController());
+    initFields();
+  }
+
+  @Test
+  void monotest() {
+    assertNotEquals(correctString, feedbackLabel.getText());
+    assertNotEquals(wrongString, feedbackLabel.getText());
+
+    double correctPercent = rand.nextDouble();
+    int amount = QuizSession.getInstance().getTotalQuestions();
+    int amountCorrect = (int) (amount * correctPercent);
+    for (int i = 0; i < amount; i++) {
+      clickAnswer(i < amountCorrect);
+    }
+
+    Label finalAnswer = lookup("#questionHeader").query();
+    int totalScore = amount * 100;
+    int correctScore = amountCorrect * 100;
+    boolean correct = finalAnswer.getText().contains(correctScore + "/" + totalScore);
+    assertTrue(correct);
+    interact(nextButton::fire);
+
+    assertInstanceOf(HomeController.class, Main.getController());
+  }
+
+  @AfterEach
+  void closeMock() {
+    quizPicker.close();
   }
 
   private void initFields() {
@@ -52,13 +92,6 @@ class QuizPlayerTest extends ApplicationTest {
     for (int i = 1; i < 5; i++) {
       answerButtons.add(lookup("#answer" + i).query());
     }
-  }
-
-  private void clickNext() {
-    interact(
-        () -> {
-          nextButton.fire();
-        });
   }
 
   private void clickAnswerElement(int index) {
@@ -82,29 +115,6 @@ class QuizPlayerTest extends ApplicationTest {
     clickAnswerElement(index);
     assertEquals(correct ? correctString : wrongString, feedbackLabel.getText());
 
-    clickNext();
-  }
-
-  @Test
-  void monotest() {
-    initFields();
-    assertNotEquals(correctString, feedbackLabel.getText());
-    assertNotEquals(wrongString, feedbackLabel.getText());
-
-    double correctPercent = rand.nextDouble();
-    int amount = QuizSession.getInstance().getTotalQuestions();
-    int amountCorrect = (int) (amount * correctPercent);
-    for (int i = 0; i < amount; i++) {
-      clickAnswer(i < amountCorrect);
-    }
-
-    Label finalAnswer = lookup("#questionHeader").query();
-    int totalScore = amount * 100;
-    int correctScore = amountCorrect * 100;
-    boolean correct = finalAnswer.getText().contains(correctScore + "/" + totalScore);
-    assertTrue(correct);
-    clickNext();
-
-    assertInstanceOf(HomeController.class, Main.getController());
+    interact(nextButton::fire);
   }
 }

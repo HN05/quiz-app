@@ -169,7 +169,7 @@ public class QuizFactory {
       throw new IllegalArgumentException("Quiz name can't be empty");
     }
     if (questions.size() == 0) {
-      return Optional.empty();
+      throw new IllegalArgumentException("Quiz cannot have no questions");
     }
     return Optional.of(new Quiz(questions, name));
   }
