@@ -35,6 +35,7 @@ public class CreateQuizViewHelper {
   private ToggleGroup toggleGroup;
   private Button removeButton;
   private Button addQuestionButton;
+  private static final int OPTION_COUNT = 4;
 
   // <Grok 4>
   /**
@@ -62,11 +63,11 @@ public class CreateQuizViewHelper {
       Button removeButton,
       Button addQuestionButton) {
 
-    if (options.size() != 4) {
-      throw new IllegalArgumentException("options must be of length 4");
+    if (options.size() != OPTION_COUNT) {
+      throw new IllegalArgumentException("options must be of length " + OPTION_COUNT);
     }
-    if (correctOptionButtons.size() != 4) {
-      throw new IllegalArgumentException("correctOptionButtons must be of length 4");
+    if (correctOptionButtons.size() != OPTION_COUNT) {
+      throw new IllegalArgumentException("correctOptionButtons must be of length " + OPTION_COUNT);
     }
 
     this.options = options;
@@ -137,6 +138,9 @@ public class CreateQuizViewHelper {
   // <\Grok 4>
   public void loadQuestion(Question question) {
     Option[] options = question.getOptions();
+    if (options.length != OPTION_COUNT) {
+      throw new IllegalArgumentException("");
+    }
     UUID correctId = question.getCorrectOptionId();
     for (int i = 0; i < options.length; i++) {
       Option option = options[i];
