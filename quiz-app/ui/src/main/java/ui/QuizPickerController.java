@@ -261,7 +261,7 @@ public class QuizPickerController implements Initializable {
       setQuizName(Optional.of(name));
     }
 
-    stage.close();
+    handleCancel();
   }
 
   /** Handles the cancel action by closing the dialog without setting a quizName. */
