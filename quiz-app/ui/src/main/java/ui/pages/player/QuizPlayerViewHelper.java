@@ -1,4 +1,4 @@
-package ui;
+package ui.pages.player;
 
 import core.Option;
 import core.Question;

@@ -25,6 +25,9 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.mockito.MockedStatic;
 import org.testfx.framework.junit5.ApplicationTest;
+import ui.pages.HomeController;
+import ui.pages.picker.QuizPickerUtil;
+import ui.pages.player.QuizPlayerController;
 import ui.util.QuizSession;
 
 /** Tests the QuizPlayer.fxml + QuizPlayerController.java + QuizPlayerViewHelper.java. */
