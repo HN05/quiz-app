@@ -1,6 +1,6 @@
 // <Grok 4>
 
-package ui;
+package ui.pages.create;
 
 import java.net.URL;
 import java.util.Arrays;
@@ -17,6 +17,10 @@ import javafx.scene.control.ListView;
 import javafx.scene.control.RadioButton;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
+import ui.Controller;
+import ui.DialogUtil;
+import ui.Main;
+import ui.pages.picker.QuizPickerUtil;
 import ui.util.QuizFactory;
 
 /**
@@ -209,7 +213,7 @@ public class CreateQuizController implements Controller, Initializable {
     handleBack();
   }
 
-  /** back to homepage button. */
+  /** Handles when user clicks back button and moves to HomePage. */
   @FXML
   public void handleBack() {
     Main.setPage(Main.Page.Home);

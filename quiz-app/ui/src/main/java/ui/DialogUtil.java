@@ -5,7 +5,7 @@ import javafx.scene.control.Alert.AlertType;
 import javafx.stage.Window;
 
 public class DialogUtil {
-  private DialogUtil() {}  
+  private DialogUtil() {}
 
   /**
    * Displays a modal alert dialog with the specified type, title, and content text. Sets the dialog

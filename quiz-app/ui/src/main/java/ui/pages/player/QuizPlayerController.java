@@ -1,4 +1,4 @@
-package ui;
+package ui.pages.player;
 
 import core.Option;
 import core.Question;
@@ -12,6 +12,8 @@ import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import ui.Controller;
+import ui.Main;
 import ui.util.QuizSession;
 
 // <Grok 4>

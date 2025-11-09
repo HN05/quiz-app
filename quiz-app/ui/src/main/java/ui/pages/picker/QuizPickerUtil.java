@@ -1,4 +1,4 @@
-package ui;
+package ui.pages.picker;
 
 import core.Quiz;
 import java.io.IOException;
@@ -11,6 +11,7 @@ import javafx.scene.control.Alert;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.Window;
+import ui.DialogUtil;
 import ui.util.QuizFactory;
 import ui.util.RemoteQuizAccess;
 
@@ -73,9 +74,7 @@ public class QuizPickerUtil {
    * and return it.
    */
   public static Optional<Quiz> getQuiz(Window window) {
-    if (window == null) {
-      throw new IllegalArgumentException("window is NULL");
-    }
+    Objects.requireNonNull(window);
 
     QuizPickerController controller = showCustomPicker(window, false, "Load Quiz");
     Optional<Quiz> quiz = controller.getRemoteQuiz();
@@ -117,9 +116,7 @@ public class QuizPickerUtil {
    * quiz.
    */
   public static boolean deleteQuiz(Window window) {
-    if (window == null) {
-      throw new IllegalArgumentException("window is NULL");
-    }
+    Objects.requireNonNull(window);
 
     QuizPickerController controller = showCustomPicker(window, false, "Delete Quiz");
     Optional<String> quizName = controller.getQuizName();

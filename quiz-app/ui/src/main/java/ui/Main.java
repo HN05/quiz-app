@@ -16,7 +16,7 @@ public class Main extends Application {
   private static Controller controller = null;
 
   /** All possible pages for main window. */
-  enum Page {
+  public enum Page {
     Home,
     CreateQuiz,
     QuizPlayer
@@ -58,7 +58,12 @@ public class Main extends Application {
     scene = new Scene(loadFxml("Home"), 600, 700);
   }
 
-  static void setPage(Page page) {
+  /**
+   * Navigates the main window to a page.
+   *
+   * @param page the page to navigate to
+   */
+  public static void setPage(Page page) {
     try {
       scene.setRoot(loadFxml(page.name()));
     } catch (IOException e) {

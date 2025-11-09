@@ -1,9 +1,12 @@
-package ui;
+package ui.pages;
 
 import core.Quiz;
 import java.util.Optional;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
+import ui.Controller;
+import ui.Main;
+import ui.pages.picker.QuizPickerUtil;
 import ui.util.QuizSession;
 
 // <Grok 4>

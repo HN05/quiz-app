@@ -23,7 +23,7 @@ public class QuizStorage {
   /**
    * Class for loading and saving Quiz objects to/from JSON files.
    *
-   * @param savePath path to save file
+   * @param savePath the folder where the files are saved
    */
   public QuizStorage(File savePath) {
     Objects.requireNonNull(savePath);
@@ -49,7 +49,7 @@ public class QuizStorage {
   }
 
   /**
-   * Returns a list of the json filenames in the save dir.
+   * Gets the name of all quizzes.
    *
    * @return list of all quiz names
    */
