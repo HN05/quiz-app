@@ -71,7 +71,7 @@ public class QuizBackendService {
       quizStorage.save(quiz);
     } catch (IOException e) {
       throw new ResponseStatusException(
-          HttpStatus.BAD_REQUEST, "Failed to save quiz: " + e.getMessage());
+          HttpStatus.INTERNAL_SERVER_ERROR, "Failed to save quiz: " + e.getMessage());
     }
   }
 
