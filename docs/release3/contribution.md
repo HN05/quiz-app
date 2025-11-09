@@ -11,6 +11,10 @@ I did most of the project related work like maven, jlink, jpackage, jacaco, scri
 
 ## Jonas Kristiansen
 
+I was elected the Scrum Master role early, keeping a clear overview of backlog and progress, prioritizing work, making sure we met our requierments, planned extra meetings and negotiated what needed to be. While I consider my coding skills middle-of-the-pack, I consistently added value through structure, communication, quality focus, and reliable follow-through. As the project progressed, my confidence in implementing features grew steadily, and I began taking on more complex tasks.
+
+In the first delivery, I built basic JavaFX views with simple CSS, defined user stories, and set up initial JaCoCo coverage. In the second delivery, I pair-programmed with Sivert to implement the persistence layer (saving/loading quiz data) and tests for both core and persistence. In the third delivery, Erlend and I spent significant time understanding the REST API; resource modeling, HTTP methods, status codes and expected behavior, before implementing the server together. I also contributed substantial documentation, including architecture notes and delivery notes.
+
 ## Jonathan Müller-Grud
 
 I was one of the less experienced members of the group, which limited the parts of the
