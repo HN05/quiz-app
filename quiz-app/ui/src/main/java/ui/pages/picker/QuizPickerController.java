@@ -22,6 +22,7 @@ import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
+import ui.DialogUtil;
 
 /**
  * Controller for the custom QuizPicker.fxml dialog. Handles load, delete (list selection) and save
@@ -38,8 +39,19 @@ public class QuizPickerController implements Initializable {
   @FXML private Button selectButton;
   @FXML private Button cancelButton;
 
-  /** Flag indicating whether the dialog is in save mode (true) or load mode (false). */
-  private boolean isSaveMode = false;
+  /** The mode that the picker is in. */
+  public enum Mode {
+    CREATE,
+    GET,
+    DELETE;
+
+    public boolean isCreateMode() {
+      return this == CREATE;
+    }
+  }
+
+  /** Indicating whether the dialog is in save mode, get mode or delete mode . */
+  private Mode mode;
 
   /** The dialog stage for setting owner and modality. */
   private Stage stage;
@@ -60,8 +72,9 @@ public class QuizPickerController implements Initializable {
   @SuppressFBWarnings(
       value = "EI_EXPOSE_REP2",
       justification = "It is fine, no way to copy the remote")
-  public QuizPickerController(RemoteQuizAccess remote) {
+  public QuizPickerController(RemoteQuizAccess remote, Mode mode) {
     this.remote = remote;
+    this.mode = mode;
   }
 
   /**
@@ -82,22 +95,11 @@ public class QuizPickerController implements Initializable {
         .selectedItemProperty()
         .addListener(
             (observable, oldValue, newValue) -> {
-              if (newValue != null && isSaveMode) {
+              if (newValue != null && mode == Mode.CREATE) {
                 quizNameField.setText(newValue);
               }
             });
 
-    updateUi();
-  }
-
-  /**
-   * Sets the mode of the dialog to either save (true) or load (false) and updates the UI to reflect
-   * the change.
-   *
-   * @param isSave true for save mode, false for load mode
-   */
-  public void setMode(boolean isSave) {
-    isSaveMode = isSave;
     updateUi();
   }
 
@@ -106,10 +108,16 @@ public class QuizPickerController implements Initializable {
   public Optional<Quiz> getRemoteQuiz() {
     if (quizName.isPresent()) {
       try {
-        Optional<Quiz> optionalQuiz = Optional.ofNullable(remote.getRemoteQuiz(quizName.get()));
-        return optionalQuiz;
+        Quiz quiz = remote.getRemoteQuiz(quizName.get());
+        return Optional.ofNullable(quiz);
       } catch (IOException e) {
-        showAlert(AlertType.ERROR, "RemoteQuizAccess.getRemoteQuiz Failed", "Unknown error");
+        String msg = switch (e.getMessage()) {
+          case "Connection refused" -> "Server is offline—check if it's running.";
+          case "Not found" -> "Quiz not found on server.";
+          default -> "Network error: " + e.getMessage();
+        };
+        DialogUtil.showAlert(AlertType.ERROR, "Load Failed", msg);
+        return Optional.empty();
       }
     }
     return Optional.empty();
@@ -154,9 +162,10 @@ public class QuizPickerController implements Initializable {
       return false;
     }
     if (status.isPresent()) {
-      showAlert(Alert.AlertType.ERROR, "Error", "Failed to create quiz: " + status.get());
+      DialogUtil.showAlert(
+          Alert.AlertType.ERROR, "Error", "Failed to create quiz: " + status.get());
     }
-    showAlert(AlertType.INFORMATION, "Create Quiz Status", "Success! Quiz created");
+    DialogUtil.showAlert(AlertType.INFORMATION, "Create Quiz Status", "Success! Quiz created");
     return status.isEmpty();
   }
 
@@ -177,33 +186,46 @@ public class QuizPickerController implements Initializable {
       return false;
     }
     if (status.isPresent()) {
-      showAlert(
+      DialogUtil.showAlert(
           AlertType.WARNING,
           "QuizPickerController.deleteRemoteQuiz Failed",
           "Failed to delete quiz with HTTP kode: " + status.get());
       return false;
     }
-    showAlert(AlertType.INFORMATION, "Delete Quiz Status", "Success! Quiz deleted");
+    DialogUtil.showAlert(AlertType.INFORMATION, "Delete Quiz Status", "Success! Quiz deleted");
     return true;
   }
 
-  // <Grok 4>
+  private String getTitle() {
+    switch (mode) {
+      case CREATE:
+        return "Create Quiz";
+      case DELETE:
+        return "Delete Quiz";
+      case GET:
+        return "Get Quiz";
+      default:
+        throw new IllegalStateException("Not all modes are covered");
+    }
+  }
 
+  // <Grok 4>
   /**
    * Updates the UI elements based on the current mode (save or load). Configures visibility of
    * load/save sections, button texts, and initializes mode-specific content.
    */
   private void updateUi() {
-    titleLabel.setText(isSaveMode ? "Save Quiz" : "Load Quiz");
+    titleLabel.setText(getTitle());
     loadVbox.setVisible(true); // Always show list (for selection in load, browsing in save)
-    saveVbox.setVisible(isSaveMode); // Text field only in save mode
-    if (isSaveMode) {
+    saveVbox.setVisible(mode.isCreateMode()); // Text field only in save mode
+    if (mode.isCreateMode()) {
       quizNameField.setText(""); // Start empty; selection will prefill
     }
     try {
       updateQuizList();
     } catch (IOException e) {
-      showAlert(AlertType.ERROR, "Could not fetch quizzes", "Check that the server is running");
+      DialogUtil.showAlert(
+          AlertType.ERROR, "Could not fetch quizzes", "Check that the server is running");
     }
   }
 
@@ -246,17 +268,17 @@ public class QuizPickerController implements Initializable {
   private void handleSelect() {
 
     // if add quiz mode
-    if (isSaveMode) {
+    if (mode == Mode.CREATE) {
       String name = quizNameField.getText().trim();
       if (name.isEmpty()) {
-        showAlert(AlertType.ERROR, "Error", "Quiz name cannot be empty.");
+        DialogUtil.showAlert(AlertType.ERROR, "Error", "Quiz name cannot be empty.");
         return;
       }
       setQuizName(Optional.of(name));
-    } else { // if get quiz mode
+    } else {
       String name = quizList.getSelectionModel().getSelectedItem();
       if (name == null) {
-        showAlert(AlertType.ERROR, "Error", "No quiz selected.");
+        DialogUtil.showAlert(AlertType.ERROR, "Error", "No quiz selected.");
         return;
       }
       setQuizName(Optional.of(name));
@@ -284,27 +306,4 @@ public class QuizPickerController implements Initializable {
       quizList.getItems().add(name);
     }
   }
-
-  // <Grok 4>
-
-  /**
-   * Displays a modal alert dialog with the specified type, title, and content text. Sets the dialog
-   * owner to the current stage if available.
-   *
-   * @param type the AlertType (e.g., ERROR, WARNING)
-   * @param title the title of the alert
-   * @param content the content text to display
-   */
-  public void showAlert(AlertType type, String title, String content) {
-    Alert alert = new Alert(type);
-    alert.setTitle(title);
-    alert.setHeaderText(null);
-    alert.setContentText(content);
-    if (stage != null) {
-      alert.initOwner(stage);
-    }
-    alert.show();
-  }
 }
-
-// </Grok 4>

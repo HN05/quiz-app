@@ -6,21 +6,22 @@ import client.logic.QuizFactory;
 import java.net.URL;
 import java.util.Arrays;
 import java.util.HashSet;
+import java.util.Optional;
 import java.util.ResourceBundle;
 import java.util.Set;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Alert;
-import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Button;
 import javafx.scene.control.ListView;
 import javafx.scene.control.RadioButton;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import ui.Controller;
+import ui.DialogUtil;
 import ui.Main;
-import ui.pages.picker.QuizPickerUtil;
+import ui.pages.picker.QuizPickerLauncher;
 
 /**
  * Controller for the CreateQuiz.fxml view, responsible for handling user interactions during quiz
@@ -81,6 +82,53 @@ public class CreateQuizController implements Controller, Initializable {
         .addListener((unused1, unused2, newValue) -> editingIndexChanged(newValue == null));
   }
 
+  /**
+   * Validates and cleans question inputs. Returns empty Optional on error (with alert shown).
+   *
+   * @return Optional of cleaned options and correct index if valid
+   */
+  private Optional<ValidatedQuestionInput> validateAndCleanQuestion(
+      String questionText, String[] optionTexts, int correctIndex) {
+    if (questionText.isEmpty()) {
+      DialogUtil.showAlert(Alert.AlertType.ERROR, "Error", "Question text is empty");
+      return Optional.empty();
+    }
+
+    long nonEmptyCount = Arrays.stream(optionTexts).filter(s -> !s.isEmpty()).count();
+    if (nonEmptyCount < 2) {
+      DialogUtil.showAlert(Alert.AlertType.ERROR, "Error", "At least 2 options must have text.");
+      return Optional.empty();
+    }
+
+    if (optionTexts[correctIndex].isEmpty()) {
+      DialogUtil.showAlert(
+          Alert.AlertType.WARNING, "Answer cannot be empty", "Answer cannot be empty");
+      return Optional.empty();
+    }
+
+    String[] cleaned = Arrays.stream(optionTexts).filter(s -> !s.isEmpty()).toArray(String[]::new);
+
+    Set<String> unique = new HashSet<>(Arrays.asList(cleaned));
+    if (unique.size() != cleaned.length) {
+      DialogUtil.showAlert(Alert.AlertType.WARNING, "Error", "Two options cannot be identical");
+      return Optional.empty();
+    }
+
+    // Map correctIndex to new cleaned array index (since we filter empties)
+    int adjustedCorrectIndex = 0;
+    for (int i = 0; i <= correctIndex; i++) {
+      if (!optionTexts[i].isEmpty()) {
+        adjustedCorrectIndex++;
+      }
+    }
+    adjustedCorrectIndex--; // Adjust for 0-based
+
+    return Optional.of(new ValidatedQuestionInput(questionText, cleaned, adjustedCorrectIndex));
+  }
+
+  // Simple record for return value
+  record ValidatedQuestionInput(String text, String[] options, int correctIndex) {}
+
   // <Grok 4>
   /**
    * Handles changes in the selected question in the list view. Clears editing mode if no item is
@@ -110,62 +158,25 @@ public class CreateQuizController implements Controller, Initializable {
 
   // <Grok 4>
   /**
-   * Handles the "Add Question" or "Update Question" button click. Validates the question text and
-   * options (at least two non-empty), determines the correct answer, adds or updates the question
-   * in the factory, refreshes the list, and clears the form.
+   * Handles the "Add Question" button click. Validates the question text and options, determines
+   * the correct answer, adds the question in the factory, refreshes the list, and clears the form.
    *
    * @param event the action event from the button click
    */
   @FXML
   public void handleAddQuestion(ActionEvent event) {
     String questionText = questionTextArea.getText().trim();
-    if (questionText.isEmpty()) {
-      viewHelper.showAlert(Alert.AlertType.ERROR, "Error", "Question text is empty");
-      return;
-    }
-    // </Grok 4>
-
     String[] optionTexts = viewHelper.getOptionTexts();
-
-    // <Grok 4>
-    // Check at least 2 options have text
-    int nonEmptyOptions = 0;
-    for (String option : optionTexts) {
-      if (!option.isEmpty()) {
-        nonEmptyOptions++;
-      }
-    }
-    if (nonEmptyOptions < 2) {
-      viewHelper.showAlert(Alert.AlertType.ERROR, "Error", "At least 2 options must have text.");
-      return;
-    }
-    // </Grok 4>
-
-    String[] cleanedOptions = new String[nonEmptyOptions];
-    int index = 0;
-    for (String option : optionTexts) {
-      if (!option.isEmpty()) {
-        cleanedOptions[index] = option;
-        index++;
-      }
-    }
-    // Determine correct option ID based on radio button
     int correctIndex = viewHelper.getCorrectIndex();
-    if (optionTexts[correctIndex].equals("")) {
-      viewHelper.showAlert(AlertType.WARNING, "Error", "Correct answer cannot be empty");
+
+    Optional<ValidatedQuestionInput> validated =
+        validateAndCleanQuestion(questionText, optionTexts, correctIndex);
+    if (validated.isEmpty()) {
       return;
     }
 
-    // Checkes if two option texts are identical
-    Set<String> uniqueOptions = new HashSet<>(Arrays.asList(cleanedOptions));
-    if (uniqueOptions.size() != cleanedOptions.length) {
-      viewHelper.showAlert(AlertType.WARNING, "Error", "Two options cannot be identical");
-      return;
-    }
-
-    factory.addQuestion(questionText, cleanedOptions, correctIndex);
-
-    // <Grok 4>
+    ValidatedQuestionInput input = validated.get();
+    factory.addQuestion(input.text(), input.options(), input.correctIndex());
     updateListView();
     clearEditingMode();
     questionsList.getSelectionModel().clearSelection();
@@ -194,7 +205,7 @@ public class CreateQuizController implements Controller, Initializable {
   @FXML
   public void handleSaveQuiz() {
 
-    boolean result = QuizPickerUtil.createQuiz(saveButton.getScene().getWindow(), factory);
+    boolean result = QuizPickerLauncher.createQuiz(saveButton.getScene().getWindow(), factory);
     if (!result) {
       return;
     }
