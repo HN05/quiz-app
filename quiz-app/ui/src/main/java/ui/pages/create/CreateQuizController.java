@@ -21,7 +21,7 @@ import javafx.scene.control.TextField;
 import ui.Controller;
 import ui.DialogUtil;
 import ui.Main;
-import ui.pages.picker.QuizPickerUtil;
+import ui.pages.picker.QuizPickerLauncher;
 
 /**
  * Controller for the CreateQuiz.fxml view, responsible for handling user interactions during quiz
@@ -205,7 +205,7 @@ public class CreateQuizController implements Controller, Initializable {
   @FXML
   public void handleSaveQuiz() {
 
-    boolean result = QuizPickerUtil.createQuiz(saveButton.getScene().getWindow(), factory);
+    boolean result = QuizPickerLauncher.createQuiz(saveButton.getScene().getWindow(), factory);
     if (!result) {
       return;
     }

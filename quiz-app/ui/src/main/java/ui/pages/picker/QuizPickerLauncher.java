@@ -19,8 +19,8 @@ import ui.DialogUtil;
  * The interface for other code sections to open the Quiz picker. There are three modes: Create, Get
  * and Delete.
  */
-public class QuizPickerUtil {
-  private QuizPickerUtil() {}
+public class QuizPickerLauncher {
+  private QuizPickerLauncher() {}
 
   private static RemoteQuizAccess remote = new RemoteQuizAccess();
 
@@ -39,7 +39,7 @@ public class QuizPickerUtil {
     Objects.requireNonNull(title);
 
     String resource = "/QuizPicker.fxml";
-    FXMLLoader fxmlLoader = new FXMLLoader(QuizPickerUtil.class.getResource(resource));
+    FXMLLoader fxmlLoader = new FXMLLoader(QuizPickerLauncher.class.getResource(resource));
 
     // Manually create and set controller to avoid potential instantiation issues
     // via FXML
