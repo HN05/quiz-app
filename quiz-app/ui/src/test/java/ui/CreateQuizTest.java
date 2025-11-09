@@ -118,6 +118,7 @@ class CreateQuizTest extends ApplicationTest {
 
     // try to add empty question
     clickAddQuestion();
+    sleep(200);
     clickOn("OK");
     assertEquals(0, questionsList.getItems().size());
 
@@ -129,6 +130,7 @@ class CreateQuizTest extends ApplicationTest {
     // options 2,3,4 empty
     clickAddQuestion();
 
+    sleep(200);
     clickOn("OK");
     assertEquals(0, questionsList.getItems().size());
 

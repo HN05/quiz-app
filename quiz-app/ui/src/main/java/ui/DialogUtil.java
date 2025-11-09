@@ -20,13 +20,7 @@ public class DialogUtil {
     alert.setTitle(title);
     alert.setContentText(content);
     alert.setHeaderText(null);
-    
-    // Non-blocking in tests to avoid FX thread deadlock
-    if (Boolean.getBoolean("testfx.nonblocking.dialogs")) {
-      alert.show();  // Lets FX thread continue; test can interact
-    } else {
-      alert.showAndWait();  // Blocking for prod UX
-    }
+    alert.show();
   }
 
   public static void showAlert(AlertType type, String title, String content) {
