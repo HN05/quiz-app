@@ -162,21 +162,5 @@ public class CreateQuizViewHelper {
     addQuestionButton.setText("Add Question");
     removeButton.setVisible(false);
   }
-
-  /**
-   * Displays a modal alert dialog with the specified type, title, and content. The dialog waits for
-   * user acknowledgment before proceeding.
-   *
-   * @param type the alert type (e.g., INFORMATION, ERROR)
-   * @param title the dialog title
-   * @param content the main content text (no header is shown)
-   */
-  public void showAlert(Alert.AlertType type, String title, String content) {
-    Alert alert = new Alert(type);
-    alert.setTitle(title);
-    alert.setHeaderText(null);
-    alert.setContentText(content);
-    alert.show();
-  }
   // <\Grok 4>
 }

@@ -86,18 +86,18 @@ public class CreateQuizController implements Controller, Initializable {
   private Optional<ValidatedQuestionInput> validateAndCleanQuestion(
       String questionText, String[] optionTexts, int correctIndex) {
     if (questionText.isEmpty()) {
-      viewHelper.showAlert(Alert.AlertType.ERROR, "Error", "Question text is empty");
+      DialogUtil.showAlert(Alert.AlertType.ERROR, "Error", "Question text is empty");
       return Optional.empty();
     }
 
     long nonEmptyCount = Arrays.stream(optionTexts).filter(s -> !s.isEmpty()).count();
     if (nonEmptyCount < 2) {
-      viewHelper.showAlert(Alert.AlertType.ERROR, "Error", "At least 2 options must have text.");
+      DialogUtil.showAlert(Alert.AlertType.ERROR, "Error", "At least 2 options must have text.");
       return Optional.empty();
     }
 
     if (optionTexts[correctIndex].isEmpty()) {
-      viewHelper.showAlert(
+      DialogUtil.showAlert(
           Alert.AlertType.WARNING, "Answer cannot be empty", "Answer cannot be empty");
       return Optional.empty();
     }
@@ -106,7 +106,7 @@ public class CreateQuizController implements Controller, Initializable {
 
     Set<String> unique = new HashSet<>(Arrays.asList(cleaned));
     if (unique.size() != cleaned.length) {
-      viewHelper.showAlert(Alert.AlertType.WARNING, "Error", "Two options cannot be identical");
+      DialogUtil.showAlert(Alert.AlertType.WARNING, "Error", "Two options cannot be identical");
       return Optional.empty();
     }
 

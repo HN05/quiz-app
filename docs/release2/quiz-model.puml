@@ -149,7 +149,6 @@ package "ui" {
     +getOptionTexts(): String[]
     +loadQuestion(question: Question)
     +clearEditingMode()
-    +showAlert(type: AlertType, title: String, content: String)
   }
 }
 

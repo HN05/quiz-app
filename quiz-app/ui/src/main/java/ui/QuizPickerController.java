@@ -112,7 +112,7 @@ public class QuizPickerController implements Initializable {
         Optional<Quiz> optionalQuiz = Optional.ofNullable(remote.getRemoteQuiz(quizName.get()));
         return optionalQuiz;
       } catch (IOException e) {
-        showAlert(AlertType.ERROR, "RemoteQuizAccess.getRemoteQuiz Failed", "Unknown error");
+        DialogUtil.showAlert(AlertType.ERROR, "RemoteQuizAccess.getRemoteQuiz Failed", "Unknown error");
       }
     }
     return Optional.empty();
@@ -157,9 +157,9 @@ public class QuizPickerController implements Initializable {
       return false;
     }
     if (status.isPresent()) {
-      showAlert(Alert.AlertType.ERROR, "Error", "Failed to create quiz: " + status.get());
+      DialogUtil.showAlert(Alert.AlertType.ERROR, "Error", "Failed to create quiz: " + status.get());
     }
-    showAlert(AlertType.INFORMATION, "Create Quiz Status", "Success! Quiz created");
+    DialogUtil.showAlert(AlertType.INFORMATION, "Create Quiz Status", "Success! Quiz created");
     return status.isEmpty();
   }
 
@@ -180,13 +180,13 @@ public class QuizPickerController implements Initializable {
       return false;
     }
     if (status.isPresent()) {
-      showAlert(
+      DialogUtil.showAlert(
           AlertType.WARNING,
           "QuizPickerController.deleteRemoteQuiz Failed",
           "Failed to delete quiz with HTTP kode: " + status.get());
       return false;
     }
-    showAlert(AlertType.INFORMATION, "Delete Quiz Status", "Success! Quiz deleted");
+    DialogUtil.showAlert(AlertType.INFORMATION, "Delete Quiz Status", "Success! Quiz deleted");
     return true;
   }
 
@@ -207,7 +207,7 @@ public class QuizPickerController implements Initializable {
     try {
       updateQuizList();
     } catch (IOException e) {
-      showAlert(AlertType.ERROR, "Could not fetch quizzes", "Check that the server is running");
+      DialogUtil.showAlert(AlertType.ERROR, "Could not fetch quizzes", "Check that the server is running");
     }
   }
 
@@ -254,18 +254,18 @@ public class QuizPickerController implements Initializable {
     if (isSaveMode) {
       String name = quizNameField.getText().trim();
       if (name.isEmpty()) {
-        showAlert(AlertType.ERROR, "Error", "File name cannot be empty.");
+        DialogUtil.showAlert(AlertType.ERROR, "Error", "File name cannot be empty.");
         return;
       }
       if (name.toLowerCase().endsWith(".json")) {
-        showAlert(AlertType.ERROR, "Error", "File name should not end with '.json'");
+        DialogUtil.showAlert(AlertType.ERROR, "Error", "File name should not end with '.json'");
         return;
       }
       setQuizName(Optional.of(name));
     } else { // if get quiz mode
       String name = quizList.getSelectionModel().getSelectedItem();
       if (name == null) {
-        showAlert(AlertType.ERROR, "Error", "No file selected.");
+        DialogUtil.showAlert(AlertType.ERROR, "Error", "No file selected.");
         return;
       }
       setQuizName(Optional.of(name));
@@ -296,27 +296,4 @@ public class QuizPickerController implements Initializable {
       quizList.getItems().add(name);
     }
   }
-
-  // <Grok 4>
-
-  /**
-   * Displays a modal alert dialog with the specified type, title, and content text. Sets the dialog
-   * owner to the current stage if available.
-   *
-   * @param type the AlertType (e.g., ERROR, WARNING)
-   * @param title the title of the alert
-   * @param content the content text to display
-   */
-  public void showAlert(AlertType type, String title, String content) {
-    Alert alert = new Alert(type);
-    alert.setTitle(title);
-    alert.setHeaderText(null);
-    alert.setContentText(content);
-    if (stage != null) {
-      alert.initOwner(stage);
-    }
-    alert.show();
-  }
 }
-
-// </Grok 4>
