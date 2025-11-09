@@ -2,6 +2,7 @@
 
 package ui.pages.create;
 
+import client.logic.QuizFactory;
 import java.net.URL;
 import java.util.Arrays;
 import java.util.HashSet;
@@ -21,7 +22,6 @@ import ui.Controller;
 import ui.DialogUtil;
 import ui.Main;
 import ui.pages.picker.QuizPickerUtil;
-import ui.util.QuizFactory;
 
 /**
  * Controller for the CreateQuiz.fxml view, responsible for handling user interactions during quiz

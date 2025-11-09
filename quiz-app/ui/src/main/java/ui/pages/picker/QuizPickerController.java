@@ -2,6 +2,7 @@
 
 package ui.pages.picker;
 
+import client.logic.RemoteQuizAccess;
 import core.Quiz;
 import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import java.io.IOException;
@@ -22,7 +23,6 @@ import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import ui.DialogUtil;
-import ui.util.RemoteQuizAccess;
 
 /**
  * Controller for the custom QuizPicker.fxml dialog. Handles load, delete (list selection) and save

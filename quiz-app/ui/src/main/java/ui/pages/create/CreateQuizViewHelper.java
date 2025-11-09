@@ -137,9 +137,6 @@ public class CreateQuizViewHelper {
   // <\Grok 4>
   public void loadQuestion(Question question) {
     Option[] options = question.getOptions();
-    if (options.length != OPTION_COUNT) {
-      throw new IllegalArgumentException("options.length is not OPTION_COUNT: " + OPTION_COUNT);
-    }
     UUID correctId = question.getCorrectOptionId();
     for (int i = 0; i < options.length; i++) {
       Option option = options[i];

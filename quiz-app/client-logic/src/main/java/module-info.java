@@ -1,5 +1,5 @@
-module quiz.ui.util {
-  exports ui.util;
+module quiz.client.logic {
+  exports client.logic;
 
   requires quiz.core;
   requires static com.github.spotbugs.annotations;

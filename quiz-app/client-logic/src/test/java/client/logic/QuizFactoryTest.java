@@ -1,4 +1,4 @@
-package ui.util;
+package client.logic;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;

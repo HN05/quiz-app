@@ -1,5 +1,7 @@
 package ui.pages.picker;
 
+import client.logic.QuizFactory;
+import client.logic.RemoteQuizAccess;
 import core.Quiz;
 import java.io.IOException;
 import java.util.Objects;
@@ -12,8 +14,6 @@ import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.Window;
 import ui.DialogUtil;
-import ui.util.QuizFactory;
-import ui.util.RemoteQuizAccess;
 
 /**
  * The interface for other code sections to open the Quiz picker. There are three modes: Create, Get
