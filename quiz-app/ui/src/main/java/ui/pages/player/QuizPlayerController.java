@@ -1,4 +1,4 @@
-package ui;
+package ui.pages.player;
 
 import client.logic.QuizSession;
 import core.Option;
@@ -13,6 +13,8 @@ import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import ui.Controller;
+import ui.Main;
 
 // <Grok 4>
 /**

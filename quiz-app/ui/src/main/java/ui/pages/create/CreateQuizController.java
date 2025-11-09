@@ -1,6 +1,6 @@
 // <Grok 4>
 
-package ui;
+package ui.pages.create;
 
 import client.logic.QuizFactory;
 import java.net.URL;
@@ -18,6 +18,9 @@ import javafx.scene.control.ListView;
 import javafx.scene.control.RadioButton;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
+import ui.Controller;
+import ui.Main;
+import ui.pages.picker.QuizPickerUtil;
 
 /**
  * Controller for the CreateQuiz.fxml view, responsible for handling user interactions during quiz
@@ -199,6 +202,7 @@ public class CreateQuizController implements Controller, Initializable {
     handleBack();
   }
 
+  /** Handles when user clicks back button and moves to HomePage. */
   @FXML
   public void handleBack() {
     Main.setPage(Main.Page.Home);

@@ -1,4 +1,4 @@
-package ui;
+package ui.pages.player;
 
 import client.logic.QuizSession;
 import core.Option;

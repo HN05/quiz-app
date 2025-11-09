@@ -1,4 +1,4 @@
-package ui;
+package ui.pages.picker;
 
 import client.logic.QuizFactory;
 import client.logic.RemoteQuizAccess;
