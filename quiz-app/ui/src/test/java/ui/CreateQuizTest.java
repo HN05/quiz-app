@@ -79,6 +79,7 @@ class CreateQuizTest extends ApplicationTest {
     assertEquals(1, questionsList.getItems().size());
 
     // try add question with empty correct option
+    fillQuestion("blah");
     fillOptions(new String[] {"h", "t"});
     clickRadioButton(3);
     clickAddQuestion();
@@ -86,6 +87,7 @@ class CreateQuizTest extends ApplicationTest {
     assertEquals(1, questionsList.getItems().size());
 
     // try add question with two identical options
+    fillQuestion("blah");
     fillOptions(new String[] {"h", "h"});
     clickRadioButton(1);
     clickAddQuestion();
