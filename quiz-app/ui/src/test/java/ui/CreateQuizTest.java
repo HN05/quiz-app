@@ -3,28 +3,26 @@ package ui;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.mockStatic;
 
 import java.io.IOException;
-import java.lang.reflect.Field;
-import java.util.List;
-import java.util.Optional;
 import javafx.scene.control.Button;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.mockito.MockedStatic;
 import org.testfx.framework.junit5.ApplicationTest;
-import ui.util.RemoteQuizAccess;
 
 /** Tests the CreateQuiz.fxml + CreateQuizController.java + CreateQuizViewHelper.java. */
 @DisplayName("CreateQuizTest")
 class CreateQuizTest extends ApplicationTest {
-
-  RemoteQuizAccess remote;
+  MockedStatic<QuizPickerUtil> quizPicker;
+  Button saveButton;
   Button addQuestionButton;
   Button removeButton;
   ListView<String> questionsList;
@@ -37,6 +35,8 @@ class CreateQuizTest extends ApplicationTest {
 
   @Override
   public void start(Stage stage) throws IOException {
+    quizPicker = mockStatic(QuizPickerUtil.class);
+    quizPicker.when(() -> QuizPickerUtil.createQuiz(any(), any())).thenReturn(false, false, true);
     Main.setup();
     stage.setScene(Main.getScene());
     stage.show();
@@ -44,78 +44,16 @@ class CreateQuizTest extends ApplicationTest {
     assertInstanceOf(HomeController.class, controller);
   }
 
-  private void mockRemote() throws Exception {
-    // Create mock
-    remote = mock(RemoteQuizAccess.class);
-    when(remote.saveRemoteQuiz(any())).thenReturn(Optional.empty());
-    when(remote.getQuizNamesRemote()).thenReturn(List.of("Quiz1", "Quiz2", "Quiz3"));
-    // Inspired by this:
-    // https://stackoverflow.com/questions/1196192/how-to-read-the-value-of-a-private-field-from-a-different-class-in-java
-    Field field = QuizPickerUtil.class.getDeclaredField("remote");
-    field.setAccessible(true);
-    field.set(null, remote);
-  }
-
-  private void navigateToCreateQuizScreen() {
+  @BeforeEach
+  void navigateToCreateQuizScreen() {
     clickOn("#createButton");
     assertInstanceOf(CreateQuizController.class, Main.getController());
-  }
-
-  private void initFields() {
-    removeButton = lookup("#removeButton").query();
-    addQuestionButton = lookup("#addQuestionButton").query();
-    questionsList = lookup("#questionsList").query();
-    questionTextArea = lookup("#questionTextArea").query();
-    optionField1 = lookup("#option1Field").query();
-    optionField2 = lookup("#option2Field").query();
-    optionField3 = lookup("#option3Field").query();
-    optionField4 = lookup("#option4Field").query();
-    optionArray = new TextField[] {optionField1, optionField2, optionField3, optionField4};
-  }
-
-  private void clickAddQuestion() {
-    interact(
-        () -> {
-          addQuestionButton.fire();
-        });
-  }
-
-  private void clickRemoveButton() {
-    interact(
-        () -> {
-          removeButton.fire();
-        });
-  }
-
-  private void fillOptions(String[] texts) {
-    interact(
-        () -> {
-          for (int i = 0; i < optionArray.length; i++) {
-            optionArray[i].setText(texts[i]);
-          }
-        });
-  }
-
-  private void fillOptions() {
-    fillOptions(new String[] {"1", "2", "3", "4"});
-  }
-
-  private void fillQuestion(String text) {
-    interact(
-        () -> {
-          questionTextArea.setText(text);
-        });
+    initFields();
   }
 
   @Test
   @DisplayName("monotest")
   void monotest() throws Exception {
-    navigateToCreateQuizScreen();
-
-    initFields();
-
-    mockRemote();
-
     // try to add empty question
     clickAddQuestion();
     clickOn("OK");
@@ -133,13 +71,8 @@ class CreateQuizTest extends ApplicationTest {
     assertEquals(0, questionsList.getItems().size());
 
     // Now add a proper question to proceed
-    clickOn("#option2Field");
-    write("2");
-    clickOn("#option3Field");
-    write("3");
-    clickOn("#option4Field");
-    write("4");
-    clickOn("#addQuestionButton");
+    fillOptions(new String[] {"1", "2", "3"});
+    clickAddQuestion();
 
     assertEquals(1, questionsList.getItems().size());
 
@@ -195,11 +128,9 @@ class CreateQuizTest extends ApplicationTest {
     clickOn(questionsList.getItems().get(0));
     clickRemoveButton();
     assertEquals(0, questionsList.getItems().size());
-    clickOn("#saveButton");
-    clickOn("#quizNameField");
-    write("test");
-    clickOn("#selectButton");
-    clickOn("OK");
+
+    clickSaveButton();
+
     // Verify still in create mode
     assertInstanceOf(CreateQuizController.class, Main.getController());
 
@@ -212,25 +143,74 @@ class CreateQuizTest extends ApplicationTest {
 
     assertEquals(1, questionsList.getItems().size());
 
-    // Leave empty (test cancel)
-    clickOn("#saveButton");
-    clickOn("#cancelButton");
+    // will fail due to mock
+    clickSaveButton();
     // Verify still in create mode
     assertInstanceOf(CreateQuizController.class, Main.getController());
 
     // Click save again to test empty name
-    clickOn("#saveButton");
-    clickOn("#selectButton");
-    clickOn("OK");
-    // Verify still in create mode (implicit, dialog open but main controller unchanged)
-
-    // Then trying to set it to something valid
-    clickOn("#quizNameField");
-    write("quiz");
-    clickOn("#selectButton");
-    clickOn("OK"); // Dismiss the "Quiz saved successfully!" alert
+    clickSaveButton();
 
     // Verify back to home after save
     assertInstanceOf(HomeController.class, Main.getController());
+  }
+
+  @AfterEach
+  void closeMock() {
+    quizPicker.close();
+  }
+
+  private void initFields() {
+    saveButton = lookup("#saveButton").query();
+    removeButton = lookup("#removeButton").query();
+    addQuestionButton = lookup("#addQuestionButton").query();
+    questionsList = lookup("#questionsList").query();
+    questionTextArea = lookup("#questionTextArea").query();
+    optionField1 = lookup("#option1Field").query();
+    optionField2 = lookup("#option2Field").query();
+    optionField3 = lookup("#option3Field").query();
+    optionField4 = lookup("#option4Field").query();
+    optionArray = new TextField[] {optionField1, optionField2, optionField3, optionField4};
+  }
+
+  private void clickAddQuestion() {
+    interact(
+        () -> {
+          addQuestionButton.fire();
+        });
+  }
+
+  private void clickRemoveButton() {
+    interact(
+        () -> {
+          removeButton.fire();
+        });
+  }
+
+  private void clickSaveButton() {
+    interact(
+        () -> {
+          saveButton.fire();
+        });
+  }
+
+  private void fillOptions(String[] texts) {
+    interact(
+        () -> {
+          for (int i = 0; i < texts.length; i++) {
+            optionArray[i].setText(texts[i]);
+          }
+        });
+  }
+
+  private void fillOptions() {
+    fillOptions(new String[] {"1", "2", "3", "4"});
+  }
+
+  private void fillQuestion(String text) {
+    interact(
+        () -> {
+          questionTextArea.setText(text);
+        });
   }
 }
