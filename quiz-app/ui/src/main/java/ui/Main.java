@@ -58,6 +58,11 @@ public class Main extends Application {
     scene = new Scene(loadFxml("Home"), 600, 700);
   }
 
+  /**
+   * Navigates the main window to a page.
+   *
+   * @param page the page to navigate to
+   */
   public static void setPage(Page page) {
     try {
       scene.setRoot(loadFxml(page.name()));
