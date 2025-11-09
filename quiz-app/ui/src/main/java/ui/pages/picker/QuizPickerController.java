@@ -108,11 +108,16 @@ public class QuizPickerController implements Initializable {
   public Optional<Quiz> getRemoteQuiz() {
     if (quizName.isPresent()) {
       try {
-        Optional<Quiz> optionalQuiz = Optional.ofNullable(remote.getRemoteQuiz(quizName.get()));
-        return optionalQuiz;
+        Quiz quiz = remote.getRemoteQuiz(quizName.get());
+        return Optional.ofNullable(quiz);
       } catch (IOException e) {
-        DialogUtil.showAlert(
-            AlertType.ERROR, "RemoteQuizAccess.getRemoteQuiz Failed", "Unknown error");
+        String msg = switch (e.getMessage()) {
+          case "Connection refused" -> "Server is offline—check if it's running.";
+          case "Not found" -> "Quiz not found on server.";
+          default -> "Network error: " + e.getMessage();
+        };
+        DialogUtil.showAlert(AlertType.ERROR, "Load Failed", msg);
+        return Optional.empty();
       }
     }
     return Optional.empty();
