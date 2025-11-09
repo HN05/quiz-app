@@ -42,6 +42,8 @@ public class QuizPlayerViewHelper {
   /** QuizSession. */
   private QuizSession session;
 
+  private static final int OPTION_COUNT = 4;
+
   // <Grok 4>
   /**
    * Constructs a new QuizPlayerViewHelper with the provided view components.
@@ -80,6 +82,9 @@ public class QuizPlayerViewHelper {
    */
   // <\Grok 4>
   public void renderAnswerButtons(Option[] options, boolean answered) {
+    if (answerButtons.size() != OPTION_COUNT) {
+      throw new IllegalStateException("answerButtons.size() is not OPTION_COUNT: " + OPTION_COUNT);
+    }
     for (int i = 0; i < answerButtons.size(); i++) {
       Button button = answerButtons.get(i);
       if (i < options.length) {
