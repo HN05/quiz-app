@@ -1,6 +1,6 @@
 module quiz.ui {
   requires quiz.core;
-  requires quiz.ui.util;
+  requires quiz.client.logic;
   requires javafx.controls;
   requires javafx.fxml;
   requires javafx.graphics;

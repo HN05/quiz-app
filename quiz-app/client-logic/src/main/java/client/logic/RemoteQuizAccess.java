@@ -1,4 +1,4 @@
-package ui.util;
+package client.logic;
 
 import core.Quiz;
 import java.io.BufferedReader;
