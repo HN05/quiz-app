@@ -184,24 +184,15 @@ class CreateQuizTest extends ApplicationTest {
   }
 
   private void clickAddQuestion() {
-    interact(
-        () -> {
-          addQuestionButton.fire();
-        });
+    interact(addQuestionButton::fire);
   }
 
   private void clickRemoveButton() {
-    interact(
-        () -> {
-          removeButton.fire();
-        });
+    interact(removeButton::fire);
   }
 
   private void clickSaveButton() {
-    interact(
-        () -> {
-          saveButton.fire();
-        });
+    interact(saveButton::fire);
   }
 
   private void fillOptions(String[] texts) {
@@ -225,9 +216,6 @@ class CreateQuizTest extends ApplicationTest {
   }
 
   private void clickRadioButton(int i) {
-    interact(
-        () -> {
-          radioButtons[i - 1].fire();
-        });
+    interact(radioButtons[i - 1]::fire);
   }
 }

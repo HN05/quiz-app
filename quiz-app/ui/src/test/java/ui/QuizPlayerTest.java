@@ -76,7 +76,7 @@ class QuizPlayerTest extends ApplicationTest {
     int correctScore = amountCorrect * 100;
     boolean correct = finalAnswer.getText().contains(correctScore + "/" + totalScore);
     assertTrue(correct);
-    clickNext();
+    interact(nextButton::fire);
 
     assertInstanceOf(HomeController.class, Main.getController());
   }
@@ -92,13 +92,6 @@ class QuizPlayerTest extends ApplicationTest {
     for (int i = 1; i < 5; i++) {
       answerButtons.add(lookup("#answer" + i).query());
     }
-  }
-
-  private void clickNext() {
-    interact(
-        () -> {
-          nextButton.fire();
-        });
   }
 
   private void clickAnswerElement(int index) {
@@ -122,6 +115,6 @@ class QuizPlayerTest extends ApplicationTest {
     clickAnswerElement(index);
     assertEquals(correct ? correctString : wrongString, feedbackLabel.getText());
 
-    clickNext();
+    interact(nextButton::fire);
   }
 }
