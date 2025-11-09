@@ -8,6 +8,7 @@ import static org.mockito.Mockito.mockStatic;
 import java.io.IOException;
 import javafx.scene.control.Button;
 import javafx.scene.control.ListView;
+import javafx.scene.control.RadioButton;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
@@ -32,6 +33,7 @@ class CreateQuizTest extends ApplicationTest {
   TextField optionField3;
   TextField optionField4;
   TextField[] optionArray;
+  RadioButton[] radioButtons;
 
   @Override
   public void start(Stage stage) throws IOException {
@@ -60,8 +62,8 @@ class CreateQuizTest extends ApplicationTest {
     assertEquals(0, questionsList.getItems().size());
 
     // 2. it tries to add a question with 3 empty options
-    clickOn("#questionTextArea");
-    write("Empty options");
+    fillQuestion("Empty options");
+    fillOptions(new String[] {"one"});
     clickOn("#option1Field");
     write("1");
     // options 2,3,4 empty
@@ -76,26 +78,30 @@ class CreateQuizTest extends ApplicationTest {
 
     assertEquals(1, questionsList.getItems().size());
 
-    // Clear fields for next add, interact makes it run on main thread
-    interact(
-        () -> {
-          questionTextArea.clear();
-          optionField1.clear();
-          optionField2.clear();
-          optionField3.clear();
-          optionField4.clear();
-        });
+    // try add question with empty correct option
+    fillOptions(new String[] {"h", "t"});
+    clickRadioButton(3);
+    clickAddQuestion();
+    clickOn("OK");
+    assertEquals(1, questionsList.getItems().size());
+
+    // try add question with two identical options
+    fillOptions(new String[] {"h", "h"});
+    clickRadioButton(1);
+    clickAddQuestion();
+    clickOn("OK");
+    assertEquals(1, questionsList.getItems().size());
 
     // Add a question
     fillQuestion("b");
     fillOptions();
-    clickOn("#rb4");
+    clickRadioButton(4);
     clickAddQuestion();
 
     // Add a question
     fillQuestion("a");
     fillOptions();
-    clickOn("#rb4");
+    clickRadioButton(4);
     clickAddQuestion();
 
     // Verify the question was added to the list
@@ -138,7 +144,7 @@ class CreateQuizTest extends ApplicationTest {
     // Add a question
     fillQuestion("T");
     fillOptions();
-    clickOn("#rb1");
+    clickRadioButton(1);
     clickAddQuestion();
 
     assertEquals(1, questionsList.getItems().size());
@@ -171,6 +177,10 @@ class CreateQuizTest extends ApplicationTest {
     optionField3 = lookup("#option3Field").query();
     optionField4 = lookup("#option4Field").query();
     optionArray = new TextField[] {optionField1, optionField2, optionField3, optionField4};
+    radioButtons = new RadioButton[4];
+    for (int i = 1; i <= radioButtons.length; i++) {
+      radioButtons[i - 1] = lookup("#rb" + i).query();
+    }
   }
 
   private void clickAddQuestion() {
@@ -211,6 +221,13 @@ class CreateQuizTest extends ApplicationTest {
     interact(
         () -> {
           questionTextArea.setText(text);
+        });
+  }
+
+  private void clickRadioButton(int i) {
+    interact(
+        () -> {
+          radioButtons[i - 1].fire();
         });
   }
 }
