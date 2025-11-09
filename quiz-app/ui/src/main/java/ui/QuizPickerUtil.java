@@ -12,6 +12,7 @@ import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.Window;
 import ui.util.QuizFactory;
+import ui.util.RemoteQuizAccess;
 
 /**
  * The interface for other code sections to open the Quiz picker. There are three modes: Create, Get
@@ -19,6 +20,8 @@ import ui.util.QuizFactory;
  */
 public class QuizPickerUtil {
   private QuizPickerUtil() {}
+
+  private static RemoteQuizAccess remote = new RemoteQuizAccess();
 
   // <Grok 4>
   /**
@@ -39,7 +42,7 @@ public class QuizPickerUtil {
 
     // Manually create and set controller to avoid potential instantiation issues
     // via FXML
-    QuizPickerController controller = new QuizPickerController();
+    QuizPickerController controller = new QuizPickerController(remote);
     fxmlLoader.setController(controller);
 
     Stage stage = new Stage();
@@ -70,9 +73,7 @@ public class QuizPickerUtil {
    * and return it.
    */
   public static Optional<Quiz> getQuiz(Window window) {
-    if (window == null) {
-      throw new IllegalArgumentException("window is NULL");
-    }
+    Objects.requireNonNull(window);
 
     QuizPickerController controller = showCustomPicker(window, false, "Load Quiz");
     Optional<Quiz> quiz = controller.getRemoteQuiz();
@@ -99,13 +100,14 @@ public class QuizPickerUtil {
       return false;
     }
 
-    Optional<Quiz> quiz = quizFactory.createQuiz(quizName.get());
-    if (quiz.isEmpty()) {
-      controller.showAlert(Alert.AlertType.ERROR, "Error", "QuizFactory.createQuiz failed");
+    try {
+      Optional<Quiz> quiz = quizFactory.createQuiz(quizName.get());
+      return controller.saveRemoteQuiz(quiz.get());
+    } catch (IllegalArgumentException e) {
+      controller.showAlert(
+          Alert.AlertType.ERROR, "Error", "QuizFactory.createQuiz failed: " + e.getMessage());
       return false;
     }
-
-    return controller.saveRemoteQuiz(quiz.get());
   }
 
   /**
@@ -113,9 +115,7 @@ public class QuizPickerUtil {
    * quiz.
    */
   public static boolean deleteQuiz(Window window) {
-    if (window == null) {
-      throw new IllegalArgumentException("window is NULL");
-    }
+    Objects.requireNonNull(window);
 
     QuizPickerController controller = showCustomPicker(window, false, "Delete Quiz");
     Optional<String> quizName = controller.getQuizName();

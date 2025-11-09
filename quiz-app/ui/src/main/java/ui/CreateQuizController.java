@@ -149,7 +149,7 @@ public class CreateQuizController implements Controller, Initializable {
     // Determine correct option ID based on radio button
     int correctIndex = viewHelper.getCorrectIndex();
     if (optionTexts[correctIndex].equals("")) {
-      viewHelper.showAlert(AlertType.WARNING, "Answer cannot be empty", "Answer cannot be empty");
+      viewHelper.showAlert(AlertType.WARNING, "Error", "Correct answer cannot be empty");
       return;
     }
 
