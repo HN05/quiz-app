@@ -27,13 +27,13 @@ import org.junit.jupiter.api.Test;
 import org.mockito.MockedStatic;
 import org.testfx.framework.junit5.ApplicationTest;
 import ui.pages.HomeController;
-import ui.pages.picker.QuizPickerUtil;
+import ui.pages.picker.QuizPickerLauncher;
 import ui.pages.player.QuizPlayerController;
 
 /** Tests the QuizPlayer.fxml + QuizPlayerController.java + QuizPlayerViewHelper.java. */
 @DisplayName("QuizPlayerTest")
 class QuizPlayerTest extends ApplicationTest {
-  MockedStatic<QuizPickerUtil> quizPicker;
+  MockedStatic<QuizPickerLauncher> quizPicker;
   Quiz dummyQuiz;
   Label feedbackLabel;
   Button nextButton;
@@ -45,8 +45,8 @@ class QuizPlayerTest extends ApplicationTest {
   @Override
   public void start(Stage stage) throws IOException {
     dummyQuiz = DummyQuizData.getDummyQuiz();
-    quizPicker = mockStatic(QuizPickerUtil.class);
-    quizPicker.when(() -> QuizPickerUtil.getQuiz(any())).thenReturn(Optional.of(dummyQuiz));
+    quizPicker = mockStatic(QuizPickerLauncher.class);
+    quizPicker.when(() -> QuizPickerLauncher.getQuiz(any())).thenReturn(Optional.of(dummyQuiz));
 
     Main.setup();
     stage.setScene(Main.getScene());
