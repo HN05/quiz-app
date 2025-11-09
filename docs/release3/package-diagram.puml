@@ -1,0 +1,76 @@
+@startuml
+skinparam linetype ortho
+left to right direction
+skinparam packageStyle rectangle
+skinparam ArrowThickness 1.2
+skinparam defaultFontName Consolas
+skinparam nodesep 180
+skinparam ranksep 200
+skinparam rectangle {
+  BackgroundColor #eaf3ff
+  BorderColor #467fcf
+  FontStyle bold
+}
+
+package "quiz-app\n(parent POM)" as QuizApp {
+
+  'Øverste rad
+  package "Distribusjon" as Dist {
+    rectangle "make-package" as Packaging
+  }
+
+  package "Rapportering" as Report {
+    rectangle "report-aggregate" as Aggregate
+  }
+
+  package "Test" as TestLayer {
+    rectangle "quiz-integration-test" as IT
+  }
+
+  'Midtre rad
+  package "Klient-UI" as ClientUI {
+    rectangle "quiz-ui" as Ui
+  }
+
+  package "Klient-delt logikk" as ClientShared {
+    rectangle "quiz-ui-util" as UiUtil
+  }
+
+  package "Tjenestelag" as Service {
+    rectangle "quiz-rest" as Rest
+  }
+
+  'Nederste rad
+  package "Data/Persistens" as Data {
+    rectangle "quiz-persistence" as Persistence
+  }
+
+  package "Domenelag" as Domain {
+    rectangle "quiz-core" as Core
+  }
+}
+
+'Avhengigheter
+Packaging -down-> Ui : bygger\nklientpakke
+Packaging -down-> Rest : bygger\nserverpakke
+
+Aggregate -down-> IT : samler rapporter
+Aggregate -down-> Ui
+Aggregate -down-> UiUtil
+Aggregate -down-> Rest
+Aggregate -down-> Persistence
+Aggregate -down-> Core
+
+IT -down-> UiUtil : tester\nklientflyt
+IT -down-> Rest : tester\nREST-API
+
+Ui -down-> UiUtil : bruker\nfelles logikk
+Ui -down-> Core : viser\nQuiz-data
+
+UiUtil -down-> Core : deler\ndomenetyper
+
+Rest -down-> Persistence : bruker\nQuizStorage
+Rest -down-> Core : eksponerer\nQuiz-API
+
+Persistence -down-> Core : serialiserer\nQuiz-modellen
+@enduml
