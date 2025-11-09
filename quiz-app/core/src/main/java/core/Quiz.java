@@ -36,7 +36,7 @@ public class Quiz implements Iterable<Question>, Serializable {
     this.questions = List.copyOf(questions);
     this.name = name;
   }
-
+  
   // <Grok 4>
   /**
    * Gets the name of the quiz.
