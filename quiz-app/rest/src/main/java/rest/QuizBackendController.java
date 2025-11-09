@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.server.ResponseStatusException;
 
 /** Controller for the REST server. The interface for the clients. */
 @RestController
@@ -23,7 +24,7 @@ public class QuizBackendController {
 
   private final QuizBackendService quizService;
 
-  /** Constructor for tthis class inputting the QuizBackendService helper class. */
+  /** Constructor for this class injecting the QuizBackendService helper class. */
   @SuppressFBWarnings(value = "EI_EXPOSE_REP2", justification = "Is injected by springboot")
   public QuizBackendController(QuizBackendService quizService) {
     this.quizService = quizService;
@@ -42,10 +43,19 @@ public class QuizBackendController {
     return quizService.getQuiz(quizName);
   }
 
-  /** Upsert quiz by name. Upsert means to either create or update if allready existing. */
+  /** Upsert quiz by name. Upsert means to either create or update if already existing. */
   @PutMapping("/{quizName}")
   @ResponseStatus(HttpStatus.NO_CONTENT)
-  public void updateQuiz(@PathVariable("quizName") String quizName, @RequestBody Quiz quiz) {
+  public void saveQuiz(@PathVariable("quizName") String quizName, @RequestBody Quiz quiz) {
+    Objects.requireNonNull(quizName, "Quiz name cannot be null");
+    Objects.requireNonNull(quiz, "Quiz body cannot be null");
+    if (!quizName.equals(quiz.getName())) {
+      throw new ResponseStatusException(
+          HttpStatus.BAD_REQUEST, "Path quizName must match quiz.getName()");
+    }
+    if (quizName.trim().isEmpty()) {
+      throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Quiz name cannot be empty");
+    }
     quizService.saveQuiz(quiz);
   }
 

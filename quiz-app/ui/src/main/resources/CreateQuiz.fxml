@@ -6,7 +6,7 @@
 <?import javafx.scene.layout.*?>
 
 <AnchorPane xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="ui.CreateQuizController" stylesheets="@AppStyle.css"
+            fx:controller="ui.pages.create.CreateQuizController" stylesheets="@AppStyle.css"
             prefWidth="600" prefHeight="600">
    <children>
       <VBox AnchorPane.topAnchor="0" AnchorPane.bottomAnchor="0" AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0"
@@ -15,9 +15,6 @@
             <Insets top="20" right="20" bottom="20" left="20" />
          </padding>
          <Label text="Create New Quiz" id="title" />
-         <!-- Quiz name input -->
-         <Label text="Quiz Name:" />
-         <TextField fx:id="quizNameField" prefWidth="Infinity" text="Untitled Quiz" />
          <!-- Question input -->
          <Label text="Question:" />
          <TextArea fx:id="questionTextArea" prefRowCount="3" wrapText="true" VBox.vgrow="NEVER" />

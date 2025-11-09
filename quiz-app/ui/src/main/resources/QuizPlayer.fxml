@@ -12,7 +12,7 @@
 <?import javafx.scene.layout.HBox?>
 
 <AnchorPane xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="ui.QuizPlayerController" stylesheets="@AppStyle.css"
+            fx:controller="ui.pages.player.QuizPlayerController" stylesheets="@AppStyle.css"
             prefWidth="600" prefHeight="400">
     <children>
         <VBox AnchorPane.topAnchor="0" AnchorPane.bottomAnchor="0" AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0"
