@@ -68,7 +68,7 @@ public class QuizStorage {
    * Get the Quiz object by name.
    *
    * @param name Name of quiz you want
-   * @return returns the Quiz object if exists or empty Optional if it doens't exist
+   * @return returns the Quiz object if exists or empty Optional if it doesn't exist
    */
   public Optional<Quiz> getQuiz(String name) {
     Objects.requireNonNull(name);
@@ -94,13 +94,18 @@ public class QuizStorage {
       throw new IOException(e);
     }
 
-    String quizName = quiz.getName();
-    Optional<Quiz> existingQuiz = getQuiz(quizName);
+    String name = quiz.getName();
+    Optional<Quiz> existingQuiz = getQuiz(name);
     if (existingQuiz.isPresent()) {
-      delete(quizName);
+      try {
+      delete(name);
+      } catch (IOException e) {
+    filePath.delete();
+    throw e;
     }
+  }
 
-    quizFileMap.put(quizName, filePath.getName());
+    quizFileMap.put(name, filePath.getName());
     quizList.add(quiz);
   }
 
