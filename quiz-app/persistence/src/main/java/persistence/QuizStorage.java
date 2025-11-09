@@ -49,7 +49,7 @@ public class QuizStorage {
   }
 
   /**
-   * Returns a list of the json filenames in the save dir.
+   * Gets the name of all quizzes.
    *
    * @return list of all quiz names
    */
