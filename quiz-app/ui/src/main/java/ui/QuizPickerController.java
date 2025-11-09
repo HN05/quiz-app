@@ -53,7 +53,7 @@ public class QuizPickerController implements Initializable {
   private Optional<String> quizName = Optional.empty();
 
   /**
-   * Constructs controller with remote object
+   * Constructs controller with remote object.
    *
    * @param remote the remote access object used for calling server
    */
@@ -161,12 +161,13 @@ public class QuizPickerController implements Initializable {
   }
 
   /**
+   * Calls remote and deletes the selected quiz.
+   *
    * @return boolean true when successfully deleted and false
    */
   public boolean deleteRemoteQuiz() {
     if (this.quizName.isEmpty()) {
-      throw new IllegalStateException(
-          "QuizPickerController.quizName is empty when calling QuizPickerController.deleteRemoteQuiz");
+      throw new IllegalStateException("quizName is empty when calling deleteRemoteQuiz");
     }
 
     Optional<Integer> status = Optional.empty();
