@@ -2,7 +2,6 @@ package ui;
 
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
-import javafx.stage.Window;
 
 public class DialogUtil {
   private DialogUtil() {}
@@ -15,15 +14,11 @@ public class DialogUtil {
    * @param title the title of the alert
    * @param content the content text to display
    */
-  public static void showAlert(Window owner, AlertType type, String title, String content) {
+  public static void showAlert(AlertType type, String title, String content) {
     Alert alert = new Alert(type);
     alert.setTitle(title);
     alert.setContentText(content);
     alert.setHeaderText(null);
     alert.show();
-  }
-
-  public static void showAlert(AlertType type, String title, String content) {
-    showAlert(null, type, title, content);
   }
 }
