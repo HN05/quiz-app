@@ -7,6 +7,10 @@ I did most of the project related work like maven, jlink, jpackage, jacaco, scri
 
 ## Sivert Vårum
 
+I have a fair share of coding experience from before, though I've never worked in a team this large. I've tried to spend my efforts writing code and technical documentation, aswell as helping my team when needed. I enjoyed pair-programming as a work strategy, and found having a team member to share ideas and critisicms with helpful.
+
+For the first delivery I drew up uml diagrams and updated them as needed. I wrote the functionality for the core module. For the second delivery, Jonas and me implemented the persistence layer, enabling the application to save and load. We also pair-programmed tests for the persistence and core modules. Me and Henrik collaberated to make an updated version of the class diagrams to reflect new functionality and changes. For the third delivery I reviewed existing code, fixed bugs and covered edge cases with Jonathan. We added individual score feedback for each questiona and we also implemented functionality for client side use of the rest api. I wrote test for the rest module and also tried to fix any missing javadoc.
+
 ## Thobias Knudsen
 
 ## Jonas Kristiansen
