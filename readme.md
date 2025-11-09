@@ -1,163 +1,184 @@
-# Quiz app
+# Quiz App
 
 [Open repository in Eclipse Che](https://che.stud.ntnu.no/#https://git.ntnu.no/IT1901-2025-groups/gr2503)
 
 > [!IMPORTANT]
-> This app requires sdkman to be installed and activated, run `sdk man install`
+> Java and Maven are pinned through SDKMAN. Run `sdk env install` once to download them, and `sdk env` in every new shell before building or running the app.
 
-## Content description
-This is a quiz application that lets the user make and answer quizzes. We have three main moduels: core, ui and persistence. Core contains the quiz logic, Ui provides the JavaFX interface and Persistence loads and stores quizzes as JSON files.
+## Overview
+Quiz App lets you build, play, and manage quizzes through a JavaFX desktop client and a Spring Boot REST API. The project is a multi-module Maven build:
 
-## Links
+- **`core`** – domain models (`Quiz`, `Question`, `Option`) and validation logic.
+- **`ui-util`** – shared services such as `QuizFactory` and the `QuizSession` singleton.
+- **`persistence`** – JSON storage (`FileQuizStorage`, `QuizStorage`) based on Jackson.
+- **`ui`** – JavaFX client with controllers, FXML, and TestFX UI tests.
+- **`rest`** – Spring Boot backend exposing CRUD endpoints for quizzes.
+- **`report-aggregate`** – gathers JaCoCo coverage from all modules.
+- **`make-package`** – produces self-contained runtime images through the JavaFX Maven plugin.
+
+Generated artefacts (for example `quiz-app/jacoco/`) are not committed.
+
+## Documentation
 
 ### General
-- [Userstories](docs/userstories.md)
-- [AI-tools documentation](docs/ai-tools.md)
-
+- [User stories](docs/userstories.md)
+- [AI-assisted work log](docs/ai-tools.md)
 
 ### Release 1
-- [readme](docs/release1/readme.md)
+- [Release 1 readme](docs/release1/readme.md)
 
 ### Release 2
-- [readme](docs/release2/readme.md)
-- [Teamwork](/docs/release2/teamwork.md)
-- [Code-quality](docs/release2/code-quality.md)
+- [Release 2 readme](docs/release2/readme.md)
+- [Teamwork](docs/release2/teamwork.md)
+- [Code quality](docs/release2/code-quality.md)
 - [Workflow](docs/release2/workflow.md)
-- [Workpractices](docs/release2/work-practices.md)
-- [Test coverage](docs/release2/tests.md)
-- [Persistence](docs/release2/persistence.md)
+- [Work practices](docs/release2/work-practices.md)
+- [Testing](docs/release2/tests.md)
+- [Persistence design](docs/release2/persistence.md)
 
-## How to run
-The app can be run by running this cmd `python3 run.py`
-Alternatively you could do the build and run steps manually below
-### Manually run
-#### Activate env with sdkman
-Run this to install dependencies: `sdk env install`
-Run this to activate environment `sdk env`
-#### Run mvn clean install
-```sh
-root/> cd quiz-app
-root/quiz-app> mvn clean install
+### Release 3
+- [Release 3 readme](docs/release3/readme.md)
+- [Challenges](docs/release3/challenges.md)
+- [Code quality](docs/release3/code-quality.md)
+- [Contribution guidelines](docs/release3/contribution.md)
+- [REST service](docs/release3/rest.md)
+- [Sustainability](docs/release3/sustainability.md)
+- [Teamwork](docs/release3/teamwork.md)
+- [Testing](docs/release3/tests.md)
+
+## Getting Started
+
+### Prerequisites
+- Java `23.0.1-tem` (managed by SDKMAN)
+- Maven `3.9.11` (managed by SDKMAN)
+- Python 3 (optional, powers helper scripts)
+
+After installing SDKMAN, run `sdk env install` (first time) and `sdk env` whenever you open a new terminal.
+
+### Quick start (scripted)
+```bash
+sdk env install    # once per machine
+sdk env            # every new shell
+python3 run.py
 ```
-#### Run the javafx
-```sh
-root/quiz-app> cd ui
-root/quiz-app/ui> mvn javafx:run
-```
-## How to play
-Click 'load quiz' button on starting page to play a quiz.
-Then select the quiz you want to play from the list.
-It should already be populated with `test.json`
-To create a quiz create the 'creat quiz' button, which will take you to a screen to create a quiz.
+`run.py` builds the project (skipping tests), starts the Spring Boot backend, and launches the JavaFX client. The REST API becomes available at `http://localhost:8080/quizzes`. Stop the services with `Ctrl+C`.
 
-## Scripts
-There are a variety of python scripts at the root to help automate some cmds, to run them simply type `python3 script.py`
-> [!NOTE]
-> sdkman needs to be activated
+### Manual run
+1. `sdk env` (after the initial `sdk env install`).
+2. `cd quiz-app`
+3. `mvn clean install`
+4. Terminal A:
+   ```bash
+   cd rest
+   mvn spring-boot:run
+   ```
+5. Terminal B (from repo root):
+   ```bash
+   cd quiz-app/ui
+   mvn javafx:run
+   ```
+6. The desktop client loads quizzes from `quiz-archive/`. The REST service stores quizzes under the user-specific directory described below.
 
-### Script list
-- `run.py`: Compiles and runs the app as fast as possible, no checks like spotbugs or checkstyle
-- `verify.py`: Runs all checks like spotbugs, checkstyle and tests
-- `jacoco.py`: Runs all tests and opens the jacoco html file in the browser
-- `format.py`: Runs autoformatting and spits out remaining formatting errors
-- `package.py`: Packages the app for current machine (creates .exe if running windows) and puts it in `quiz-app/package`
+## Using the Application
 
-## Tests
-For all tests do `cd quiz-app`
-* Run all tests with `mvn test`
-* Run quality checks, including tests, with `mvn verify`
-* Run `mvn clean verify` to also remove earlier builds
+### Desktop client
+1. Choose **Load quiz** to pick `quiz-archive/test.json` or another quiz file.
+2. Press **Play quiz** to answer questions; the UI shows feedback and score updates between questions.
+3. Select **Create quiz** to author new quizzes. Provide question text, four options, select the correct option, and press **Add question**. Save the final quiz to the archive directory so it appears in later sessions.
+
+### REST API
+Endpoints are served from `http://localhost:8080/quizzes` while the backend is running.
+
+| Method & path | Description |
+| --- | --- |
+| `GET /quizzes` | Lists quiz names persisted by the backend. |
+| `GET /quizzes/{quizName}` | Returns the quiz with the given name, or HTTP 404 if missing. |
+| `PUT /quizzes/{quizName}` | Creates or replaces a quiz. Supply the full quiz JSON in the request body. Returns HTTP 204. |
+| `DELETE /quizzes/{quizName}` | Deletes a quiz. Returns HTTP 204 on success or HTTP 404 if the quiz does not exist. |
+
+## Data Storage
+- The JavaFX client reads and writes JSON files in the repository’s `quiz-archive/` folder. A starter quiz (`test.json`) is included.
+- The REST service persists quizzes to the OS-specific application data directory resolved by `AppDirs`, creating it if missing:
+  - macOS: `~/Library/Application Support/QuizApp/quiz-archive`
+  - Linux: `~/.local/share/QuizApp/quiz-archive`
+  - Windows: `%APPDATA%\QuizApp\quiz-archive`
+- Automated tests rely on temporary directories (`@TempDir`) and do not touch either location.
+
+## Helper Scripts
+- `run.py` – builds the project (skipping tests), launches the REST backend, then starts the JavaFX UI.
+- `verify.py` – runs `mvn clean verify` and exits if Checkstyle still reports warnings.
+- `jacoco.py` – executes the full Maven verify phase and opens `quiz-app/jacoco/index.html`.
+- `format.py` – applies Spotless formatting and (optionally) Checkstyle checks.
+- `package.py` – calls `mvn clean package -DskipPackage=false` to produce a runtime image in `quiz-app/make-package`.
+
+Run all scripts from the repository root with the SDKMAN environment active.
+
+## Packaging
+- `python3 package.py` builds a platform specific runtime image under `quiz-app/make-package/target/`.
+- Manual command:
+  ```bash
+  cd quiz-app
+  mvn -pl make-package -am clean package -DskipPackage=false
+  ```
+  The JavaFX Maven plugin writes the final image to `quiz-app/make-package/target/quiz-ui`.
+
+## Testing and Quality
+
+### Running tests
+- `cd quiz-app && mvn test` – unit and integration tests across modules.
+- `cd quiz-app && mvn verify` – full quality gate (tests, Spotless, Checkstyle, SpotBugs, JaCoCo).
+- `python3 verify.py` – convenience wrapper that fails fast on remaining Checkstyle warnings.
+
+Headless TestFX UI tests rely on the Monocle driver configured via the module POMs.
 
 ### Code quality tools
-Run `mvn checkstyle:check` for formatting and styling checks
-Run `mvn spotbugs:check` for bug detection
-Run `mvn spotless:apply` to try to autoformat
+- `mvn spotless:apply` – auto-format Java sources.
+- `mvn checkstyle:check` – enforces Google Java Style (`config/checkstyle/google_checks.xml`).
+- `mvn spotbugs:check` – static analysis using the exclusions in `config/spotbugs/exclude.xml`.
 
-### Jacoco
-The `report-aggregate` module is responsible for aggregating all the jacoco reports from the other modules. It will put the output in the jacoco folder at `quiz-app/jacoco` (will be created if not exists). Inside that folder there will be a html file [index.html](quiz-app/jacoco/index.html), which will show the coverage for the different modules. You need to run `mvn clean verify` first to genereate this report. To speed up this proccess we have create a script called `test.sh` which will generate jacoco report and open it, same procedure as `run.sh` see doc above
-
+### Coverage
+The `report-aggregate` module generates an aggregated JaCoCo report at `quiz-app/jacoco/index.html`. Run `mvn verify` (or `python3 jacoco.py`) to refresh the HTML after code changes.
 
 ## Repository Structure
-This repository contains the source code and documentation for the **Quiz App** project.
-The main coding project is located inside the [`quiz-app`](quiz-app) folder.
-
-The project is structured into three main modules:
-- **core** – contains the domain logic of the application, including:
-  - Data models for quizzes, questions and options.
-  - Application model.
-- **persistence** - contains the logic for how to store and load quiz files
-- **ui** – contains the user interface, including:
-  - Controllers connecting the UI to the core logic.
-  - Other view helpers for controllers
-  - FXML layouts for quiz screens.
-
-### Project Tree
-```sh
-├── devfile.yaml
+```
 ├── docs
 │   ├── ai-tools.md
-│   ├── release1
-│   │   ├── images
-│   │   ├── quiz-model.puml
-│   │   └── readme.md
-│   ├── release2
-│   │   ├── images
-│   │   ├── code-quality.md
-│   │   ├── persistence.md
-│   │   ├── quiz-model.puml
-│   │   ├── readme.md
-│   │   ├── teamwork.md
-│   │   ├── tests.md
-│   │   ├── work-practices.md
-│   │   └── workflow.md
-│   └── userstories.md
-├── format.sh
+│   ├── userstories.md
+│   ├── release1/
+│   ├── release2/
+│   └── release3/
+├── format.py
+├── jacoco.py
+├── package.py
 ├── quiz-app
-│   ├── config
-│   │   ├── checkstyle
-│   │   └── spotbugs
-│   ├── core
-│   │   ├── pom.xml
-│   │   ├── src
-│   │   └── target
-│   ├── jacoco (generated)
-│   ├── persistence
-│   │   ├── pom.xml
-│   │   ├── src
-│   │   └── target
-│   ├── pom.xml
-│   ├── report-aggregate
-│   │   ├── pom.xml
-│   │   └── target
-│   └── ui
-│       ├── pom.xml
-│       ├── src
-│       └── target
+│   ├── config/
+│   ├── core/
+│   ├── persistence/
+│   ├── ui-util/
+│   ├── ui/
+│   ├── rest/
+│   ├── report-aggregate/
+│   ├── make-package/
+│   └── pom.xml
 ├── quiz-archive
 │   └── test.json
-├── readme.md
-├── run.bat
-├── run.sh
-└── test.sh
+├── run.py
+├── verify.py
+└── readme.md
 ```
 
-
-## Dependencies Versions
-In same order as they are specified in [pom](quiz-app/pom.xml)
-| Dependency              | Version    |
-| ----------------------- | ---------- |
-| maven                   | 3.9.11     |
-| java                    | 23.0.1-tem |
-| spotbugs                | 4.9.3      |
-| junit-jupiter           | 5.13.4     |
-| jackson                 | 2.17.1     |
-| javfx                   | 23.0.1     |
-| testfx                  | 4.0.18     |
-| hamcrest                | 3.0        |
-| javafx-maven-plugin     | 0.0.8      |
-| maven-compiler-plugin   | 3.14.0     |
-| maven-surefire-plugin   | 3.5.3      |
-| spotless-maven-plugin   | 2.43.0     |
-| maven-checkstyle-plugin | 3.6.0      |
-| spotbugs-maven-plugin   | 4.9.3.0    |
-| jacoco-maven-plugin     | 0.8.13     |
+## Dependency Versions
+| Component | Version | Notes |
+| --- | --- | --- |
+| Java (SDKMAN managed) | 23.0.1-tem | Declared in `.sdkmanrc`. |
+| Maven (SDKMAN managed) | 3.9.11 | Declared in `.sdkmanrc`. |
+| Spring Boot | 3.5.7 | Dependency in root `pom.xml`. |
+| JUnit Jupiter | 6.0.1 | Shared test framework. |
+| Jackson Databind | 3.0.1 | JSON serialisation. |
+| JavaFX | 23.0.1 | Desktop UI toolkit. |
+| TestFX | 4.0.18 | JavaFX UI testing. |
+| Mockito | 5.20.0 | Mocking framework. |
+| Spotless Maven Plugin | 3.0.0 | Auto-formatting. |
+| Maven Checkstyle Plugin | 3.6.0 | Style enforcement. |
+| SpotBugs Maven Plugin | 4.9.8.1 | Static analysis. |
+| JaCoCo Maven Plugin | 0.8.14 | Coverage instrumentation. |
