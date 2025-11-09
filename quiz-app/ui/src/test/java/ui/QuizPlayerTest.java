@@ -7,6 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mockStatic;
 
+import client.logic.QuizSession;
 import core.DummyQuizData;
 import core.Option;
 import core.Question;
@@ -25,7 +26,6 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.mockito.MockedStatic;
 import org.testfx.framework.junit5.ApplicationTest;
-import ui.util.QuizSession;
 
 /** Tests the QuizPlayer.fxml + QuizPlayerController.java + QuizPlayerViewHelper.java. */
 @DisplayName("QuizPlayerTest")

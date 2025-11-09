@@ -1,12 +1,12 @@
 package ui;
 
+import client.logic.QuizSession;
 import core.Option;
 import core.Question;
 import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import java.util.List;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import ui.util.QuizSession;
 
 // <Grok 4>
 /**

@@ -1,5 +1,6 @@
 package ui;
 
+import client.logic.QuizSession;
 import core.Option;
 import core.Question;
 import java.net.URL;
@@ -12,7 +13,6 @@ import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import ui.util.QuizSession;
 
 // <Grok 4>
 /**

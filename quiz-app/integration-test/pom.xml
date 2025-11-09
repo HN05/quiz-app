@@ -14,7 +14,7 @@
   <dependencies>
     <dependency>
       <groupId>it1901</groupId>
-      <artifactId>quiz-ui-util</artifactId>
+      <artifactId>quiz-client-logic</artifactId>
     </dependency>
     <dependency>
       <groupId>it1901</groupId>

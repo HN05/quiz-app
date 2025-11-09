@@ -1,10 +1,10 @@
 package ui;
 
+import client.logic.QuizSession;
 import core.Quiz;
 import java.util.Optional;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
-import ui.util.QuizSession;
 
 // <Grok 4>
 /**

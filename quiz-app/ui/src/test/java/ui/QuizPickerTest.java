@@ -8,6 +8,8 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+import client.logic.QuizFactory;
+import client.logic.RemoteQuizAccess;
 import core.DummyQuizData;
 import java.io.IOException;
 import java.lang.reflect.Field;
@@ -21,8 +23,6 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.function.Executable;
 import org.testfx.framework.junit5.ApplicationTest;
 import org.testfx.util.WaitForAsyncUtils;
-import ui.util.QuizFactory;
-import ui.util.RemoteQuizAccess;
 
 /** Tests the QuizPicker.fxml + QuizPickerController.java + QuizPickerUtil.java. */
 @DisplayName("QuizPickerTest")

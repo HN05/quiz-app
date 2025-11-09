@@ -2,6 +2,7 @@
 
 package ui;
 
+import client.logic.QuizFactory;
 import java.net.URL;
 import java.util.Arrays;
 import java.util.HashSet;
@@ -17,7 +18,6 @@ import javafx.scene.control.ListView;
 import javafx.scene.control.RadioButton;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
-import ui.util.QuizFactory;
 
 /**
  * Controller for the CreateQuiz.fxml view, responsible for handling user interactions during quiz
