@@ -167,7 +167,7 @@ public class QuizFactory {
   public Optional<Quiz> createQuiz(String name) {
     Objects.requireNonNull(name);
     if (name.isEmpty()) {
-      throw new IllegalStateException("Quiz name can't be empty");
+      throw new IllegalArgumentException("Quiz name can't be empty");
     }
     if (questions.size() == 0) {
       throw new IllegalStateException("Quiz cannot have no questions");
