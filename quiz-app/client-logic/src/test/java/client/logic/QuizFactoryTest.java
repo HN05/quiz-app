@@ -72,10 +72,8 @@ class QuizFactoryTest {
   @DisplayName("tests illegal arguments to methods")
   void testIllegalArguments() {
     batchAssertThrow(
-        IllegalStateException.class,
-        () -> factory.createQuiz(""));
-    batchAssertThrow(
         IllegalArgumentException.class,
+        () -> factory.createQuiz(""),
         () -> factory.addQuestion("", alphabet, 2),
         () -> factory.addQuestion(q1String, shortAlphabet, 2),
         () -> factory.addQuestion(q2String, new String[] {"A"}, 0),

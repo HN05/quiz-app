@@ -60,6 +60,10 @@ public class QuizSession {
   private long startTimeMillis;
   private long endTimeMillis;
 
+  static private final int START_TIME_SCORE_SECONDS = 5;
+  static private final int END_TIME_SCORE_SECONDS = 100;
+  static private final int FINAL_SCORE_AFTER_TIME = 1;
+
   // <Grok 4>
   /**
    * Iterator over the questions in the current quiz. Used for sequential navigation through
@@ -237,10 +241,10 @@ public class QuizSession {
    */
   protected int calculateScoreIncrement(long start, long end) {
     float durationSeconds = (end - start) / 1000f;
-    if (durationSeconds <= 5) {
+    if (durationSeconds <= START_TIME_SCORE_SECONDS) {
       return pointsPerQuestion;
     }
-    if (durationSeconds > 100) {
+    if (durationSeconds > END_TIME_SCORE_SECONDS) {
       return 1;
     }
     return linearFunc(durationSeconds);
@@ -254,6 +258,6 @@ public class QuizSession {
    */
   private int linearFunc(float x) {
 
-    return (int) Math.floor(-x + 101);
+    return (int) Math.floor(-x + END_TIME_SCORE_SECONDS + FINAL_SCORE_AFTER_TIME);
   }
 }
