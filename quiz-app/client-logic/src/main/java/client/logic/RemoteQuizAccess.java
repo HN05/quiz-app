@@ -208,6 +208,8 @@ public class RemoteQuizAccess {
   private HttpURLConnection openConnection(URL url, String method) throws IOException {
     HttpURLConnection connection = (HttpURLConnection) url.openConnection();
     connection.setRequestMethod(method);
+    connection.setConnectTimeout(5000);  // 5s connect timeout
+    connection.setReadTimeout(5000);     // 5s read timeout
     return connection;
   }
 
