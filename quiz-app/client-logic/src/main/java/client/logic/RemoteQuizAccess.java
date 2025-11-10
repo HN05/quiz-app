@@ -156,6 +156,8 @@ public class RemoteQuizAccess {
    */
   private URL getQuizUrl(String name) {
     String encodedName = URLEncoder.encode(name, StandardCharsets.UTF_8);
+    encodedName = encodedName.replace("+", "%20");
+    System.out.println(encodedName);
     try {
       URI encodedUri = baseUri.resolve(quizEndpoint + "/" + encodedName);
       return encodedUri.toURL();
