@@ -15,14 +15,14 @@
          <Label fx:id="titleLabel" text="Load Quiz" />
          <VBox fx:id="loadVbox" spacing="5.0">
             <children>
-               <Label text="Select a quiz file:" />
+               <Label fx:id="selectLabel" text="(Optional) Select a quiz:" />
                <ListView fx:id="quizList" prefHeight="150.0" />
             </children>
          </VBox>
          <VBox fx:id="saveVbox" spacing="5.0" visible="false">
             <children>
-               <Label text="Enter quiz file name:" />
-               <TextField fx:id="quizNameField" promptText="NewQuiz.json" />
+               <Label text="Enter quiz name:" />
+               <TextField fx:id="quizNameField" promptText="NewQuiz" />
             </children>
          </VBox>
          <HBox spacing="10.0" alignment="CENTER_RIGHT" VBox.vgrow="NEVER">
