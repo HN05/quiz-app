@@ -26,7 +26,7 @@ public class QuizPickerLauncher {
 
   // <Grok 4>
   /**
-   * Shows the custom file picker dialog
+   * Shows the custom file picker dialog.
    *
    * @param window the parent window
    * @param mode the mode for the picker
