@@ -305,7 +305,7 @@
     <module>client-logic</module>
     <module>ui</module>
     <module>integration-test</module>
-    <module>report-aggregate</module>
+    <module>jacoco-collector</module>
     <module>make-package</module>
   </modules>
 </project>
