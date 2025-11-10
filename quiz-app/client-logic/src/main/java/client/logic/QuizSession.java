@@ -200,7 +200,7 @@ public class QuizSession {
 
   // <Grok 4>
   /**
-   * Set quiz to current quiz in session.
+   * Set the current quiz for the session.
    *
    * @param quiz The quiz to use from now on
    */
