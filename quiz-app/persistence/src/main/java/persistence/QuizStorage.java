@@ -105,8 +105,9 @@ public class QuizStorage {
       try {
         delete(name);
       } catch (IOException e) {
-        if(!filePath.delete()){
-          throw new IOException("Failed to delete file after save error: " + filePath.getAbsolutePath());
+        if (!filePath.delete()) {
+          throw new IOException(
+              "Failed to delete file after save error: " + filePath.getAbsolutePath());
         }
         throw e;
       }
