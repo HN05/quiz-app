@@ -120,7 +120,7 @@ public class QuizPlayerController implements Controller, Initializable {
       return;
     }
 
-    session.sumbitAnswer(selectedId);
+    session.submitAnswer(selectedId);
 
     render();
   }

@@ -39,7 +39,7 @@ class QuizSessionTest {
   @DisplayName("Test throw if passing null value")
   void testThrowIfNull() {
     batchAssertThrow(
-        NullPointerException.class, () -> session.setQuiz(null), () -> session.sumbitAnswer(null));
+        NullPointerException.class, () -> session.setQuiz(null), () -> session.submitAnswer(null));
   }
 
   @Test
@@ -48,7 +48,7 @@ class QuizSessionTest {
     batchAssertThrow(
         IllegalArgumentException.class,
         () ->
-            session.sumbitAnswer(
+            session.submitAnswer(
                 // random uuid will not be contained in one of the options
                 UUID.randomUUID()));
   }
@@ -73,7 +73,7 @@ class QuizSessionTest {
         }
       }
       int scoreBefore = session.getCurrentScore();
-      session.sumbitAnswer(optionId);
+      session.submitAnswer(optionId);
       assertEquals(chooseCorrect, session.isCorrect());
       if (chooseCorrect) {
         assertTrue(session.getCurrentScore() == scoreBefore + QuizSession.pointsPerQuestion);

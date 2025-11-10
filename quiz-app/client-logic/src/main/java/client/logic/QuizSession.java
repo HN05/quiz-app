@@ -182,7 +182,7 @@ public class QuizSession {
    * @param optionId the UUID of the selected option
    */
   // <\Grok 4>
-  public void sumbitAnswer(UUID optionId) {
+  public void submitAnswer(UUID optionId) {
     Objects.requireNonNull(optionId);
     if (!currentQuestion.containsOptionId(optionId)) {
       throw new IllegalArgumentException("None of the options have the given option id");
@@ -224,7 +224,7 @@ public class QuizSession {
   }
 
   /**
-   * Calcualtes what to increment the score by based on given start and end times.
+   * Calculates what to increment the score by based on given start and end times.
    *
    * @param start the start time in milliseconds
    * @param end the end time in milliseconds
@@ -249,6 +249,6 @@ public class QuizSession {
    */
   private int linearFunc(float x) {
 
-    return (int) Math.floor(-x + 105);
+    return (int) Math.floor(-x + 101);
   }
 }

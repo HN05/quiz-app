@@ -140,6 +140,7 @@ public class QuizFactory {
       return;
     }
     questions.remove(editingIndex);
+    editingIndex = -1; // must set it to -1 since the current index is removed
   }
 
   // <Grok 4>
@@ -166,10 +167,12 @@ public class QuizFactory {
   public Optional<Quiz> createQuiz(String name) {
     Objects.requireNonNull(name);
     if (name.isEmpty()) {
-      throw new IllegalArgumentException("Quiz name can't be empty");
+      // Quiz name can't be empty
+      return Optional.empty();
     }
     if (questions.size() == 0) {
-      throw new IllegalArgumentException("Quiz cannot have no questions");
+      // Quiz cannot have no questions
+      return Optional.empty();
     }
     return Optional.of(new Quiz(questions, name));
   }
