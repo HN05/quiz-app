@@ -3,7 +3,7 @@
   xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
   <modelVersion>4.0.0</modelVersion>
   <groupId>it1901</groupId>
-  <artifactId>report-aggregate</artifactId>
+  <artifactId>jacoco-collector</artifactId>
   <packaging>pom</packaging>
   <parent>
     <groupId>it1901</groupId>
