@@ -10,7 +10,7 @@
 - [Rest](rest.md)
 - [Tests](tests.md)
 - [Sustainability](sustainability.md)
-- [Code-quality](code-quality.md)'
+- [Code-quality](code-quality.md)
 
 
 ## Images
