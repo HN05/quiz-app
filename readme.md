@@ -221,17 +221,29 @@ The `jacoco-collector` module generates an aggregated JaCoCo report at `quiz-app
 ```
 
 ## Dependency Versions
-| Component | Version | Notes |
-| --- | --- | --- |
-| Java (SDKMAN managed) | 23.0.1-tem | Declared in `.sdkmanrc`. |
-| Maven (SDKMAN managed) | 3.9.11 | Declared in `.sdkmanrc`. |
-| Spring Boot | 3.5.7 | Dependency in root `pom.xml`. |
-| JUnit Jupiter | 6.0.1 | Shared test framework. |
-| Jackson Databind | 3.0.1 | JSON serialisation. |
-| JavaFX | 23.0.1 | Desktop UI toolkit. |
-| TestFX | 4.0.18 | JavaFX UI testing. |
-| Mockito | 5.20.0 | Mocking framework. |
-| Spotless Maven Plugin | 3.0.0 | Auto-formatting. |
-| Maven Checkstyle Plugin | 3.6.0 | Style enforcement. |
-| SpotBugs Maven Plugin | 4.9.8.1 | Static analysis. |
-| JaCoCo Maven Plugin | 0.8.14 | Coverage instrumentation. |
+| Component | Version | Source/Usage |
+|------------|----------|--------------|
+| **Java (SDKMAN)** | 23.0.1-tem | `.sdkmanrc` |
+| **Maven (SDKMAN)** | 3.9.11 | `.sdkmanrc` |
+| **Spring Boot** | 3.5.7 | `pom.xml` (`spring-boot-starter-*`, `${springboot.version}`) |
+| **JUnit Jupiter** | 6.0.1 | `pom.xml` (`junit-jupiter-*`, `${junit.version}`) |
+| **Jackson Databind** | 3.0.1 | `pom.xml` |
+| **JavaFX** | 23.0.1 | `pom.xml` (`org.openjfx:javafx-*`) |
+| **TestFX** | 4.0.18 | `pom.xml` (`testfx-*`) |
+| **OpenJFX Monocle** | 21.0.2 | `pom.xml` |
+| **Hamcrest** | 3.0 | `pom.xml` |
+| **Mockito** | 5.20.0 | `pom.xml` (`mockito-core`, `mockito-junit-jupiter`) |
+| **Lombok** | 1.18.42 | `pom.xml` |
+| **AppDirs** | 1.5.0 | `pom.xml` |
+| **SpotBugs Annotations** | 4.9.8 | `pom.xml` |
+| **Spotless Maven Plugin** | 3.0.0 | `pom.xml` |
+| **Maven Checkstyle Plugin** | 3.6.0 | `pom.xml` |
+| **Checkstyle** | 12.1.1 | Dependency of Checkstyle plugin |
+| **SpotBugs Maven Plugin** | 4.9.8.1 | `pom.xml` |
+| **JaCoCo Maven Plugin** | 0.8.14 | `pom.xml` |
+| **Maven Compiler Plugin** | 3.14.1 | `pom.xml` |
+| **Maven Surefire Plugin** | 3.5.4 | `pom.xml` |
+| **Maven Failsafe Plugin** | 3.5.4 | `pom.xml` |
+| **Exec Maven Plugin** | 3.6.2 | `pom.xml` |
+| **JavaFX Maven Plugin** | 0.0.8 | `pom.xml` |
+| **Spring Boot Maven Plugin** | 3.5.6 | `pom.xml` |
