@@ -6,7 +6,7 @@
 
   ### [Open repository in Eclipse Che](https://che.stud.ntnu.no/#https://git.ntnu.no/IT1901-2025-groups/gr2503)
 
-# Overview
+## Overview
 Quiz App lets you build, play, and manage quizzes through a JavaFX desktop client and a Spring Boot REST API. The project is a multi-module Maven build:
 
 - **`core`** – domain models (`Quiz`, `Question`, `Option`) and validation logic.
@@ -18,16 +18,16 @@ Quiz App lets you build, play, and manage quizzes through a JavaFX desktop clien
 - **`make-package`** – produces self-contained runtime images through the JavaFX Maven plugin.
 
 Generated artefacts (for example `quiz-app/jacoco/`) are not committed.
-# Documentation
+## Documentation
 
-### General
+#### General
 - [User stories](docs/userstories.md)
 - [AI-assisted work log](docs/ai-tools.md)
 
-### Release 1
+#### Release 1
 - [Release 1 readme](docs/release1/readme.md)
 
-### Release 2
+#### Release 2
 - [Release 2 readme](docs/release2/readme.md)
 - [Teamwork](docs/release2/teamwork.md)
 - [Code quality](docs/release2/code-quality.md)
@@ -36,7 +36,7 @@ Generated artefacts (for example `quiz-app/jacoco/`) are not committed.
 - [Testing](docs/release2/tests.md)
 - [Persistence design](docs/release2/persistence.md)
 
-### Release 3
+#### Release 3
 - [Release 3 readme](docs/release3/readme.md)
 - [Challenges](docs/release3/challenges.md)
 - [Code quality](docs/release3/code-quality.md)
@@ -46,7 +46,7 @@ Generated artefacts (for example `quiz-app/jacoco/`) are not committed.
 - [Teamwork](docs/release3/teamwork.md)
 - [Testing](docs/release3/tests.md)
 
-# Getting Started
+## Getting Started
 
 ### Prerequisites
 
@@ -79,14 +79,14 @@ python/python3 devrun.py
    ```
 6. The desktop client loads quizzes from `quiz-archive/`. The REST service stores quizzes under the user-specific directory described below.
 
-# Using the Application
+## Using the Application
 
 ### Desktop client
 1. Choose **Load quiz** to pick `quiz-archive/test.json` or another quiz file.
 2. Press **Play quiz** to answer questions; the UI shows feedback and score updates between questions.
 3. Select **Create quiz** to author new quizzes. Provide question text, four options, select the correct option, and press **Add question**. Save the final quiz to the archive directory so it appears in later sessions.
 
-# REST API
+## REST API
 Endpoints are served from `http://localhost:8080/quizzes` while the backend is running.
 
 | Method & path | Description |
@@ -96,7 +96,7 @@ Endpoints are served from `http://localhost:8080/quizzes` while the backend is r
 | `PUT /quizzes/{quizName}` | Creates or replaces a quiz. Supply the full quiz JSON in the request body. Returns HTTP 204. |
 | `DELETE /quizzes/{quizName}` | Deletes a quiz. Returns HTTP 204 on success or HTTP 404 if the quiz does not exist. |
 
-# Data Storage
+## Data Storage
 - The JavaFX client reads and writes JSON files in the repository’s `quiz-archive/` folder. A starter quiz (`test.json`) is included.
 - The REST service persists quizzes to the OS-specific application data directory resolved by `AppDirs`, creating it if missing:
   - macOS: `~/Library/Application Support/QuizApp/quiz-archive`
@@ -104,7 +104,7 @@ Endpoints are served from `http://localhost:8080/quizzes` while the backend is r
   - Windows: `%APPDATA%\QuizApp\quiz-archive`
 - Automated tests rely on temporary directories (`@TempDir`) and do not touch either location.
 
-# Helper Scripts
+## Helper Scripts
 - `devrun.py`: runs `mvn clean install -DskipTests -T 1C`, starts the Spring Boot backend, and then launches the JavaFX UI (quickly opens app to test all functionality).
 - `eclipse_run.sh`: Bash helper that ensures SDKMAN is active, runs `mvn clean install`, starts the backend in the background, and launches the JavaFX UI (handy inside Eclipse Che).
 - `verify.py`: runs `mvn clean verify -T 1C` and re-runs Checkstyle, failing the script if warnings remain.
@@ -114,7 +114,7 @@ Endpoints are served from `http://localhost:8080/quizzes` while the backend is r
 
 Run all scripts from the repository root. If you don't use eclipse make sure to have SDKMAN environment active.
 
-# Packaging
+## Packaging
 - `python / python3 package.py` builds a platform specific runtime image under `quiz-app/make-package/target/`.
 - Manual command:
   ```bash
@@ -123,7 +123,7 @@ Run all scripts from the repository root. If you don't use eclipse make sure to 
   ```
   The JavaFX Maven plugin writes the final image to `quiz-app/make-package/target/quiz-ui`.
 
-# Testing and Quality
+## Testing and Quality
 
 ### Running tests
 - `cd quiz-app && mvn test` – unit and integration tests across modules.
@@ -140,7 +140,7 @@ Headless TestFX UI tests rely on the Monocle driver configured via the module PO
 ### Coverage
 The `jacoco-collector` module generates an aggregated JaCoCo report at `quiz-app/jacoco/index.html`. Run `mvn verify` (or `python / python3 jacoco.py`) to refresh the HTML after code changes.
 
-# Repository Structure
+## Repository Structure
 ```
 ├── docs
 │   ├── ai-tools.md
@@ -169,7 +169,7 @@ The `jacoco-collector` module generates an aggregated JaCoCo report at `quiz-app
 └── readme.md
 ```
 
-# Dependency Versions
+## Dependency Versions
 | Component | Version | Notes |
 | --- | --- | --- |
 | Java (SDKMAN managed) | 23.0.1-tem | Declared in `.sdkmanrc`. |
