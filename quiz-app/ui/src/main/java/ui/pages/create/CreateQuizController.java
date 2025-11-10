@@ -24,19 +24,8 @@ import ui.Main;
 import ui.pages.picker.QuizPickerLauncher;
 
 /**
- * Controller for the CreateQuiz.fxml view, responsible for handling user interactions during quiz
- * creation. It manages the addition, editing, removal, and saving of questions within a quiz,
- * integrating with the {@link CreateQuizModule} for business logic and {@link CreateQuizViewHelper}
- * for UI-specific behaviors.
- *
- * <p>This class initializes the UI components, sets up event listeners for dynamic updates (e.g.,
- * list selection changes), and provides handlers for buttons like Add Question, Save, and Back. It
- * ensures validation (e.g., non-empty questions and at least two options) before processing
- * actions.
- *
- * @see CreateQuizModule
- * @see CreateQuizViewHelper
- * @see persistence.FileQuizStorage
+ * Handles the creation of a quiz list with QuizFactory, and then passes it to QuizPicker for final
+ * naming.
  */
 public class CreateQuizController implements Controller, Initializable {
 
@@ -196,12 +185,8 @@ public class CreateQuizController implements Controller, Initializable {
     questionsList.getSelectionModel().clearSelection();
   }
 
-  /**
-   * Handles the "Save Quiz" button click. Validates the quiz name and ensures at least one question
-   * exists, then prompts for a file location and saves the quiz as JSON using {@link
-   * FileQuizStorage}. Shows success or error alerts accordingly.
-   */
   // <\Grok 4>
+  /** Handles the "Save Quiz" button click. Calls the QuizPickerLauncher. Goes home if success */
   @FXML
   public void handleSaveQuiz() {
 
