@@ -71,7 +71,7 @@ public class Question implements Serializable {
   // <Grok 4>
   /**
    * Gets the correct option for this question.
-   *
+   *o
    * @return the correct Option
    * @throws IllegalStateException if no option matches the correctOptionId
    */
