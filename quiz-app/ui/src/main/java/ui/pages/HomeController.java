@@ -1,10 +1,13 @@
-package ui;
+package ui.pages;
 
+import client.logic.QuizSession;
 import core.Quiz;
 import java.util.Optional;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
-import ui.util.QuizSession;
+import ui.Controller;
+import ui.Main;
+import ui.pages.picker.QuizPickerLauncher;
 
 // <Grok 4>
 /**
@@ -37,7 +40,7 @@ public class HomeController implements Controller {
   // <\Grok 4>
   @FXML
   public void handleLoadQuiz() {
-    Optional<Quiz> selectedQuiz = QuizPickerUtil.getQuiz(loadButton.getScene().getWindow());
+    Optional<Quiz> selectedQuiz = QuizPickerLauncher.getQuiz(loadButton.getScene().getWindow());
     if (selectedQuiz.isEmpty()) {
       return;
     }
@@ -62,6 +65,6 @@ public class HomeController implements Controller {
    */
   @FXML
   public void handleDeleteQuiz() {
-    QuizPickerUtil.deleteQuiz(loadButton.getScene().getWindow());
+    QuizPickerLauncher.deleteQuiz(loadButton.getScene().getWindow());
   }
 }

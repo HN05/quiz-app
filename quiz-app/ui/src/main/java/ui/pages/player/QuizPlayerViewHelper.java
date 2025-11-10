@@ -1,12 +1,12 @@
-package ui;
+package ui.pages.player;
 
+import client.logic.QuizSession;
 import core.Option;
 import core.Question;
 import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import java.util.List;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import ui.util.QuizSession;
 
 // <Grok 4>
 /**
@@ -41,6 +41,8 @@ public class QuizPlayerViewHelper {
 
   /** QuizSession. */
   private QuizSession session;
+
+  private static final int OPTION_COUNT = 4;
 
   // <Grok 4>
   /**
@@ -80,6 +82,9 @@ public class QuizPlayerViewHelper {
    */
   // <\Grok 4>
   public void renderAnswerButtons(Option[] options, boolean answered) {
+    if (answerButtons.size() != OPTION_COUNT) {
+      throw new IllegalStateException("answerButtons.size() is not OPTION_COUNT: " + OPTION_COUNT);
+    }
     for (int i = 0; i < answerButtons.size(); i++) {
       Button button = answerButtons.get(i);
       if (i < options.length) {

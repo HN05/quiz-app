@@ -1,11 +1,10 @@
-package ui;
+package ui.pages.create;
 
 import core.Option;
 import core.Question;
 import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import java.util.List;
 import java.util.UUID;
-import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.RadioButton;
 import javafx.scene.control.TextField;
@@ -158,22 +157,6 @@ public class CreateQuizViewHelper {
   public void clearEditingMode() {
     addQuestionButton.setText("Add Question");
     removeButton.setVisible(false);
-  }
-
-  /**
-   * Displays a modal alert dialog with the specified type, title, and content. The dialog waits for
-   * user acknowledgment before proceeding.
-   *
-   * @param type the alert type (e.g., INFORMATION, ERROR)
-   * @param title the dialog title
-   * @param content the main content text (no header is shown)
-   */
-  public void showAlert(Alert.AlertType type, String title, String content) {
-    Alert alert = new Alert(type);
-    alert.setTitle(title);
-    alert.setHeaderText(null);
-    alert.setContentText(content);
-    alert.show();
   }
   // <\Grok 4>
 }

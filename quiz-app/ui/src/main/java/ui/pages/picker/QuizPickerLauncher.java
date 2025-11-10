@@ -1,5 +1,7 @@
-package ui;
+package ui.pages.picker;
 
+import client.logic.QuizFactory;
+import client.logic.RemoteQuizAccess;
 import core.Quiz;
 import java.io.IOException;
 import java.util.Objects;
@@ -11,15 +13,14 @@ import javafx.scene.control.Alert;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.Window;
-import ui.util.QuizFactory;
-import ui.util.RemoteQuizAccess;
+import ui.DialogUtil;
 
 /**
  * The interface for other code sections to open the Quiz picker. There are three modes: Create, Get
  * and Delete.
  */
-public class QuizPickerUtil {
-  private QuizPickerUtil() {}
+public class QuizPickerLauncher {
+  private QuizPickerLauncher() {}
 
   private static RemoteQuizAccess remote = new RemoteQuizAccess();
 
@@ -33,16 +34,16 @@ public class QuizPickerUtil {
    * @return the controller instance after dialog closes (use getResult() to retrieve selected file)
    */
   private static QuizPickerController showCustomPicker(
-      Window window, boolean isSave, String title) {
+      Window window, QuizPickerController.Mode mode, String title) {
     Objects.requireNonNull(window);
     Objects.requireNonNull(title);
 
     String resource = "/QuizPicker.fxml";
-    FXMLLoader fxmlLoader = new FXMLLoader(QuizPickerUtil.class.getResource(resource));
+    FXMLLoader fxmlLoader = new FXMLLoader(QuizPickerLauncher.class.getResource(resource));
 
     // Manually create and set controller to avoid potential instantiation issues
     // via FXML
-    QuizPickerController controller = new QuizPickerController(remote);
+    QuizPickerController controller = new QuizPickerController(remote, mode);
     fxmlLoader.setController(controller);
 
     Stage stage = new Stage();
@@ -56,8 +57,6 @@ public class QuizPickerUtil {
     } catch (IOException e) {
       throw new RuntimeException("Fxml file not found, app is corrupt");
     }
-
-    controller.setMode(isSave);
 
     Scene scene = new Scene(root, 400, 300);
     stage.setScene(scene);
@@ -75,7 +74,8 @@ public class QuizPickerUtil {
   public static Optional<Quiz> getQuiz(Window window) {
     Objects.requireNonNull(window);
 
-    QuizPickerController controller = showCustomPicker(window, false, "Load Quiz");
+    QuizPickerController controller =
+        showCustomPicker(window, QuizPickerController.Mode.GET, "Load Quiz");
     Optional<Quiz> quiz = controller.getRemoteQuiz();
     return quiz;
   }
@@ -93,7 +93,8 @@ public class QuizPickerUtil {
     Objects.requireNonNull(window);
     Objects.requireNonNull(quizFactory);
 
-    QuizPickerController controller = showCustomPicker(window, true, "Save Quiz");
+    QuizPickerController controller =
+        showCustomPicker(window, QuizPickerController.Mode.CREATE, "Save Quiz");
 
     Optional<String> quizName = controller.getQuizName();
     if (quizName.isEmpty()) {
@@ -104,7 +105,7 @@ public class QuizPickerUtil {
       Optional<Quiz> quiz = quizFactory.createQuiz(quizName.get());
       return controller.saveRemoteQuiz(quiz.get());
     } catch (IllegalArgumentException e) {
-      controller.showAlert(
+      DialogUtil.showAlert(
           Alert.AlertType.ERROR, "Error", "QuizFactory.createQuiz failed: " + e.getMessage());
       return false;
     }
@@ -117,7 +118,8 @@ public class QuizPickerUtil {
   public static boolean deleteQuiz(Window window) {
     Objects.requireNonNull(window);
 
-    QuizPickerController controller = showCustomPicker(window, false, "Delete Quiz");
+    QuizPickerController controller =
+        showCustomPicker(window, QuizPickerController.Mode.DELETE, "Delete Quiz");
     Optional<String> quizName = controller.getQuizName();
     if (quizName.isEmpty()) {
       System.out.println("No quiz selected in Quiz Picker popup");

@@ -18,11 +18,14 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.mockito.MockedStatic;
 import org.testfx.framework.junit5.ApplicationTest;
+import ui.pages.HomeController;
+import ui.pages.create.CreateQuizController;
+import ui.pages.picker.QuizPickerLauncher;
 
 /** Tests the CreateQuiz.fxml + CreateQuizController.java + CreateQuizViewHelper.java. */
 @DisplayName("CreateQuizTest")
 class CreateQuizTest extends ApplicationTest {
-  MockedStatic<QuizPickerUtil> quizPicker;
+  MockedStatic<QuizPickerLauncher> quizPicker;
   Button saveButton;
   Button addQuestionButton;
   Button removeButton;
@@ -37,8 +40,10 @@ class CreateQuizTest extends ApplicationTest {
 
   @Override
   public void start(Stage stage) throws IOException {
-    quizPicker = mockStatic(QuizPickerUtil.class);
-    quizPicker.when(() -> QuizPickerUtil.createQuiz(any(), any())).thenReturn(false, false, true);
+    quizPicker = mockStatic(QuizPickerLauncher.class);
+    quizPicker
+        .when(() -> QuizPickerLauncher.createQuiz(any(), any()))
+        .thenReturn(false, false, true);
     Main.setup();
     stage.setScene(Main.getScene());
     stage.show();
@@ -58,6 +63,7 @@ class CreateQuizTest extends ApplicationTest {
   void monotest() throws Exception {
     // try to add empty question
     clickAddQuestion();
+    sleep(200);
     clickOn("OK");
     assertEquals(0, questionsList.getItems().size());
 
@@ -69,6 +75,7 @@ class CreateQuizTest extends ApplicationTest {
     // options 2,3,4 empty
     clickAddQuestion();
 
+    sleep(200);
     clickOn("OK");
     assertEquals(0, questionsList.getItems().size());
 

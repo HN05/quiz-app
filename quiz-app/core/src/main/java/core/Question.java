@@ -105,7 +105,6 @@ public class Question implements Serializable {
    */
   // <\Grok 4>
   public Option[] getOptions() {
-
     return Arrays.copyOf(options, options.length);
   }
 
@@ -115,7 +114,6 @@ public class Question implements Serializable {
    *
    * @return the question text
    */
-
   // <\Grok 4>
   public String getQuestionText() {
     return questionText;
@@ -128,8 +126,7 @@ public class Question implements Serializable {
    * @return true if option array contains the id
    */
   public boolean containsOptionId(UUID id) {
-    var stream = Arrays.stream(options);
-    return stream.map(opt -> opt.getId()).anyMatch(optId -> optId.equals(id));
+    return Arrays.stream(options).map(opt -> opt.getId()).anyMatch(optId -> optId.equals(id));
   }
 
   @Override

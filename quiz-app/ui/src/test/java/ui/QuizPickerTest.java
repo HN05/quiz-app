@@ -8,6 +8,8 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+import client.logic.QuizFactory;
+import client.logic.RemoteQuizAccess;
 import core.DummyQuizData;
 import java.io.IOException;
 import java.lang.reflect.Field;
@@ -21,8 +23,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.function.Executable;
 import org.testfx.framework.junit5.ApplicationTest;
 import org.testfx.util.WaitForAsyncUtils;
-import ui.util.QuizFactory;
-import ui.util.RemoteQuizAccess;
+import ui.pages.picker.QuizPickerLauncher;
 
 /** Tests the QuizPicker.fxml + QuizPickerController.java + QuizPickerUtil.java. */
 @DisplayName("QuizPickerTest")
@@ -50,7 +51,7 @@ class QuizPickerTest extends ApplicationTest {
     // runs non blocking
     Platform.runLater(
         () -> {
-          assertFalse(QuizPickerUtil.createQuiz(window, factory));
+          assertFalse(QuizPickerLauncher.createQuiz(window, factory));
         });
     // waits for javafx to update
     WaitForAsyncUtils.waitForFxEvents();
@@ -62,7 +63,7 @@ class QuizPickerTest extends ApplicationTest {
 
     Platform.runLater(
         () -> {
-          assertTrue(QuizPickerUtil.createQuiz(window, factory));
+          assertTrue(QuizPickerLauncher.createQuiz(window, factory));
         });
     // waits for javafx to update
     WaitForAsyncUtils.waitForFxEvents();
@@ -91,10 +92,10 @@ class QuizPickerTest extends ApplicationTest {
   void testNullArgs() {
     batchAssertThrow(
         NullPointerException.class,
-        () -> QuizPickerUtil.createQuiz(window, null),
-        () -> QuizPickerUtil.createQuiz(null, new QuizFactory()),
-        () -> QuizPickerUtil.deleteQuiz(null),
-        () -> QuizPickerUtil.getQuiz(null));
+        () -> QuizPickerLauncher.createQuiz(window, null),
+        () -> QuizPickerLauncher.createQuiz(null, new QuizFactory()),
+        () -> QuizPickerLauncher.deleteQuiz(null),
+        () -> QuizPickerLauncher.getQuiz(null));
   }
 
   private void mockRemote() throws Exception {
@@ -106,7 +107,7 @@ class QuizPickerTest extends ApplicationTest {
     when(remote.deleteRemoteQuiz(null)).thenReturn(Optional.empty());
     // Inspired by this:
     // https://stackoverflow.com/questions/1196192/how-to-read-the-value-of-a-private-field-from-a-different-class-in-java
-    Field field = QuizPickerUtil.class.getDeclaredField("remote");
+    Field field = QuizPickerLauncher.class.getDeclaredField("remote");
     field.setAccessible(true);
     field.set(null, remote);
   }
