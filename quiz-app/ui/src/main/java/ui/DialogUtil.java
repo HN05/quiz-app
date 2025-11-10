@@ -8,8 +8,7 @@ public class DialogUtil {
   private DialogUtil() {}
 
   /**
-   * Displays a modal alert dialog with the specified type, title, and content text. Sets the dialog
-   * owner to the current stage if available.
+   * Displays a modal alert dialog with the specified type, title, and content text.
    *
    * @param type the AlertType (e.g., ERROR, WARNING)
    * @param title the title of the alert
