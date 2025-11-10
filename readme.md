@@ -11,7 +11,7 @@ Quiz App lets you build, play, and manage quizzes through a JavaFX desktop clien
 
 - **`core`** – domain models (`Quiz`, `Question`, `Option`) and validation logic.
 - **`client-logic`** – shared services such as `QuizFactory` and the `QuizSession` singleton.
-- **`persistence`** – JSON storage (`FileQuizStorage`, `QuizStorage`) based on Jackson.
+- **`persistence`** – JSON storage (`QuizStorage`) based on Jackson.
 - **`ui`** – JavaFX client with controllers, FXML, and TestFX UI tests.
 - **`rest`** – Spring Boot backend exposing CRUD endpoints for quizzes.
 - **`jacoco-collector`** – gathers JaCoCo coverage from all modules.
