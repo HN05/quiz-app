@@ -142,31 +142,82 @@ The `jacoco-collector` module generates an aggregated JaCoCo report at `quiz-app
 
 ## Repository Structure
 ```
+├── devfile.yaml
+├── devrun.py
 ├── docs
 │   ├── ai-tools.md
-│   ├── userstories.md
-│   ├── release1/
-│   ├── release2/
-│   └── release3/
+│   ├── release1
+│   │   ├── images
+│   │   ├── quiz-model.puml
+│   │   └── readme.md
+│   ├── release2
+│   │   ├── code-quality.md
+│   │   ├── images
+│   │   ├── persistence.md
+│   │   ├── quiz-model.puml
+│   │   ├── readme.md
+│   │   ├── teamwork.md
+│   │   ├── tests.md
+│   │   ├── work-practices.md
+│   │   └── workflow.md
+│   ├── release3
+│   │   ├── challenges.md
+│   │   ├── code-quality.md
+│   │   ├── contribution.md
+│   │   ├── images
+│   │   ├── plantuml
+│   │   ├── readme.md
+│   │   ├── rest.md
+│   │   ├── sustainability.md
+│   │   ├── teamwork.md
+│   │   └── tests.md
+│   └── userstories.md
+├── eclipse_run.sh
 ├── format.py
 ├── jacoco.py
 ├── package.py
 ├── quiz-app
-│   ├── config/
-│   ├── core/
-│   ├── persistence/
-│   ├── client-logic/
-│   ├── ui/
-│   ├── rest/
-│   ├── jacoco-collector/
-│   ├── make-package/
-│   └── pom.xml
-├── quiz-archive
-│   └── test.json
-├── devrun.py
-├── eclipse_run.sh
-├── verify.py
-└── readme.md
+│   ├── client-logic
+│   │   ├── pom.xml
+│   │   ├── src
+│   │   └── target
+│   ├── config
+│   │   ├── checkstyle
+│   │   ├── jpackage
+│   │   └── spotbugs
+│   ├── core
+│   │   ├── pom.xml
+│   │   ├── src
+│   │   └── target
+│   ├── integration-test
+│   │   ├── pom.xml
+│   │   ├── src
+│   │   └── target
+│   ├── jacoco
+│   ├── jacoco-collector
+│   │   ├── pom.xml
+│   │   └── target
+│   ├── make-package
+│   │   ├── pom.xml
+│   │   └── target
+│   ├── package
+│   ├── persistence
+│   │   ├── pom.xml
+│   │   ├── src
+│   │   └── target
+│   ├── pom.xml
+│   ├── readme.md
+│   ├── rest
+│   │   ├── pom.xml
+│   │   ├── src
+│   │   └── target
+│   ├── target
+│   └── ui
+│       ├── pom.xml
+│       ├── src
+│       └── target
+├── readme.md
+└── verify.py
 ```
 
 ## Dependency Versions
