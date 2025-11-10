@@ -32,9 +32,10 @@ import ui.pages.picker.QuizPickerLauncher;
 @DisplayName("QuizPickerTest")
 class QuizPickerTest extends ApplicationTest {
 
-  RemoteQuizAccess remote;
-  Window window;
-  QuizFactory factory;
+  private RemoteQuizAccess remote;
+  private Window window;
+  private QuizFactory factory;
+  private Quiz dummyQuiz;
 
   @Override
   public void start(Stage stage) throws Exception {
@@ -45,6 +46,7 @@ class QuizPickerTest extends ApplicationTest {
     mockRemote();
     factory = new QuizFactory();
     factory.addQuestion("hello", new String[] {"hel", "lo"}, 0);
+    dummyQuiz = DummyQuizData.getDummyQuiz();
   }
 
   @Test
@@ -57,7 +59,7 @@ class QuizPickerTest extends ApplicationTest {
         });
 
     clickOn("#quizNameField");
-    write("Quiz1");
+    write(dummyQuiz.getName());
     clickOn("#selectButton");
     clickOn("Cancel"); // Dissaprove the "Overwrite Quiz" alert
     verify(remote, never()).saveRemoteQuiz(any());
@@ -74,7 +76,7 @@ class QuizPickerTest extends ApplicationTest {
 
     when(remote.saveRemoteQuiz(any())).thenReturn(Optional.empty());
     clickOn("#quizNameField");
-    write("Quiz1");
+    write(dummyQuiz.getName());
     clickOn("#selectButton");
     clickOn("OK"); // Approve the "Overwrite Quiz" alert
     clickOn("OK"); // Success screen afterwards
@@ -91,18 +93,17 @@ class QuizPickerTest extends ApplicationTest {
         });
     when(remote.deleteRemoteQuiz(any())).thenReturn(Optional.empty());
     clickOn("#deleteButton");
-    clickOn("Quiz1");
+    clickOn(dummyQuiz.getName());
     clickOn("#selectButton");
+    verify(remote).deleteRemoteQuiz(dummyQuiz.getName());
     clickOn("OK"); // Success alert
-    verify(remote).deleteRemoteQuiz("Quiz1");
   }
 
   @Test
   @DisplayName("Test getting quiz success")
   void testGetQuizSuccess() throws IOException {
     // try to get quiz
-    Quiz dummyQuiz = DummyQuizData.getDummyQuiz();
-    mockReturnList("Quiz1", "Quiz2", "Quiz3", dummyQuiz.getName());
+    mockReturnList();
     testScreen(
         () -> {
           Quiz returnedQuiz = QuizPickerLauncher.getQuiz(window).get();
@@ -142,7 +143,7 @@ class QuizPickerTest extends ApplicationTest {
   }
 
   private void mockReturnList() throws IOException {
-    mockReturnList("Quiz1", "Quiz2", "Quiz3");
+    mockReturnList("quizt tetueta heuthp%%%", dummyQuiz.getName(), "Quiz2");
   }
 
   private void mockReturnList(String... list) throws IOException {
