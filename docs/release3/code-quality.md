@@ -57,7 +57,7 @@ capture these boundaries and prevent accidental leakage of JavaFX/Spring depende
   justification.
 - SpotBugs HTML reports are written to `target/site/spotbugs.html` inside each module; Checkstyle
   reports are under `target/site/checkstyle.html`. Treat warnings in those reports as regressions.
-- Run `python3 verify.py` from the repository root when you want the faster loop: it executes
+- Run `python/python3 verify.py` from the repository root when you want the faster loop: it executes
   `mvn clean verify -T 1C` and reruns `mvn checkstyle:check`, failing if any `[WARN]` lines appear.
 - Keep third-party code generators (e.g., `jpackage`, JaCoCo) out of source control. Generated files
   belong under `target/` or `package/` and are cleaned before committing.
@@ -78,12 +78,12 @@ capture these boundaries and prevent accidental leakage of JavaFX/Spring depende
 ## Workflow and CI
 - Local workflow:
   1. `mvn spotless:apply`
-  2. `python3 verify.py` (or `mvn clean verify -T 1C`)
+  2. `python/python3 verify.py` (or `mvn clean verify -T 1C`)
   3. Inspect `target/site/spotbugs.html` and `target/site/checkstyle.html` if the build fails.
 - Merge readiness requires a green `mvn verify`, 80%+ coverage in each module, and no outstanding
   SpotBugs/Checkstyle warnings. Any suppressed warning must cite the corresponding issue or explain
   why the warning is acceptable.
-- Packaging (`mvn -pl make-package package` or `python3 package.py`) is optional for development but
+- Packaging (`mvn -pl make-package package` or `python/python3 package.py`) is optional for development but
   must succeed when preparing a release candidate to prove that both the JavaFX client and REST
   server produce runnable installers.
 
