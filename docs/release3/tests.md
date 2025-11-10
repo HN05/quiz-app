@@ -8,7 +8,7 @@ Each module has unit-tests covering its own self contained logic, in addition we
 `DummyQuizData.java` is only used for tests. It can generate dummy data for all the classes in core, so an array of options, list of questions or a whole Quiz.
 
 ## UI tests
-TestFX runs headless by default (`headlessTest=true`), using Monocle. If they don't run headlessly then it takes control of your device, which is quite frustrating, especially since it takes around 30s to complete. To run non headlessly run maven cmds with this flag `-headlessTest=false`
+TestFX runs headless by default (`headlessTest=true`), using Monocle. If they don't run headlessly then it takes control of your device, which is quite frustrating, especially since it takes around 30s to complete. To run non headlessly run maven cmds with this flag `-DheadlessTest=false`
 
 ## Integration tests
 `integration-test` module tests the communication from client to server, currently this only includes `RemoteQuizAccess` in `client-logic`. Needs to be a separate module due to client and server being independent from each other
