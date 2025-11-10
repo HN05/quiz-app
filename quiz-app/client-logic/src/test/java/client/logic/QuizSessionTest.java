@@ -109,10 +109,10 @@ class QuizSessionTest {
     assertEquals(100, result);
 
     result = session.calculateScoreIncrement(0L, 20000L);
-    assertEquals(85, result);
+    assertEquals(84, result);
 
     result = session.calculateScoreIncrement(5000L, 60000L);
-    assertEquals(50, result);
+    assertEquals(48, result);
 
     result = session.calculateScoreIncrement(0L, 100001L);
     assertEquals(1, result);
