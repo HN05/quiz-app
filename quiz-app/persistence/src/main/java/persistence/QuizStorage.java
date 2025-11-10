@@ -98,12 +98,12 @@ public class QuizStorage {
     Optional<Quiz> existingQuiz = getQuiz(name);
     if (existingQuiz.isPresent()) {
       try {
-      delete(name);
+        delete(name);
       } catch (IOException e) {
-    filePath.delete();
-    throw e;
+        filePath.delete();
+        throw e;
+      }
     }
-  }
 
     quizFileMap.put(name, filePath.getName());
     quizList.add(quiz);
