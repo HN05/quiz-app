@@ -18,6 +18,7 @@
 **UML DIAGRAMS**
 
 ![client-side-model](images/client-side-model.png)
+![client-side-model](images/server-side-model.png)
 ![package-diagram](images/package-diagram.png)
 
 **OTHER IMAGES**
