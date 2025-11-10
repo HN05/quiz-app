@@ -1,15 +1,16 @@
 # Quiz App
 
-[Open repository in Eclipse Che](https://che.stud.ntnu.no/#https://git.ntnu.no/IT1901-2025-groups/gr2503)
+## How to run (in Eclipse Che)
+> - Open terminal and run `./eclipse_run.sh`
+>    - Then open enpoint 6080-desktop-ui to use application
 
-> [!IMPORTANT]
-> Java and Maven are pinned through SDKMAN. Run `sdk env install` once to download them, and `sdk env` in every new shell before building or running the app.
+  ## [Open repository in Eclipse Che](https://che.stud.ntnu.no/#https://git.ntnu.no/IT1901-2025-groups/gr2503)
 
 ## Overview
 Quiz App lets you build, play, and manage quizzes through a JavaFX desktop client and a Spring Boot REST API. The project is a multi-module Maven build:
 
 - **`core`** – domain models (`Quiz`, `Question`, `Option`) and validation logic.
-- **`ui-util`** – shared services such as `QuizFactory` and the `QuizSession` singleton.
+- **`client-logic`** – shared services such as `QuizFactory` and the `QuizSession` singleton.
 - **`persistence`** – JSON storage (`FileQuizStorage`, `QuizStorage`) based on Jackson.
 - **`ui`** – JavaFX client with controllers, FXML, and TestFX UI tests.
 - **`rest`** – Spring Boot backend exposing CRUD endpoints for quizzes.
@@ -53,15 +54,15 @@ Generated artefacts (for example `quiz-app/jacoco/`) are not committed.
 - Maven `3.9.11` (managed by SDKMAN)
 - Python 3 (optional, powers helper scripts)
 
-After installing SDKMAN, run `sdk env install` (first time) and `sdk env` whenever you open a new terminal.
+If you are not using eclipse, after installing SDKMAN, run `sdk env install` (first time) and `sdk env` whenever you open a new terminal.
 
 ### Quick start (scripted)
 ```bash
 sdk env install    # once per machine
 sdk env            # every new shell
-python3 run.py
+python3 devrun.py
 ```
-`run.py` builds the project (skipping tests), starts the Spring Boot backend, and launches the JavaFX client. The REST API becomes available at `http://localhost:8080/quizzes`. Stop the services with `Ctrl+C`.
+`devrun.py` builds the project (skipping tests), starts the Spring Boot backend, and launches the JavaFX client. The REST API becomes available at `http://localhost:8080/quizzes`. Stop the services with `Ctrl+C`.
 
 ### Manual run
 1. `sdk env` (after the initial `sdk env install`).
@@ -105,13 +106,14 @@ Endpoints are served from `http://localhost:8080/quizzes` while the backend is r
 - Automated tests rely on temporary directories (`@TempDir`) and do not touch either location.
 
 ## Helper Scripts
-- `run.py` – builds the project (skipping tests), launches the REST backend, then starts the JavaFX UI.
-- `verify.py` – runs `mvn clean verify` and exits if Checkstyle still reports warnings.
-- `jacoco.py` – executes the full Maven verify phase and opens `quiz-app/jacoco/index.html`.
-- `format.py` – applies Spotless formatting and (optionally) Checkstyle checks.
-- `package.py` – calls `mvn clean package -DskipPackage=false` to produce a runtime image in `quiz-app/make-package`.
+- `devrun.py`: runs `mvn clean install -DskipTests -T 1C`, starts the Spring Boot backend, and then launches the JavaFX UI (quickly opens app to test all functionality).
+- `eclipse_run.sh`: Bash helper that ensures SDKMAN is active, runs `mvn clean install`, starts the backend in the background, and launches the JavaFX UI (handy inside Eclipse Che).
+- `verify.py`: runs `mvn clean verify -T 1C` and re-runs Checkstyle, failing the script if warnings remain.
+- `jacoco.py`: runs the full Maven verify phase and opens `quiz-app/jacoco/index.html` in your browser.
+- `format.py`: applies Spotless formatting and, unless `--skip-checkstyle` is passed, reports any remaining Checkstyle warnings.
+- `package.py`: runs `mvn clean package -DskipPackage=false -T 1C` to produce a runtime image in `quiz-app/make-package`.
 
-Run all scripts from the repository root with the SDKMAN environment active.
+Run all scripts from the repository root. If you don't use eclipse make sure to have SDKMAN environment active.
 
 ## Packaging
 - `python3 package.py` builds a platform specific runtime image under `quiz-app/make-package/target/`.
@@ -154,7 +156,7 @@ The `report-aggregate` module generates an aggregated JaCoCo report at `quiz-app
 │   ├── config/
 │   ├── core/
 │   ├── persistence/
-│   ├── ui-util/
+│   ├── client-logic/
 │   ├── ui/
 │   ├── rest/
 │   ├── report-aggregate/
@@ -162,7 +164,8 @@ The `report-aggregate` module generates an aggregated JaCoCo report at `quiz-app
 │   └── pom.xml
 ├── quiz-archive
 │   └── test.json
-├── run.py
+├── devrun.py
+├── eclipse_run.sh
 ├── verify.py
 └── readme.md
 ```
