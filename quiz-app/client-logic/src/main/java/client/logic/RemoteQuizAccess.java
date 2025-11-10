@@ -11,6 +11,7 @@ import java.net.MalformedURLException;
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.net.URL;
+import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Objects;
@@ -154,12 +155,12 @@ public class RemoteQuizAccess {
    * @throws IllegalStateException If URL construction fails.
    */
   private URL getQuizUrl(String name) {
-    String path = baseUri.getPath() + quizEndpoint + "/" + name;
+    String encodedName = URLEncoder.encode(name, StandardCharsets.UTF_8);
     try {
-      URI encoded = new URI(baseUri.getScheme(), baseUri.getAuthority(), path, null, null);
-      return encoded.toURL();
-    } catch (MalformedURLException | URISyntaxException e) {
-      throw new IllegalStateException("Could not generate an url for: " + name);
+      URI encodedUri = baseUri.resolve(quizEndpoint + "/" + encodedName);
+      return encodedUri.toURL();
+    } catch (MalformedURLException e) {
+      throw new IllegalStateException("Could not generate URL for: " + name, e);
     }
   }
 
