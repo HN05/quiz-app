@@ -80,9 +80,6 @@ capture these boundaries and prevent accidental leakage of JavaFX/Spring depende
   1. `mvn spotless:apply`
   2. `python/python3 verify.py` (or `mvn clean verify -T 1C`)
   3. Inspect `target/site/spotbugs.html` and `target/site/checkstyle.html` if the build fails.
-- Merge readiness requires a green `mvn verify`, 80%+ coverage in each module, and no outstanding
-  SpotBugs/Checkstyle warnings. Any suppressed warning must cite the corresponding issue or explain
-  why the warning is acceptable.
 - Packaging (`mvn -pl make-package package` or `python/python3 package.py`) is optional for development but
   must succeed when preparing a release candidate to prove that both the JavaFX client and REST
   server produce runnable installers.
