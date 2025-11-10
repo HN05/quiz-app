@@ -28,40 +28,14 @@ In the first delivery, I built basic JavaFX views with simple CSS, defined user 
 
 ## Jonathan Müller-Grud
 
-I was one of the less experienced members of the group, which limited the parts of the
-codebase I could work on independently and made tasks take longer to complete. For the
-first delivery, I collaborated with Erlend, focusing mostly on documentation to ensure our
-work was clearly explained. For the second delivery, we worked on writing tests for the core
-module, making sure we fully understood everything we implemented and avoided using
-AI-generated code without comprehension. This approach slowed our progress compared to
-other pairs but ensured solid understanding and responsible use of AI, rather than simply
-copying code to save time.
+I was one of the less experienced members of the group, which limited the parts of the codebase I could work on independently and made tasks take longer to complete. For the first delivery, I collaborated with Erlend, focusing mostly on documentation to ensure ourwork was clearly explained. For the second delivery, we worked on writing tests for the coremodule, making sure we fully understood everything we implemented and avoided using AI-generated code without comprehension. This approach slowed our progress compared to other pairs but ensured solid understanding and responsible use of AI, rather than simply copying code to save time.
 
-For the final delivery, I worked in a pair with Sivert on a new feature involving
-time-based scoring. I participated in designing both the mid-question scoring updates
-and the final score display, providing input and implementing parts of the functionality
-to the best of my ability. Additionally, I contributed to work on the client side of our
-REST API, helping integrate it with the server-side API.
+For the final delivery, I worked in a pair with Sivert on a new feature involving time-based scoring. I participated in designing both the mid-question scoring updates and the final score display, providing input and implementing parts of the functionality to the best of my ability. Additionally, I contributed to work on the client side of our REST API, helping integrate it with the server-side API.
 
-Throughout the semester, I attended almost all group meetings, only missing two due to
-illness. I consistently aimed to contribute actively, learn from my partners, and support
-the group wherever possible.
+Throughout the semester, I attended almost all group meetings, only missing two due to illness. I consistently aimed to contribute actively, learn from my partners, and support the group wherever possible.
 
 ## Erlend Samset
 
-I was one of the less experienced members of the group, which limited the tasks I could
-take on. For the first delivery, Jonathan and I primarily worked on documentation,
-making sure our writing accurately reflected the substance of the project. After
-completing the documentation, we focused on creating tests for the core module. Although
-this was a challenging task for us, we managed to write several tests with
-the help of ChatGPT. Our main priority was to learn, so we made sure not to write any
-code we didn’t understand. This made progress slower, but the understanding we gained
-through writing the tests likely improved our overall grasp of the project’s code,
-allowing us to contribute more effectively later on.
+I was one of the less experienced members of the group, which limited the tasks I could take on. For the first delivery, Jonathan and I primarily worked on documentation, making sure our writing accurately reflected the substance of the project. After completing the documentation, we focused on creating tests for the core module. Although this was a challenging task for us, we managed to write several tests with the help of ChatGPT. Our main priority was to learn, so we made sure not to write any code we didn’t understand. This made progress slower, but the understanding we gained through writing the tests likely improved our overall grasp of the project’s code, allowing us to contribute more effectively later on.
 
-For the final delivery, we switched pairs, and I worked with Jonas.
-There was definitely a skill gap between us, but with his additional competence we took
-on the challenge of implementing the REST API. As our understanding grew, we managed to
-get the API fully working after a few tweaks, from other members to, the QuizStorage file.
-Towards the end, I mainly focused on writing and reviewing documentation to best reflect
-the project and our teamwork.
+For the final delivery, we switched pairs, and I worked with Jonas. There was definitely a skill gap between us, but with his additional competence we took on the challenge of implementing the REST API. As our understanding grew, we managed to get the API fully working after a few tweaks, from other members to, the QuizStorage file. Towards the end, I mainly focused on writing and reviewing documentation to best reflect the project and our teamwork.
