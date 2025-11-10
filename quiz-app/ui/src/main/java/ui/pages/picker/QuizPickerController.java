@@ -38,6 +38,7 @@ public class QuizPickerController implements Initializable {
   @FXML private TextField quizNameField;
   @FXML private Button selectButton;
   @FXML private Button cancelButton;
+  @FXML private Label selectLabel;
 
   /** The mode that the picker is in. */
   public enum Mode {
@@ -216,6 +217,9 @@ public class QuizPickerController implements Initializable {
    */
   private void updateUi() {
     titleLabel.setText(getTitle());
+    if (selectLabel != null) { // Set text based on create mode
+      selectLabel.setText(mode.isCreateMode() ? "(Optional) Select a quiz:" : "Select a quiz:"); 
+    }
     loadVbox.setVisible(true); // Always show list (for selection in load, browsing in save)
     saveVbox.setVisible(mode.isCreateMode()); // Text field only in save mode
     if (mode.isCreateMode()) {
