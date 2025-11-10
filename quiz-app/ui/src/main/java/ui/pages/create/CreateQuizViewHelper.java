@@ -12,20 +12,8 @@ import javafx.scene.control.ToggleGroup;
 
 // <Grok 4>
 /**
- * Utility class for managing the UI logic related to question options and correct answer selection
- * in the quiz creation view. It handles interactions with text fields for options, radio buttons
- * for selecting the correct answer, and provides methods for loading, clearing, and validating
- * question data.
- *
- * <p>This class encapsulates JavaFX-specific behaviors, such as toggle groups for radio buttons and
- * alert dialogs, to keep the main controller focused on higher-level orchestration. It is designed
- * to be instantiated once per quiz creation session and shared with the controller.
- *
- * @author Your Name (or Team)
- * @version 1.0
- * @see CreateQuizController
- * @see core.Question
- * @see javafx.scene.control.ToggleGroup
+ * Helper class for CreateQuiz, handles most of the nitty gritty view logic, like clearing fields or
+ * getting selected correct option index.
  */
 // <\Grok 4>
 public class CreateQuizViewHelper {
@@ -40,10 +28,6 @@ public class CreateQuizViewHelper {
   /**
    * Constructs a new view logic instance, initializing the toggle group for radio buttons and
    * pre-selecting the first radio button as the default correct option.
-   *
-   * <p>Note: This constructor intentionally exposes and shares JavaFX controls for mutation, as
-   * required by the UI design. FindBugs suppression is applied for this pattern, because fxml data
-   * from the Controller cannot be shared with this class
    *
    * @param options the list of text fields for option inputs (expected size: 4)
    * @param correctOptionButtons the list of radio buttons for correct answer selection (expected
@@ -132,7 +116,6 @@ public class CreateQuizViewHelper {
    * Assumes the question has exactly as many options as configured fields.
    *
    * @param question the question to load (must not be null)
-   * @throws IllegalArgumentException if opts length is not 4
    */
   // <\Grok 4>
   public void loadQuestion(Question question) {
