@@ -26,10 +26,10 @@ public class QuizPickerLauncher {
 
   // <Grok 4>
   /**
-   * Shows the custom file picker dialog for load or save mode.
+   * Shows the custom file picker dialog
    *
    * @param window the parent window
-   * @param isSave true for save mode, false for load mode
+   * @param mode the mode for the picker
    * @param title the dialog title
    * @return the controller instance after dialog closes (use getResult() to retrieve selected file)
    */
