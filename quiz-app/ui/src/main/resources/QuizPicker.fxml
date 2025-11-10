@@ -21,8 +21,8 @@
          </VBox>
          <VBox fx:id="saveVbox" spacing="5.0" visible="false">
             <children>
-               <Label text="Enter quiz file name:" />
-               <TextField fx:id="quizNameField" promptText="NewQuiz.json" />
+               <Label text="Enter quiz name:" />
+               <TextField fx:id="quizNameField" promptText="NewQuiz" />
             </children>
          </VBox>
          <HBox spacing="10.0" alignment="CENTER_RIGHT" VBox.vgrow="NEVER">
