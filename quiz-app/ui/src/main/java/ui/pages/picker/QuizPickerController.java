@@ -111,11 +111,12 @@ public class QuizPickerController implements Initializable {
         Quiz quiz = remote.getRemoteQuiz(quizName.get());
         return Optional.ofNullable(quiz);
       } catch (IOException e) {
-        String msg = switch (e.getMessage()) {
-          case "Connection refused" -> "Server is offline—check if it's running.";
-          case "Not found" -> "Quiz not found on server.";
-          default -> "Network error: " + e.getMessage();
-        };
+        String msg =
+            switch (e.getMessage()) {
+              case "Connection refused" -> "Server is offline—check if it's running.";
+              case "Not found" -> "Quiz not found on server.";
+              default -> "Network error: " + e.getMessage();
+            };
         DialogUtil.showAlert(AlertType.ERROR, "Load Failed", msg);
         return Optional.empty();
       }

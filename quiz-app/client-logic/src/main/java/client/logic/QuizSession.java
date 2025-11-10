@@ -60,9 +60,9 @@ public class QuizSession {
   private long startTimeMillis;
   private long endTimeMillis;
 
-  static private final int START_TIME_SCORE_SECONDS = 5;
-  static private final int END_TIME_SCORE_SECONDS = 100;
-  static private final int FINAL_SCORE_AFTER_TIME = 1;
+  private static final int START_TIME_SCORE_SECONDS = 5;
+  private static final int END_TIME_SCORE_SECONDS = 100;
+  private static final int FINAL_SCORE_AFTER_TIME = 1;
 
   // <Grok 4>
   /**

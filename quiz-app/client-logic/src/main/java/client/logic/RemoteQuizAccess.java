@@ -30,7 +30,7 @@ public class RemoteQuizAccess {
   private final URI baseUri;
   private final ObjectMapper mapper = new ObjectMapper();
 
-  static private final int CONNECTION_TIMEOUT_MILLI_SECONDS = 5000;
+  private static final int CONNECTION_TIMEOUT_MILLI_SECONDS = 5000;
 
   /**
    * Constructs a new RemoteQuizAccess instance with the default base URI. The default URI is
