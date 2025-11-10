@@ -21,15 +21,17 @@ public class QuizStorage {
   private final File savePath;
 
   /**
-   * Class for loading and saving Quiz objects to/from JSON files.
+   * Creates a storage that persists Quiz objects as JSON files under the given directory.
    *
-   * @param savePath the folder where the files are saved
+   * @param savePath the base directory to read from and write to
+   * @throws NullPointerException if savePath is null
+   * @throws IllegalArgumentException if savePath is not a directory or cannot be read
    */
   public QuizStorage(File savePath) {
     Objects.requireNonNull(savePath);
 
     if (!savePath.isDirectory()) {
-      throw new IllegalArgumentException("Savepath must be a directory");
+      throw new IllegalArgumentException("Save path must be a directory");
     }
     this.savePath = savePath;
     File[] files = savePath.listFiles();
@@ -42,6 +44,16 @@ public class QuizStorage {
       Optional<Quiz> quiz = load(file);
       quiz.ifPresent(
           q -> {
+            String name = q.getName();
+            if (quizFileMap.containsKey(name)) {
+              throw new IllegalStateException(
+                  "You cannot have two quizzes with the name "
+                      + name
+                      + ". Found in files "
+                      + quizFileMap.get(name)
+                      + " and "
+                      + file.getName());
+            }
             quizList.add(q);
             quizFileMap.put(q.getName(), file.getName());
           });
@@ -54,14 +66,14 @@ public class QuizStorage {
    * @return list of all quiz names
    */
   public List<String> getQuizNameList() {
-    return quizList.stream().map(q -> q.getName()).toList();
+    return quizList.stream().map(q -> q.getName()).distinct().toList();
   }
 
   /**
    * Get the Quiz object by name.
    *
    * @param name Name of quiz you want
-   * @return returns the Quiz object if exists or empty Optional if it doenst exist
+   * @return returns the Quiz object if exists or empty Optional if it doesn't exist
    */
   public Optional<Quiz> getQuiz(String name) {
     Objects.requireNonNull(name);
@@ -87,13 +99,21 @@ public class QuizStorage {
       throw new IOException(e);
     }
 
-    String quizName = quiz.getName();
-    Optional<Quiz> existingQuiz = getQuiz(quizName);
+    String name = quiz.getName();
+    Optional<Quiz> existingQuiz = getQuiz(name);
     if (existingQuiz.isPresent()) {
-      delete(quizName);
+      try {
+        delete(name);
+      } catch (IOException e) {
+        if (!filePath.delete()) {
+          throw new IOException(
+              "Failed to delete file after save error: " + filePath.getAbsolutePath());
+        }
+        throw e;
+      }
     }
 
-    quizFileMap.put(quizName, filePath.getName());
+    quizFileMap.put(name, filePath.getName());
     quizList.add(quiz);
   }
 
@@ -114,7 +134,7 @@ public class QuizStorage {
   /**
    * Loads a Quiz from a file with the specified filename.
    *
-   * @param filename the name of the file to load from
+   * @param file the name of the file to load from
    * @return the loaded Quiz
    */
   protected Optional<Quiz> load(File file) {
