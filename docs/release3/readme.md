@@ -10,11 +10,20 @@
 - [Rest](rest.md)
 - [Tests](tests.md)
 - [Sustainability](sustainability.md)
-- [Code-quality](code-quality.md)
+- [Code-quality](code-quality.md)'
 
-## Uml diagram
 
-![quiz-model-v3](images/quiz-model-v3.png) <!-- Missing -->
+## Images
+
+**UML DIAGRAMS**
+
+![client-side-model](images/client-side-model.png)
+![package-diagram](images/package-diagram.png)
+
+**OTHER IMAGES**
+
+![susAD](images/susAD.png)
+
 
 ## Features (implemented)
 
