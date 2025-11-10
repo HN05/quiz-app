@@ -1,19 +1,24 @@
 package ui;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import client.logic.QuizFactory;
+import client.logic.QuizSession;
 import client.logic.RemoteQuizAccess;
 import core.DummyQuizData;
+import core.Quiz;
 import java.io.IOException;
 import java.lang.reflect.Field;
-import java.util.List;
+import java.util.Arrays;
 import java.util.Optional;
 import javafx.application.Platform;
 import javafx.stage.Stage;
@@ -23,68 +28,135 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.function.Executable;
 import org.testfx.framework.junit5.ApplicationTest;
 import org.testfx.util.WaitForAsyncUtils;
+import ui.pages.HomeController;
 import ui.pages.picker.QuizPickerLauncher;
 
 /** Tests the QuizPicker.fxml + QuizPickerController.java + QuizPickerUtil.java. */
 @DisplayName("QuizPickerTest")
 class QuizPickerTest extends ApplicationTest {
 
-  RemoteQuizAccess remote;
-  Window window;
+  private RemoteQuizAccess remote;
+  private Window window;
+  private QuizFactory factory;
+  private Quiz dummyQuiz;
 
   @Override
-  public void start(Stage stage) throws IOException {
+  public void start(Stage stage) throws Exception {
     Main.setup();
     stage.setScene(Main.getScene());
     stage.show();
     window = stage;
+    mockRemote();
+    factory = new QuizFactory();
+    factory.addQuestion("hello", new String[] {"hel", "lo"}, 0);
+    dummyQuiz = DummyQuizData.getDummyQuiz();
   }
 
   @Test
-  @DisplayName("monotest")
-  void monotest() throws Exception {
-    // try to overwrite quiz existing quiz
-    mockRemote();
-
-    QuizFactory factory = new QuizFactory();
-    factory.addQuestion("hello", new String[] {"hel", "lo"}, 0);
-    // runs non blocking
-    Platform.runLater(
+  @DisplayName("Test create quiz cancel")
+  void testCreateQuizCancel() throws IOException {
+    mockReturnList();
+    testScreen(
         () -> {
           assertFalse(QuizPickerLauncher.createQuiz(window, factory));
         });
-    // waits for javafx to update
-    WaitForAsyncUtils.waitForFxEvents();
 
     clickOn("#quizNameField");
-    write("Quiz1");
+    write(dummyQuiz.getName());
     clickOn("#selectButton");
     clickOn("Cancel"); // Dissaprove the "Overwrite Quiz" alert
+    verify(remote, never()).saveRemoteQuiz(any());
+  }
 
-    Platform.runLater(
+  @Test
+  @DisplayName("Test create quiz success")
+  void testCreateQuizSuccess() throws IOException {
+    mockReturnList();
+    testScreen(
         () -> {
           assertTrue(QuizPickerLauncher.createQuiz(window, factory));
         });
-    // waits for javafx to update
-    WaitForAsyncUtils.waitForFxEvents();
+
+    when(remote.saveRemoteQuiz(any())).thenReturn(Optional.empty());
     clickOn("#quizNameField");
-    write("Quiz1");
+    write(dummyQuiz.getName());
     clickOn("#selectButton");
     clickOn("OK"); // Approve the "Overwrite Quiz" alert
     clickOn("OK"); // Success screen afterwards
+    verify(remote).saveRemoteQuiz(any());
+  }
 
-    mockRemote();
+  @Test
+  @DisplayName("Test delete quiz success")
+  void testDeleteQuizSuccess() throws IOException {
+    mockReturnList();
     clickOn("#deleteButton");
-    clickOn("Quiz1");
+    when(remote.deleteRemoteQuiz(any())).thenReturn(Optional.empty());
+    clickOn("#deleteButton");
+    clickOn(dummyQuiz.getName());
     clickOn("#selectButton");
+    verify(remote).deleteRemoteQuiz(dummyQuiz.getName());
     clickOn("OK"); // Success alert
-    verify(remote).deleteRemoteQuiz("Quiz1");
+  }
 
+  @Test
+  @DisplayName("Test getting quiz success")
+  void testGetQuizSuccess() throws IOException {
     // try to get quiz
-    clickOn("#loadButton");
-    clickOn("Quiz2");
+    mockReturnList();
+    testScreen(
+        () -> {
+          Quiz returnedQuiz = QuizPickerLauncher.getQuiz(window).get();
+          assertEquals(dummyQuiz.getName(), returnedQuiz.getName());
+          assertEquals(dummyQuiz.getQuestions(), returnedQuiz.getQuestions());
+        });
+    clickOn(dummyQuiz.getName());
+    when(remote.getRemoteQuiz(dummyQuiz.getName())).thenReturn(dummyQuiz);
     clickOn("#selectButton");
-    verify(remote).getRemoteQuiz("Quiz2");
+  }
+
+  @Test
+  @DisplayName("Test getting quiz cancel")
+  void testGetQuizCancel() throws IOException {
+    mockReturnList();
+    clickOn("#loadButton");
+    clickOn("#cancelButton");
+    assertInstanceOf(HomeController.class, Main.getController());
+    assertEquals(null, QuizSession.getInstance().getCurrentQuestion());
+  }
+
+  @Test
+  @DisplayName("Test no selection")
+  void testNoSelection() throws IOException {
+    mockReturnList();
+    testScreen(
+        () -> {
+          assertFalse(QuizPickerLauncher.deleteQuiz(window));
+        });
+    clickOn("#selectButton");
+    clickOn("OK");
+    clickOn("#cancelButton");
+    testScreen(
+        () -> {
+          assertTrue(QuizPickerLauncher.getQuiz(window).isEmpty());
+        });
+    clickOn("#selectButton");
+    clickOn("OK");
+    clickOn("#cancelButton");
+  }
+
+  @Test
+  @DisplayName("Test empty quiz name")
+  void testEmptyQuizName() throws IOException {
+    mockReturnList();
+    testScreen(
+        () -> {
+          assertFalse(QuizPickerLauncher.createQuiz(window, factory));
+        });
+    clickOn("#selectButton");
+    clickOn("OK");
+    clickOn("#cancelButton");
+    verify(remote, never()).saveRemoteQuiz(any());
   }
 
   @Test
@@ -93,7 +165,7 @@ class QuizPickerTest extends ApplicationTest {
     batchAssertThrow(
         NullPointerException.class,
         () -> QuizPickerLauncher.createQuiz(window, null),
-        () -> QuizPickerLauncher.createQuiz(null, new QuizFactory()),
+        () -> QuizPickerLauncher.createQuiz(null, factory),
         () -> QuizPickerLauncher.deleteQuiz(null),
         () -> QuizPickerLauncher.getQuiz(null));
   }
@@ -101,15 +173,25 @@ class QuizPickerTest extends ApplicationTest {
   private void mockRemote() throws Exception {
     // Create mock
     remote = mock(RemoteQuizAccess.class);
-    when(remote.saveRemoteQuiz(any())).thenReturn(Optional.empty());
-    when(remote.getQuizNamesRemote()).thenReturn(List.of("Quiz1", "Quiz2", "Quiz3"));
-    when(remote.getRemoteQuiz(null)).thenReturn(DummyQuizData.getDummyQuiz());
-    when(remote.deleteRemoteQuiz(null)).thenReturn(Optional.empty());
     // Inspired by this:
     // https://stackoverflow.com/questions/1196192/how-to-read-the-value-of-a-private-field-from-a-different-class-in-java
     Field field = QuizPickerLauncher.class.getDeclaredField("remote");
     field.setAccessible(true);
     field.set(null, remote);
+  }
+
+  private void testScreen(Runnable runnable) {
+    Platform.runLater(runnable);
+    // waits for javafx to update
+    WaitForAsyncUtils.waitForFxEvents();
+  }
+
+  private void mockReturnList() throws IOException {
+    mockReturnList("quizt tetueta heuthp%%%", dummyQuiz.getName(), "Quiz2");
+  }
+
+  private void mockReturnList(String... list) throws IOException {
+    when(remote.getQuizNamesRemote()).thenReturn(Arrays.asList(list));
   }
 
   private <T extends Throwable> void batchAssertThrow(Class<T> exception, Executable... actions) {

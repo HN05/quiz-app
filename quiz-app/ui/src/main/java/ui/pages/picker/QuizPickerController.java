@@ -219,7 +219,7 @@ public class QuizPickerController implements Initializable {
   private void updateUi() {
     titleLabel.setText(getTitle());
     if (selectLabel != null) { // Set text based on create mode
-      selectLabel.setText(mode.isCreateMode() ? "(Optional) Select a quiz:" : "Select a quiz:"); 
+      selectLabel.setText(mode.isCreateMode() ? "(Optional) Select a quiz:" : "Select a quiz:");
     }
     loadVbox.setVisible(true); // Always show list (for selection in load, browsing in save)
     saveVbox.setVisible(mode.isCreateMode()); // Text field only in save mode

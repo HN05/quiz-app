@@ -60,6 +60,10 @@ public class QuizSession {
   private long startTimeMillis;
   private long endTimeMillis;
 
+  private static final int START_TIME_SCORE_SECONDS = 5;
+  private static final int END_TIME_SCORE_SECONDS = 100;
+  private static final int FINAL_SCORE_AFTER_TIME = 1;
+
   // <Grok 4>
   /**
    * Iterator over the questions in the current quiz. Used for sequential navigation through
@@ -182,7 +186,7 @@ public class QuizSession {
    * @param optionId the UUID of the selected option
    */
   // <\Grok 4>
-  public void sumbitAnswer(UUID optionId) {
+  public void submitAnswer(UUID optionId) {
     Objects.requireNonNull(optionId);
     if (!currentQuestion.containsOptionId(optionId)) {
       throw new IllegalArgumentException("None of the options have the given option id");
@@ -200,7 +204,7 @@ public class QuizSession {
 
   // <Grok 4>
   /**
-   * Set quiz to current quiz in session.
+   * Set the current quiz for the session.
    *
    * @param quiz The quiz to use from now on
    */
@@ -221,10 +225,15 @@ public class QuizSession {
     currentQuestion = null;
     totalQuestions = 0;
     isFinished = false;
+    scoreIncrement = 0;
+    isCorrect = false;
+    startTimeMillis = 0;
+    endTimeMillis = 0;
+    iterator = null;
   }
 
   /**
-   * Calcualtes what to increment the score by based on given start and end times.
+   * Calculates what to increment the score by based on given start and end times.
    *
    * @param start the start time in milliseconds
    * @param end the end time in milliseconds
@@ -232,10 +241,10 @@ public class QuizSession {
    */
   protected int calculateScoreIncrement(long start, long end) {
     float durationSeconds = (end - start) / 1000f;
-    if (durationSeconds <= 5) {
+    if (durationSeconds <= START_TIME_SCORE_SECONDS) {
       return pointsPerQuestion;
     }
-    if (durationSeconds > 100) {
+    if (durationSeconds > END_TIME_SCORE_SECONDS) {
       return 1;
     }
     return linearFunc(durationSeconds);
@@ -249,6 +258,6 @@ public class QuizSession {
    */
   private int linearFunc(float x) {
 
-    return (int) Math.floor(-x + 105);
+    return (int) Math.floor(-x + END_TIME_SCORE_SECONDS + FINAL_SCORE_AFTER_TIME);
   }
 }
