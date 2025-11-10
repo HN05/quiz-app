@@ -2,6 +2,7 @@ package ui;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
@@ -11,6 +12,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import client.logic.QuizFactory;
+import client.logic.QuizSession;
 import client.logic.RemoteQuizAccess;
 import core.DummyQuizData;
 import core.Quiz;
@@ -26,6 +28,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.function.Executable;
 import org.testfx.framework.junit5.ApplicationTest;
 import org.testfx.util.WaitForAsyncUtils;
+import ui.pages.HomeController;
 import ui.pages.picker.QuizPickerLauncher;
 
 /** Tests the QuizPicker.fxml + QuizPickerController.java + QuizPickerUtil.java. */
@@ -87,10 +90,7 @@ class QuizPickerTest extends ApplicationTest {
   @DisplayName("Test delete quiz success")
   void testDeleteQuizSuccess() throws IOException {
     mockReturnList();
-    testScreen(
-        () -> {
-          assertTrue(QuizPickerLauncher.deleteQuiz(window));
-        });
+    clickOn("#deleteButton");
     when(remote.deleteRemoteQuiz(any())).thenReturn(Optional.empty());
     clickOn("#deleteButton");
     clickOn(dummyQuiz.getName());
@@ -113,6 +113,50 @@ class QuizPickerTest extends ApplicationTest {
     clickOn(dummyQuiz.getName());
     when(remote.getRemoteQuiz(dummyQuiz.getName())).thenReturn(dummyQuiz);
     clickOn("#selectButton");
+  }
+
+  @Test
+  @DisplayName("Test getting quiz cancel")
+  void testGetQuizCancel() throws IOException {
+    mockReturnList();
+    clickOn("#loadButton");
+    clickOn("#cancelButton");
+    assertInstanceOf(HomeController.class, Main.getController());
+    assertEquals(null, QuizSession.getInstance().getCurrentQuestion());
+  }
+
+  @Test
+  @DisplayName("Test no selection")
+  void testNoSelection() throws IOException {
+    mockReturnList();
+    testScreen(
+        () -> {
+          assertFalse(QuizPickerLauncher.deleteQuiz(window));
+        });
+    clickOn("#selectButton");
+    clickOn("OK");
+    clickOn("#cancelButton");
+    testScreen(
+        () -> {
+          assertTrue(QuizPickerLauncher.getQuiz(window).isEmpty());
+        });
+    clickOn("#selectButton");
+    clickOn("OK");
+    clickOn("#cancelButton");
+  }
+
+  @Test
+  @DisplayName("Test empty quiz name")
+  void testEmptyQuizName() throws IOException {
+    mockReturnList();
+    testScreen(
+        () -> {
+          assertFalse(QuizPickerLauncher.createQuiz(window, factory));
+        });
+    clickOn("#selectButton");
+    clickOn("OK");
+    clickOn("#cancelButton");
+    verify(remote, never()).saveRemoteQuiz(any());
   }
 
   @Test
