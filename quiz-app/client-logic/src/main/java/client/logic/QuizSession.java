@@ -221,6 +221,11 @@ public class QuizSession {
     currentQuestion = null;
     totalQuestions = 0;
     isFinished = false;
+    scoreIncrement = 0;
+    isCorrect = false;
+    startTimeMillis = 0;
+    endTimeMillis = 0;
+    iterator = null;
   }
 
   /**
