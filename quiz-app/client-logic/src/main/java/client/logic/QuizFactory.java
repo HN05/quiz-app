@@ -167,12 +167,10 @@ public class QuizFactory {
   public Optional<Quiz> createQuiz(String name) {
     Objects.requireNonNull(name);
     if (name.isEmpty()) {
-      // Quiz name can't be empty
-      return Optional.empty();
+      throw new IllegalStateException("Quiz name can't be empty");
     }
     if (questions.size() == 0) {
-      // Quiz cannot have no questions
-      return Optional.empty();
+      throw new IllegalStateException("Quiz cannot have no questions");
     }
     return Optional.of(new Quiz(questions, name));
   }
