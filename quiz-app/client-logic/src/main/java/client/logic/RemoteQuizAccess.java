@@ -30,6 +30,8 @@ public class RemoteQuizAccess {
   private final URI baseUri;
   private final ObjectMapper mapper = new ObjectMapper();
 
+  static private final int CONNECTION_TIMEOUT_MILLI_SECONDS = 5000;
+
   /**
    * Constructs a new RemoteQuizAccess instance with the default base URI. The default URI is
    * http://localhost:8080/. If the URI is invalid, an IllegalStateException is thrown.
@@ -157,7 +159,6 @@ public class RemoteQuizAccess {
   private URL getQuizUrl(String name) {
     String encodedName = URLEncoder.encode(name, StandardCharsets.UTF_8);
     encodedName = encodedName.replace("+", "%20");
-    System.out.println(encodedName);
     try {
       URI encodedUri = baseUri.resolve(quizEndpoint + "/" + encodedName);
       return encodedUri.toURL();
@@ -210,8 +211,8 @@ public class RemoteQuizAccess {
   private HttpURLConnection openConnection(URL url, String method) throws IOException {
     HttpURLConnection connection = (HttpURLConnection) url.openConnection();
     connection.setRequestMethod(method);
-    connection.setConnectTimeout(5000);  // 5s connect timeout
-    connection.setReadTimeout(5000);     // 5s read timeout
+    connection.setConnectTimeout(CONNECTION_TIMEOUT_MILLI_SECONDS);
+    connection.setReadTimeout(CONNECTION_TIMEOUT_MILLI_SECONDS);
     return connection;
   }
 
