@@ -22,7 +22,7 @@ public class QuizStorage {
 
   /**
    * Creates a storage that persists Quiz objects as JSON files under the given directory.
-   * 
+   *
    * @param savePath the base directory to read from and write to
    * @throws NullPointerException if savePath is null
    * @throws IllegalArgumentException if savePath is not a directory or cannot be read
@@ -46,8 +46,13 @@ public class QuizStorage {
           q -> {
             String name = q.getName();
             if (quizFileMap.containsKey(name)) {
-              throw new IllegalStateException("You cannot have two quizzes with the name " + name
-              + ". Found in files " + quizFileMap.get(name) + " and " + file.getName());
+              throw new IllegalStateException(
+                  "You cannot have two quizzes with the name "
+                      + name
+                      + ". Found in files "
+                      + quizFileMap.get(name)
+                      + " and "
+                      + file.getName());
             }
             quizList.add(q);
             quizFileMap.put(q.getName(), file.getName());
@@ -100,7 +105,9 @@ public class QuizStorage {
       try {
         delete(name);
       } catch (IOException e) {
-        filePath.delete();
+        if(!filePath.delete()){
+          throw new IOException("Failed to delete file after save error: " + filePath.getAbsolutePath());
+        }
         throw e;
       }
     }
