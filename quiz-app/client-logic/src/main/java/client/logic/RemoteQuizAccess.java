@@ -11,6 +11,7 @@ import java.net.MalformedURLException;
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.net.URL;
+import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Objects;
@@ -28,6 +29,8 @@ public class RemoteQuizAccess {
 
   private final URI baseUri;
   private final ObjectMapper mapper = new ObjectMapper();
+
+  private static final int CONNECTION_TIMEOUT_MILLI_SECONDS = 5000;
 
   /**
    * Constructs a new RemoteQuizAccess instance with the default base URI. The default URI is
@@ -154,12 +157,13 @@ public class RemoteQuizAccess {
    * @throws IllegalStateException If URL construction fails.
    */
   private URL getQuizUrl(String name) {
-    String path = baseUri.getPath() + quizEndpoint + "/" + name;
+    String encodedName = URLEncoder.encode(name, StandardCharsets.UTF_8);
+    encodedName = encodedName.replace("+", "%20");
     try {
-      URI encoded = new URI(baseUri.getScheme(), baseUri.getAuthority(), path, null, null);
-      return encoded.toURL();
-    } catch (MalformedURLException | URISyntaxException e) {
-      throw new IllegalStateException("Could not generate an url for: " + name);
+      URI encodedUri = baseUri.resolve(quizEndpoint + "/" + encodedName);
+      return encodedUri.toURL();
+    } catch (MalformedURLException e) {
+      throw new IllegalStateException("Could not generate URL for: " + name, e);
     }
   }
 
@@ -207,6 +211,8 @@ public class RemoteQuizAccess {
   private HttpURLConnection openConnection(URL url, String method) throws IOException {
     HttpURLConnection connection = (HttpURLConnection) url.openConnection();
     connection.setRequestMethod(method);
+    connection.setConnectTimeout(CONNECTION_TIMEOUT_MILLI_SECONDS);
+    connection.setReadTimeout(CONNECTION_TIMEOUT_MILLI_SECONDS);
     return connection;
   }
 
